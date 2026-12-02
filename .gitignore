@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+# Downloaded by the TestFlight workflow at build time; never commit it.
+PDRTest/GoogleService-Info.plist
+__pycache__/

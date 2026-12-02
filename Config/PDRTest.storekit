@@ -1,0 +1,97 @@
+{
+  "identifier": "5E1F0A2B",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6700000000",
+    "_developerTeamID": "K2D223J9QH",
+    "_failTransactionsEnabled": false,
+    "_lastSynchronizedDate": 0,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21600001",
+      "localizations": [],
+      "name": "Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "12.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000003",
+          "introductoryOffer": {
+            "internalID": "6700000013",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P3D"
+          },
+          "localizations": [
+            {
+              "description": "Усі питання, безліміт іспитів, пояснення",
+              "displayName": "Premium на рік",
+              "locale": "uk"
+            }
+          ],
+          "productID": "com.ua.pdrtest.premium.year",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Premium P1Y",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "3.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6700000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Усі питання, безліміт іспитів, пояснення",
+              "displayName": "Premium на місяць",
+              "locale": "uk"
+            }
+          ],
+          "productID": "com.ua.pdrtest.premium.month",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Premium P1M",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 3,
+          "internalID": "6700000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Усі питання, безліміт іспитів, пояснення",
+              "displayName": "Premium на тиждень",
+              "locale": "uk"
+            }
+          ],
+          "productID": "com.ua.pdrtest.premium.week",
+          "recurringSubscriptionPeriod": "P1W",
+          "referenceName": "Premium P1W",
+          "subscriptionGroupID": "21600001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

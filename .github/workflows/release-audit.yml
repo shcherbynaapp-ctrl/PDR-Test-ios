@@ -1,0 +1,27 @@
+name: Release audit
+
+# Read-only check before sending the app to App Review: reads App Store
+# Connect and lists in the run summary what is ready (✓) and what is missing
+# (✗) with where to fix it, including the subscriptions (group, week/month/year
+# products, prices, trial, review screenshot). It never changes anything.
+#
+# Uses the TestFlight secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet "pyjwt[crypto]"
+      - name: Check App Store Connect
+        run: |
+          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
+          python3 .github/scripts/asc_audit.py
