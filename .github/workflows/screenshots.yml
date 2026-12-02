@@ -1,0 +1,175 @@
+name: Screenshots
+
+# Makes the App Store screenshots (iPhone 6.9", 1320x2868) for all 50 App Store
+# languages and, if "upload" is on, puts them into App Store Connect.
+#
+# 1. capture (macOS): runs the app in the iOS Simulator in screenshot mode
+#    (Debug only: demo progress and Premium are shown) and takes 5 screens
+#    (home, question, exam, topics, signs) of the app, which is in Ukrainian.
+#    It also takes the paywall, for the subscription review screenshot.
+# 2. compose (Linux): draws a phone around each screen on a blue background
+#    without stretching and writes the headline in the store language
+#    (appstore/screenshots/headlines.json).
+#    Small previews go to the screenshots-preview branch for a quick look.
+# 3. upload: replaces the iPhone 6.9" screenshots of the version being
+#    prepared, language by language. Uses ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload to App Store Connect"
+        type: boolean
+        default: true
+      only:
+        description: "Only these App Store languages (codes, comma-separated, e.g. de-DE,ja). Empty = all 50"
+        required: false
+        default: ""
+  pull_request:
+    paths: ["appstore/screenshots/**", ".github/scripts/compose_screenshots.py", ".github/workflows/screenshots.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  # On a pull request: compose all 50 languages from stand-in screens to check
+  # fonts and layout, and push the previews. Nothing is uploaded.
+  layout-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fonts and tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter fonts-noto-core fonts-noto-cjk fonts-lohit-orya libraqm0 >/dev/null
+          pip install --quiet pillow numpy fonttools
+          python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow has no text shaping (raqm)'"
+      - name: Compose from stand-in screens
+        run: |
+          python3 .github/scripts/fake_screens.py "$RUNNER_TEMP/raw"
+          python3 .github/scripts/compose_screenshots.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/shots"
+      - name: Previews to the screenshots-preview branch
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/preview_sheets.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/preview"
+          bash .github/scripts/push_previews.sh "$RUNNER_TEMP/preview"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  capture:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          latest=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$latest"
+          xcodebuild -version
+
+      - name: Start the largest iPhone simulator
+        run: |
+          runtime=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS']; print(sorted(r,key=lambda x:[int(p) for p in x['version'].split('.')])[-1]['identifier'])")
+          devtype=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys,re; d=[x for x in json.load(sys.stdin)['devicetypes'] if re.fullmatch(r'iPhone \d+ Pro Max', x['name'])]; print(sorted(d,key=lambda x:int(re.findall(r'\d+',x['name'])[0]))[-1]['identifier'])")
+          echo "Simulator: $devtype on $runtime"
+          udid=$(xcrun simctl create Shots "$devtype" "$runtime")
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+
+      - name: Build the app (Debug, for the simulator)
+        run: |
+          xcodebuild -project PDRTest.xcodeproj -scheme PDRTest -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | tail -20
+          grep -q "BUILD SUCCEEDED" build.log
+          app=$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Debug-iphonesimulator/*.app | head -1)
+          echo "APP=$app" >> "$GITHUB_ENV"
+          echo "BUNDLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" >> "$GITHUB_ENV"
+
+      - name: Take screenshots
+        run: |
+          xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
+          xcrun simctl install "$UDID" "$APP"
+          out="$RUNNER_TEMP/raw"
+          mkdir -p "$out/uk" "$out/review"
+          shoot() {
+            xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+            xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "(uk)" -AppleLocale "uk_UA" -screenshotScene "$1" >/dev/null
+            # The runner can be slow to draw: wait until two shots in a row are the same size.
+            prev=0
+            for try in $(seq 1 8); do
+              sleep 4
+              xcrun simctl io "$UDID" screenshot "$2" >/dev/null 2>&1
+              size=$(stat -f%z "$2")
+              [ "$size" -gt 150000 ] && [ "$size" -eq "$prev" ] && break
+              prev=$size
+            done
+          }
+          n=0
+          for scene in $(python3 -c "import json; print(' '.join(json.load(open('appstore/screenshots/headlines.json'))['scenes']))"); do
+            n=$((n+1)); shoot "$scene" "$out/uk/${n}_${scene}.png"
+          done
+          shoot paywall "$out/review/paywall.png"
+          shoot result "$out/review/result.png"
+          sips -g pixelWidth -g pixelHeight "$out/uk/1_home.png"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-screens
+          path: ${{ runner.temp }}/raw
+          retention-days: 14
+
+  compose:
+    needs: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ONLY: ${{ inputs.only }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fonts and tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-inter fonts-noto-core fonts-noto-cjk fonts-lohit-orya libraqm0 >/dev/null
+          pip install --quiet pillow numpy fonttools "pyjwt[crypto]"
+          python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow has no text shaping (raqm)'"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-screens
+          path: ${{ runner.temp }}/raw
+
+      - name: Compose screenshots
+        run: python3 .github/scripts/compose_screenshots.py "$RUNNER_TEMP/raw" "$RUNNER_TEMP/shots" $(echo "$ONLY" | tr ',' ' ')
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: ${{ runner.temp }}/shots
+          retention-days: 30
+
+      - name: Previews to the screenshots-preview branch
+        continue-on-error: true
+        run: |
+          python3 .github/scripts/preview_sheets.py "$RUNNER_TEMP/shots" "$RUNNER_TEMP/preview"
+          # Full-size app screens and the paywall (subscription review screenshot) too.
+          mkdir -p "$RUNNER_TEMP/preview/raw" && cp "$RUNNER_TEMP"/raw/uk/*.png "$RUNNER_TEMP"/raw/review/*.png "$RUNNER_TEMP/preview/raw/" || true
+          bash .github/scripts/push_previews.sh "$RUNNER_TEMP/preview"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Upload to App Store Connect
+        if: ${{ inputs.upload }}
+        run: |
+          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
+          python3 .github/scripts/asc_screenshots.py "$RUNNER_TEMP/shots"
