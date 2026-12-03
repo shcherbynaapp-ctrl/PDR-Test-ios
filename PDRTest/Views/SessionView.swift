@@ -20,8 +20,16 @@ struct SessionView: View {
     @State private var shownAt = Date()
     @AppStorage(PrefKeys.instantAnswers) private var instant = true
 
+    /// Set when the learner repeats the mistakes of this session in place.
+    @State private var retryIds: [String]?
+    /// The wrong option picked for each missed question.
+    @State private var wrongPicks: [String: Int] = [:]
+
+    private var kind: SessionKind { retryIds == nil ? request.kind : .custom("retry") }
+    private var title: String { retryIds == nil ? request.title : "Робота над помилками" }
+
     private var questions: [Question] {
-        request.questionIds.compactMap { DataStore.shared.questionsById[$0] }
+        (retryIds ?? request.questionIds).compactMap { DataStore.shared.questionsById[$0] }
     }
 
     var body: some View {
@@ -34,7 +42,7 @@ struct SessionView: View {
                 }
             }
             .background(Palette.background)
-            .navigationTitle(request.title)
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -155,6 +163,7 @@ struct SessionView: View {
         } else {
             wrong += 1
             wrongIds.append(question.id)
+            wrongPicks[question.id] = option
         }
         if instant {
             correct ? Haptics.success() : Haptics.error()
@@ -174,17 +183,17 @@ struct SessionView: View {
                 index += 1
                 selected = nil
             }
-            if request.kind == .marathon {
+            if kind == .marathon {
                 progress.marathonPosition = index
                 progress.saveMarathon()
             }
         } else {
-            if request.kind == .marathon {
+            if kind == .marathon {
                 progress.marathonOrder = []
                 progress.marathonPosition = 0
                 progress.saveMarathon()
             }
-            if request.kind == .daily { progress.recordDaily(score: right) }
+            if kind == .daily { progress.recordDaily(score: right) }
             withAnimation(.spring) { finished = true }
             AppAnalytics.log("session_finish", ["kind": kindName, "right": right, "wrong": wrong])
             let total = right + wrong
@@ -195,7 +204,7 @@ struct SessionView: View {
     }
 
     private func close() {
-        if request.kind == .marathon {
+        if kind == .marathon {
             progress.marathonPosition = index + (selected == nil ? 0 : 1)
             progress.saveMarathon()
         }
@@ -203,7 +212,7 @@ struct SessionView: View {
     }
 
     private var kindName: String {
-        switch request.kind {
+        switch kind {
         case .theme: return "theme"
         case .mistakes: return "mistakes"
         case .review: return "review"
@@ -217,7 +226,7 @@ struct SessionView: View {
     // MARK: Summary
 
     private var lockedInTheme: Int {
-        guard case .theme(let sectionId) = request.kind, !store.isPremium else { return 0 }
+        guard case .theme(let sectionId) = kind, !store.isPremium else { return 0 }
         let all = DataStore.shared.questionsBySection[sectionId]?.count ?? 0
         return all - Access.openQuestions(in: sectionId, premium: false).count
     }
@@ -281,6 +290,12 @@ struct SessionView: View {
                 if let q = DataStore.shared.questionsById[id] {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(q.text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        if let pick = wrongPicks[id], q.options.indices.contains(pick) {
+                            Label(q.options[pick], systemImage: "xmark.circle.fill")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.red)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                         Label(q.options[q.correctIndex], systemImage: "checkmark.circle.fill")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Palette.green)
@@ -292,10 +307,19 @@ struct SessionView: View {
         .card()
     }
 
+    /// Starts over with the given questions in the same screen.
     private func restart(with ids: [String]) {
-        app.session = nil
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
-            app.session = SessionRequest(kind: .custom("retry"), title: "Робота над помилками", questionIds: ids)
+        withAnimation(.easeInOut(duration: 0.3)) {
+            retryIds = ids.shuffled()
+            index = 0
+            selected = nil
+            right = 0
+            wrong = 0
+            wrongIds = []
+            wrongPicks = [:]
+            finished = false
         }
+        shownAt = Date()
+        AppAnalytics.log("session_start", ["kind": "retry", "count": ids.count])
     }
 }

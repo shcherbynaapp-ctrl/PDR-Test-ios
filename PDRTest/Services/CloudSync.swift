@@ -20,6 +20,8 @@ final class CloudSync {
     }
 
     func attach(_ progress: ProgressStore) {
+        guard self.progress !== progress else { return }
+        if let observer { NotificationCenter.default.removeObserver(observer) }
         self.progress = progress
         progress.onSaved = { [weak self] data in
             Task { @MainActor in self?.push(data) }
