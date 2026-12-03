@@ -5,12 +5,13 @@ struct HomeView: View {
     @Environment(Store.self) private var store
     @Environment(ProgressStore.self) private var progress
     @State private var showCategory = false
+    @State private var path: [HomeRoute] = []
 
     private var pool: [Question] { DataStore.shared.questions(for: app.category) }
     private var openPool: [Question] { pool.filter { Access.isOpen($0, premium: store.isPremium) } }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 16) {
                     topBar
@@ -18,7 +19,10 @@ struct HomeView: View {
                     dailyCard
                     readinessCard
                     examCard
+                    sectionTitle("Навчання")
                     tiles
+                    sectionTitle("Тренажери")
+                    trainerTiles
                     sectionTitle("Корисне")
                     extraTiles
                     disclaimer
@@ -56,7 +60,11 @@ struct HomeView: View {
                 case .practical: PracticalExamView()
                 case .signsTrainer: SignsTrainerView()
                 case .crossings: IntersectionsView()
+                case .crossingGame(let index): CrossingGameView(startIndex: index) { _ in }
                 }
+            }
+            .onAppear {
+                if ScreenshotMode.scene == "crossings", path.isEmpty { path = [.crossingGame(3)] }
             }
             .sheet(isPresented: $showCategory) { CategoryPickerSheet() }
         }
@@ -64,6 +72,7 @@ struct HomeView: View {
 
     enum HomeRoute: Hashable {
         case mistakes, review, stats, examIntro, search, plan, achievements, fines, examDay, practical, signsTrainer, crossings
+        case crossingGame(Int)
     }
 
     private func sectionTitle(_ text: String) -> some View {
@@ -117,7 +126,6 @@ struct HomeView: View {
 
     private var dailyCard: some View {
         let done = progress.dailyScoreToday
-        let streak = progress.dailyStreak
         return Button { startDaily() } label: {
             HStack(spacing: 14) {
                 Image(systemName: done == nil ? "flame.fill" : "checkmark.seal.fill")
@@ -131,7 +139,7 @@ struct HomeView: View {
                     Text(done == nil ? "Виклик дня: 10 питань" : "Виклик дня: \(done ?? 0) з \(ProgressStore.dailySize)")
                         .font(.headline)
                         .foregroundStyle(.primary)
-                    Text(streak > 0 ? "Серія: \(streak) \(Plural.days(streak)) поспіль" : "Щодня нові питання. Почніть серію!")
+                    Text(done == nil ? "Щодня 10 нових питань" : "Завтра будуть нові питання")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -237,11 +245,6 @@ struct HomeView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                    if let days = app.daysToExam, days >= 0 {
-                        Text(days == 0 ? "Іспит сьогодні — успіху!" : "До іспиту \(days) \(Plural.days(days))")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Palette.brand)
-                    }
                     if !store.isPremium {
                         HStack(spacing: 6) {
                             PremiumBadge(small: true)
@@ -349,6 +352,17 @@ struct HomeView: View {
                 .buttonStyle(PressableStyle()))
             }
 
+            premiumTile(title: "Статистика", subtitle: "Прогрес за темами", symbol: "chart.bar.fill", color: .teal) {
+                AnyView(NavigationLink(value: HomeRoute.stats) {
+                    tileLabel("Статистика", "Прогрес за темами", "chart.bar.fill", .teal)
+                }
+                .buttonStyle(PressableStyle()))
+            }
+        }
+    }
+
+    private var trainerTiles: some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
             premiumTile(title: "Тренажер знаків", subtitle: "Упізнай знак за 3 секунди", symbol: "bolt.circle.fill",
                         color: Palette.orange) {
                 AnyView(NavigationLink(value: HomeRoute.signsTrainer) {
@@ -365,12 +379,6 @@ struct HomeView: View {
                 .buttonStyle(PressableStyle()))
             }
 
-            premiumTile(title: "Статистика", subtitle: "Прогрес за темами", symbol: "chart.bar.fill", color: .teal) {
-                AnyView(NavigationLink(value: HomeRoute.stats) {
-                    tileLabel("Статистика", "Прогрес за темами", "chart.bar.fill", .teal)
-                }
-                .buttonStyle(PressableStyle()))
-            }
         }
     }
 

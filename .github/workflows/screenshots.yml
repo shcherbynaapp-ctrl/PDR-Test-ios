@@ -4,8 +4,8 @@ name: Screenshots
 # languages and, if "upload" is on, puts them into App Store Connect.
 #
 # 1. capture (macOS): runs the app in the iOS Simulator in screenshot mode
-#    (Debug only: demo progress and Premium are shown) and takes 5 screens
-#    (home, question, exam, topics, signs) of the app, which is in Ukrainian.
+#    (Debug only: demo progress and Premium are shown) and takes 6 screens
+#    (home, question, exam, crossings, topics, signs) of the app, which is in Ukrainian.
 #    It also takes the paywall, for the subscription review screenshot.
 # 2. compose (Linux): draws a phone around each screen on a blue background
 #    without stretching and writes the headline in the store language

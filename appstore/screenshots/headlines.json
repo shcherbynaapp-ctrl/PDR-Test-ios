@@ -4,6 +4,7 @@
   "home",
   "question",
   "exam",
+  "crossings",
   "topics",
   "signs"
  ],
@@ -18,6 +19,7 @@
     "Складіть іспит|з першого разу",
     "Питання бази ГСЦ|з поясненнями",
     "Іспит як|у сервісному центрі",
+    "Перехрестя:|хто їде першим?",
     "Навчання|за темами",
     "Усі дорожні знаки|і текст ПДР"
    ]
@@ -32,6 +34,7 @@
     "Сдайте экзамен|с первого раза",
     "Вопросы базы ГСЦ|с пояснениями",
     "Экзамен как|в сервисном центре",
+    "Перекрёстки:|кто едет первым?",
     "Учёба|по темам",
     "Все дорожные знаки|и текст ПДД"
    ]
@@ -46,6 +49,7 @@
     "Pass the theory test|first time",
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
+    "Intersections:|who goes first?",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -60,6 +64,7 @@
     "Pass the theory test|first time",
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
+    "Intersections:|who goes first?",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -74,6 +79,7 @@
     "Pass the theory test|first time",
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
+    "Intersections:|who goes first?",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -88,6 +94,7 @@
     "Pass the theory test|first time",
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
+    "Intersections:|who goes first?",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -102,6 +109,7 @@
     "Aprueba el teórico|a la primera",
     "Preguntas oficiales|con explicaciones",
     "Simulacro|como el real",
+    "Cruces:|¿quién pasa primero?",
     "Estudia|por temas",
     "Todas las señales|y las normas"
    ]
@@ -116,6 +124,7 @@
     "Aprueba el teórico|a la primera",
     "Preguntas oficiales|con explicaciones",
     "Simulacro|como el real",
+    "Cruces:|¿quién pasa primero?",
     "Estudia|por temas",
     "Todas las señales|y las normas"
    ]
@@ -130,6 +139,7 @@
     "Réussissez le code|du premier coup",
     "Questions officielles|avec explications",
     "Examen blanc|comme le vrai",
+    "Carrefours :|qui passe en premier ?",
     "Révisez|par thème",
     "Tous les panneaux|et le code"
    ]
@@ -144,6 +154,7 @@
     "Réussissez le code|du premier coup",
     "Questions officielles|avec explications",
     "Examen blanc|comme le vrai",
+    "Intersections :|qui passe en premier ?",
     "Révisez|par thème",
     "Tous les panneaux|et le code"
    ]
@@ -158,6 +169,7 @@
     "Theorieprüfung|beim ersten Mal",
     "Offizielle Fragen|mit Erklärungen",
     "Prüfung|wie echt",
+    "Kreuzungen:|wer fährt zuerst?",
     "Lernen|nach Themen",
     "Alle Verkehrszeichen|und Regeln"
    ]
@@ -172,6 +184,7 @@
     "Supera la teoria|al primo colpo",
     "Domande ufficiali|con spiegazioni",
     "Simulazione|come l'esame vero",
+    "Incroci:|chi passa per primo?",
     "Studia|per argomenti",
     "Tutti i segnali|e il codice"
    ]
@@ -186,6 +199,7 @@
     "Passe na prova|de primeira",
     "Perguntas oficiais|com explicações",
     "Simulado|igual ao real",
+    "Cruzamentos:|quem passa primeiro?",
     "Estude|por temas",
     "Todas as placas|e as regras"
    ]
@@ -200,6 +214,7 @@
     "Passe no código|à primeira",
     "Perguntas oficiais|com explicações",
     "Exame simulado|como o real",
+    "Cruzamentos:|quem passa primeiro?",
     "Estude|por temas",
     "Todos os sinais|e o código"
    ]
@@ -214,6 +229,7 @@
     "Teori sınavını|ilk seferde geç",
     "Resmi sorular|açıklamalı",
     "Gerçeği gibi|deneme sınavı",
+    "Kavşaklar:|önce kim geçer?",
     "Konulara göre|çalış",
     "Tüm trafik işaretleri|ve kurallar"
    ]
@@ -228,6 +244,7 @@
     "Haal je theorie|in één keer",
     "Officiële vragen|met uitleg",
     "Proefexamen|zoals het echte",
+    "Kruispunten:|wie gaat eerst?",
     "Leer|per onderwerp",
     "Alle verkeersborden|en regels"
    ]
@@ -242,6 +259,7 @@
     "Zdaj teorię|za pierwszym razem",
     "Oficjalne pytania|z wyjaśnieniami",
     "Egzamin próbny|jak prawdziwy",
+    "Skrzyżowania:|kto jedzie pierwszy?",
     "Nauka|według tematów",
     "Wszystkie znaki|i przepisy"
    ]
@@ -256,6 +274,7 @@
     "Klara teoriprovet|på första försöket",
     "Officiella frågor|med förklaringar",
     "Övningsprov|som det riktiga",
+    "Korsningar:|vem kör först?",
     "Plugga|per ämne",
     "Alla vägmärken|och regler"
    ]
@@ -270,6 +289,7 @@
     "Bestå teorien|første gang",
     "Officielle spørgsmål|med forklaringer",
     "Prøveeksamen|som den rigtige",
+    "Kryds:|hvem kører først?",
     "Lær|efter emne",
     "Alle færdselstavler|og regler"
    ]
@@ -284,6 +304,7 @@
     "Bestå teorien|første gang",
     "Offisielle spørsmål|med forklaringer",
     "Prøveeksamen|som den ekte",
+    "Kryss:|hvem kjører først?",
     "Øv|etter tema",
     "Alle trafikkskilt|og regler"
    ]
@@ -298,6 +319,7 @@
     "Läpäise teoriakoe|ensi yrittämällä",
     "Viralliset kysymykset|selityksin",
     "Harjoituskoe|kuin oikea",
+    "Risteykset:|kuka ajaa ensin?",
     "Opiskele|aiheittain",
     "Kaikki liikennemerkit|ja säännöt"
    ]
@@ -312,6 +334,7 @@
     "Složte teorii|napoprvé",
     "Oficiální otázky|s vysvětlením",
     "Cvičná zkouška|jako skutečná",
+    "Křižovatky:|kdo jede první?",
     "Učte se|podle témat",
     "Všechny značky|a pravidla"
    ]
@@ -326,6 +349,7 @@
     "Spravte teóriu|na prvýkrát",
     "Oficiálne otázky|s vysvetlením",
     "Cvičná skúška|ako skutočná",
+    "Križovatky:|kto ide prvý?",
     "Učte sa|podľa tém",
     "Všetky značky|a pravidlá"
    ]
@@ -340,6 +364,7 @@
     "Ia teoria|din prima",
     "Întrebări oficiale|cu explicații",
     "Simulare|ca examenul real",
+    "Intersecții:|cine trece primul?",
     "Învață|pe teme",
     "Toate indicatoarele|și regulile"
    ]
@@ -354,6 +379,7 @@
     "Elméleti vizsga|elsőre",
     "Hivatalos kérdések|magyarázattal",
     "Próbavizsga|mint az igazi",
+    "Kereszteződések:|ki megy először?",
     "Tanulj|témánként",
     "Minden tábla|és szabály"
    ]
@@ -368,6 +394,7 @@
     "Položite teoriju|iz prve",
     "Službena pitanja|s objašnjenjima",
     "Probni ispit|kao pravi",
+    "Raskrižja:|tko prolazi prvi?",
     "Učite|po temama",
     "Svi prometni znakovi|i pravila"
    ]
@@ -383,6 +410,7 @@
     "Opravite teorijo|v prvo",
     "Uradna vprašanja|z razlagami",
     "Poskusni izpit|kot pravi",
+    "Križišča:|kdo pelje prvi?",
     "Učite se|po temah",
     "Vsi prometni znaki|in pravila"
    ]
@@ -397,6 +425,7 @@
     "Aprova el teòric|a la primera",
     "Preguntes oficials|amb explicacions",
     "Simulacre|com el real",
+    "Cruïlles:|qui passa primer?",
     "Estudia|per temes",
     "Tots els senyals|i les normes"
    ]
@@ -411,6 +440,7 @@
     "Περάστε τη θεωρία|με την πρώτη",
     "Επίσημες ερωτήσεις|με εξηγήσεις",
     "Δοκιμαστική εξέταση|όπως η αληθινή",
+    "Διασταυρώσεις:|ποιος περνά πρώτος;",
     "Μελέτη|ανά θέμα",
     "Όλα τα σήματα|και οι κανόνες"
    ]
@@ -425,6 +455,7 @@
     "Đỗ lý thuyết|ngay lần đầu",
     "Câu hỏi chính thức|có giải thích",
     "Thi thử|như thi thật",
+    "Ngã tư:|ai đi trước?",
     "Học|theo chủ đề",
     "Mọi biển báo|và luật giao thông"
    ]
@@ -439,6 +470,7 @@
     "Lulus ujian teori|sekali coba",
     "Soal resmi|dengan penjelasan",
     "Simulasi ujian|seperti aslinya",
+    "Persimpangan:|siapa jalan dulu?",
     "Belajar|per topik",
     "Semua rambu|dan aturan"
    ]
@@ -453,6 +485,7 @@
     "Lulus ujian teori|kali pertama",
     "Soalan rasmi|dengan penjelasan",
     "Ujian simulasi|seperti sebenar",
+    "Persimpangan:|siapa jalan dahulu?",
     "Belajar|ikut topik",
     "Semua papan tanda|dan peraturan"
    ]
@@ -467,6 +500,7 @@
     "学科試験に|一発合格",
     "公式問題を|解説付きで",
     "本番そっくりの|模擬試験",
+    "交差点で|誰が先に進む？",
     "テーマ別に|学習",
     "すべての標識と|交通規則"
    ]
@@ -481,6 +515,7 @@
     "필기시험|한 번에 합격",
     "공식 문제를|해설과 함께",
     "실전 같은|모의고사",
+    "교차로에서|누가 먼저 갈까?",
     "주제별|학습",
     "모든 표지판과|교통 규칙"
    ]
@@ -495,6 +530,7 @@
     "理论考试|一次通过",
     "官方题目|附带解析",
     "真实模拟|考试",
+    "路口|谁先通行？",
     "按主题|学习",
     "全部交通标志|和规则"
    ]
@@ -509,6 +545,7 @@
     "筆試|一次通過",
     "官方題目|附解析",
     "真實模擬|考試",
+    "路口|誰先通行？",
     "依主題|學習",
     "所有交通標誌|與規則"
    ]
@@ -523,6 +560,7 @@
     "สอบทฤษฎี|ผ่านในครั้งแรก",
     "ข้อสอบทางการ|พร้อมคำอธิบาย",
     "สอบจำลอง|เหมือนจริง",
+    "ทางแยก|ใครไปก่อน?",
     "เรียน|ตามหัวข้อ",
     "ป้ายจราจรทั้งหมด|และกฎจราจร"
    ]
@@ -537,6 +575,7 @@
     "थ्योरी टेस्ट|पहली बार में पास",
     "आधिकारिक प्रश्न|व्याख्या के साथ",
     "असली जैसी|मॉक परीक्षा",
+    "चौराहे पर|पहले कौन जाएगा?",
     "विषय के अनुसार|पढ़ाई",
     "सभी सड़क संकेत|और नियम"
    ]
@@ -552,6 +591,7 @@
     "थिअरी परीक्षा|पहिल्याच प्रयत्नात",
     "अधिकृत प्रश्न|स्पष्टीकरणासह",
     "खऱ्यासारखी|सराव परीक्षा",
+    "चौकात|आधी कोण जाईल?",
     "विषयानुसार|अभ्यास",
     "सर्व रस्ता चिन्हे|आणि नियम"
    ]
@@ -567,6 +607,7 @@
     "اجتز الاختبار النظري|من أول مرة",
     "أسئلة رسمية|مع الشرح",
     "امتحان تجريبي|كالحقيقي",
+    "التقاطعات|من يمر أولًا؟",
     "ادرس|حسب الموضوع",
     "جميع إشارات المرور|والقوانين"
    ]
@@ -583,6 +624,7 @@
     "تھیوری ٹیسٹ|پہلی بار میں پاس",
     "سرکاری سوالات|وضاحت کے ساتھ",
     "اصل جیسا|ماک امتحان",
+    "چوراہے پر|پہلے کون جائے گا؟",
     "موضوع کے لحاظ سے|مطالعہ",
     "تمام سڑک نشانات|اور قوانین"
    ]
@@ -597,6 +639,7 @@
     "עברו את התאוריה|בפעם הראשונה",
     "שאלות רשמיות|עם הסברים",
     "מבחן דמה|כמו האמיתי",
+    "צמתים:|מי עובר ראשון?",
     "למדו|לפי נושאים",
     "כל התמרורים|והחוקים"
    ]
@@ -613,6 +656,7 @@
     "থিওরি পরীক্ষায়|প্রথমবারেই পাস",
     "সরকারি প্রশ্ন|ব্যাখ্যাসহ",
     "আসলের মতো|মক পরীক্ষা",
+    "মোড়ে|কে আগে যাবে?",
     "বিষয়ভিত্তিক|পড়া",
     "সব সড়ক সংকেত|ও নিয়ম"
    ]
@@ -628,6 +672,7 @@
     "થિયરી પરીક્ષા|પહેલી વારમાં પાસ",
     "સત્તાવાર પ્રશ્નો|સમજૂતી સાથે",
     "અસલી જેવી|મોક પરીક્ષા",
+    "ચોકડી પર|પહેલાં કોણ જશે?",
     "વિષય પ્રમાણે|અભ્યાસ",
     "બધા માર્ગ સંકેતો|અને નિયમો"
    ]
@@ -643,6 +688,7 @@
     "ಥಿಯರಿ ಪರೀಕ್ಷೆ|ಮೊದಲ ಬಾರಿಗೇ ಪಾಸ್",
     "ಅಧಿಕೃತ ಪ್ರಶ್ನೆಗಳು|ವಿವರಣೆಯೊಂದಿಗೆ",
     "ನಿಜದಂತೆಯೇ|ಮಾಕ್ ಪರೀಕ್ಷೆ",
+    "ಜಂಕ್ಷನ್‌ನಲ್ಲಿ|ಯಾರು ಮೊದಲು?",
     "ವಿಷಯವಾರು|ಅಧ್ಯಯನ",
     "ಎಲ್ಲ ರಸ್ತೆ ಚಿಹ್ನೆಗಳು|ಮತ್ತು ನಿಯಮಗಳು"
    ]
@@ -658,6 +704,7 @@
     "തിയറി പരീക്ഷ|ആദ്യ തവണ തന്നെ",
     "ഔദ്യോഗിക ചോദ്യങ്ങൾ|വിശദീകരണത്തോടെ",
     "യഥാർത്ഥം പോലെ|മോക്ക് പരീക്ഷ",
+    "കവലയിൽ|ആദ്യം ആര്?",
     "വിഷയാടിസ്ഥാനത്തിൽ|പഠനം",
     "എല്ലാ റോഡ് അടയാളങ്ങളും|നിയമങ്ങളും"
    ]
@@ -673,6 +720,7 @@
     "ଥିଓରି ପରୀକ୍ଷା|ପ୍ରଥମ ଥରରେ ପାସ",
     "ସରକାରୀ ପ୍ରଶ୍ନ|ବ୍ୟାଖ୍ୟା ସହିତ",
     "ପ୍ରକୃତ ଭଳି|ମକ ପରୀକ୍ଷା",
+    "ଛକରେ|କିଏ ଆଗ ଯିବ?",
     "ବିଷୟ ଅନୁସାରେ|ଅଧ୍ୟୟନ",
     "ସମସ୍ତ ରାସ୍ତା ସଙ୍କେତ|ଓ ନିୟମ"
    ]
@@ -688,6 +736,7 @@
     "ਥਿਊਰੀ ਟੈਸਟ|ਪਹਿਲੀ ਵਾਰ ਪਾਸ",
     "ਅਧਿਕਾਰਤ ਸਵਾਲ|ਵਿਆਖਿਆ ਨਾਲ",
     "ਅਸਲੀ ਵਰਗੀ|ਮੌਕ ਪ੍ਰੀਖਿਆ",
+    "ਚੌਰਾਹੇ ਤੇ|ਪਹਿਲਾਂ ਕੌਣ ਜਾਵੇਗਾ?",
     "ਵਿਸ਼ੇ ਅਨੁਸਾਰ|ਪੜ੍ਹਾਈ",
     "ਸਾਰੇ ਸੜਕ ਸੰਕੇਤ|ਅਤੇ ਨਿਯਮ"
    ]
@@ -703,6 +752,7 @@
     "தியரி தேர்வில்|முதல் முறையே வெற்றி",
     "அதிகாரப்பூர்வ கேள்விகள்|விளக்கத்துடன்",
     "உண்மையைப் போல|மாதிரித் தேர்வு",
+    "சந்திப்பில்|யார் முதலில்?",
     "தலைப்பு வாரியாக|படிப்பு",
     "அனைத்து சாலைக் குறியீடுகள்|மற்றும் விதிகள்"
    ]
@@ -718,6 +768,7 @@
     "థియరీ పరీక్ష|మొదటిసారే పాస్",
     "అధికారిక ప్రశ్నలు|వివరణతో",
     "అసలు లాంటి|మాక్ పరీక్ష",
+    "కూడలిలో|ముందు ఎవరు?",
     "అంశాల వారీగా|చదువు",
     "అన్ని రహదారి సంకేతాలు|మరియు నియమాలు"
    ]
