@@ -31,6 +31,8 @@ struct SignsTrainerView: View {
     @State private var cardStart = Date()
     @State private var now = Date()
     @State private var finished = false
+    /// Changes with every new round, so the card timer restarts even when the index stays 0.
+    @State private var round = 0
 
     private static let roundSize = 20
     private let groups = DataStore.shared.signs.groups.filter { $0.id != "7" }
@@ -48,7 +50,7 @@ struct SignsTrainerView: View {
         .background(Palette.background)
         .navigationTitle("Тренажер знаків")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: index) {
+        .task(id: "\(round)-\(index)") {
             guard !cards.isEmpty, !finished, speed != .calm else { return }
             while !Task.isCancelled && picked == nil {
                 try? await Task.sleep(for: .milliseconds(100))
@@ -106,6 +108,7 @@ struct SignsTrainerView: View {
             return Card(sign: sign, options: (wrong + [sign]).shuffled())
         }
         index = 0
+        round += 1
         score = 0
         missed = []
         picked = nil
@@ -186,12 +189,12 @@ struct SignsTrainerView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + (right ? 0.6 : 1.4)) {
             guard !finished else { return }
             if index + 1 < cards.count {
+                cardStart = Date()
+                now = Date()
                 withAnimation(.spring(response: 0.35)) {
                     index += 1
                     picked = nil
                 }
-                cardStart = Date()
-                now = Date()
             } else {
                 best = max(best, score)
                 withAnimation(.spring) { finished = true }

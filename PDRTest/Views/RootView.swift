@@ -17,7 +17,7 @@ struct RootView: View {
             }
         }
         .sheet(item: $app.paywall) { PaywallView(request: $0) }
-        .fullScreenCover(item: $app.session) { SessionView(request: $0) }
+        .fullScreenCover(item: $app.session) { SessionView(request: $0).id($0.id) }
         .fullScreenCover(isPresented: $app.examRunning) { ExamView() }
         .onAppear(perform: openScreenshotScene)
         .onOpenURL { url in

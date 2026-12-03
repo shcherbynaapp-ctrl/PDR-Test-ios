@@ -264,7 +264,7 @@ struct CrossingGameView: View {
 
     private var legend: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("Стрілка на авто — куди воно їде", systemImage: "arrow.turn.up.right")
+            Label("Пунктирна стрілка — куди їде транспорт", systemImage: "arrow.turn.up.right")
             HStack(spacing: 6) {
                 MainRoadSignShape().fill(Palette.yellow).frame(width: 14, height: 14)
                 Text("Головна дорога")
@@ -329,7 +329,12 @@ struct CrossingBoard: View {
             let side = min(geo.size.width, geo.size.height)
             let road = side * 0.34
             ZStack {
-                Canvas { ctx, size in drawRoads(ctx, side: side, road: road) }
+                Canvas { ctx, size in
+                    drawRoads(ctx, side: side, road: road)
+                    for vehicle in scenario.vehicles where !gone.contains(vehicle.id) {
+                        drawPath(ctx, for: vehicle, side: side, road: road)
+                    }
+                }
                 ForEach(Approach.allCases, id: \.self) { approach in
                     controlMark(for: approach, side: side, road: road)
                 }
@@ -365,6 +370,43 @@ struct CrossingBoard: View {
         dashes.move(to: CGPoint(x: 0, y: c)); dashes.addLine(to: CGPoint(x: c - road / 2, y: c))
         dashes.move(to: CGPoint(x: c + road / 2, y: c)); dashes.addLine(to: CGPoint(x: side, y: c))
         ctx.stroke(dashes, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 2, dash: [10, 8]))
+    }
+
+    /// Where a vehicle will go: a line from its front through the crossing, with an arrowhead.
+    private func drawPath(_ ctx: GraphicsContext, for v: CrossingVehicle, side: CGFloat, road: CGFloat) {
+        let lane = road / 4
+        let start = point(v.from, x: lane, y: road / 2 + 2, side: side)
+        let end: CGPoint
+        let control: CGPoint
+        switch v.move {
+        case .straight:
+            end = point(v.from, x: lane, y: -road / 2 - road * 0.45, side: side)
+            control = point(v.from, x: lane, y: 0, side: side)
+        case .left:
+            end = point(v.from, x: -road / 2 - road * 0.45, y: -road / 4, side: side)
+            control = point(v.from, x: lane, y: -road / 4, side: side)
+        case .right:
+            end = point(v.from, x: road / 2 + road * 0.45, y: road / 4, side: side)
+            control = point(v.from, x: lane, y: road / 4, side: side)
+        }
+        var path = Path()
+        path.move(to: start)
+        path.addQuadCurve(to: end, control: control)
+        let color = v.kind == .emergency ? Color.white : v.color
+        ctx.stroke(path, with: .color(.black.opacity(0.35)), style: StrokeStyle(lineWidth: 7, lineCap: .round))
+        ctx.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 4, lineCap: .round, dash: [9, 6]))
+        // Arrowhead along the last part of the curve.
+        let dx = end.x - control.x, dy = end.y - control.y
+        let len = max(0.001, sqrt(dx * dx + dy * dy))
+        let ux = dx / len, uy = dy / len
+        let size = road * 0.16
+        var head = Path()
+        head.move(to: CGPoint(x: end.x + ux * size * 0.4, y: end.y + uy * size * 0.4))
+        head.addLine(to: CGPoint(x: end.x - ux * size * 0.6 - uy * size * 0.6, y: end.y - uy * size * 0.6 + ux * size * 0.6))
+        head.addLine(to: CGPoint(x: end.x - ux * size * 0.6 + uy * size * 0.6, y: end.y - uy * size * 0.6 - ux * size * 0.6))
+        head.closeSubpath()
+        ctx.fill(head, with: .color(color))
+        ctx.stroke(head, with: .color(.black.opacity(0.35)), lineWidth: 1)
     }
 
     @ViewBuilder
@@ -428,10 +470,11 @@ struct CrossingBoard: View {
                     }
                     .offset(y: -length * 0.12)
                 }
-                Image(systemName: v.move.symbol)
-                    .font(.system(size: width * 0.45, weight: .heavy))
-                    .foregroundStyle(v.kind == .emergency ? Color.black : Color.white)
-                    .offset(y: length * 0.14)
+                // Windscreen marks the front of the vehicle.
+                RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    .fill(Color.black.opacity(0.35))
+                    .frame(width: width * 0.7, height: max(4, length * 0.12))
+                    .offset(y: -length * 0.3)
             }
             .rotationEffect(.degrees(v.from.degrees + (isGone ? turn : 0)))
             .overlay(alignment: .center) {
@@ -440,7 +483,6 @@ struct CrossingBoard: View {
                     .foregroundStyle(.black)
                     .frame(width: width * 0.62, height: width * 0.62)
                     .background(.white, in: Circle())
-                    .offset(y: -0)
                     .opacity(isGone ? 0 : 1)
             }
             .modifier(ShakeEffect(amount: wrong == v.id ? 1 : 0))
