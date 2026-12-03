@@ -111,6 +111,7 @@ struct SettingsView: View {
                     Button { openURL(Links.support) } label: { Label("Допомога і зворотний зв'язок", systemImage: "questionmark.circle") }
                     Button { openURL(Links.privacy) } label: { Label("Політика конфіденційності", systemImage: "hand.raised") }
                     Button { openURL(Links.terms) } label: { Label("Умови використання", systemImage: "doc.text") }
+                    Button { openURL(Links.officialSource) } label: { Label("Офіційне джерело: hsc.gov.ua", systemImage: "building.columns") }
                 }
 
                 Section {
