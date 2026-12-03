@@ -98,7 +98,7 @@ enum CrossingScenarios {
                                     CrossingVehicle(id: "B", from: .north, move: .straight, color: red),
                                     CrossingVehicle(id: "C", from: .west, move: .right, color: green)],
                          order: [["B"], ["A"], ["C"]],
-                         explanation: "Між собою водії на головній дорозі роз'їжджаються за правилом повороту ліворуч: А пропускає зустрічного Б (п. 16.13). В на другорядній дорозі їде останнім (п. 16.11)."),
+                         explanation: "Між собою водії на головній дорозі роз'їжджаються як на рівнозначній: А повертає ліворуч і пропускає зустрічного Б, що їде прямо (п. 16.13). В на другорядній дорозі їде останнім (п. 16.11)."),
         CrossingScenario(id: "s8", title: "Двоє на другорядній", control: .mainRoad([.east, .west]),
                          vehicles: [CrossingVehicle(id: "A", from: .south, move: .straight, color: blue),
                                     CrossingVehicle(id: "B", from: .north, move: .left, color: red),
@@ -120,12 +120,13 @@ enum CrossingScenarios {
                          vehicles: [CrossingVehicle(id: "A", from: .south, move: .left, color: blue),
                                     CrossingVehicle(id: "B", from: .north, move: .straight, color: red)],
                          order: [["B"], ["A"]],
-                         explanation: "Обом горить зелений. Повертаючи ліворуч на зелений, водій пропускає зустрічні транспортні засоби, що їдуть прямо або праворуч. Першим їде Б."),
-        CrossingScenario(id: "s12", title: "Обидва ліворуч", control: .equal,
+                         explanation: "Обом горить зелений. Повертаючи ліворуч на зелений, водій пропускає зустрічні транспортні засоби, що їдуть прямо або праворуч (п. 16.6). Першим їде Б."),
+        CrossingScenario(id: "s12", title: "Ліворуч після всіх", control: .equal,
                          vehicles: [CrossingVehicle(id: "A", from: .south, move: .left, color: blue),
-                                    CrossingVehicle(id: "B", from: .north, move: .left, color: red)],
-                         order: [["A", "B"]],
-                         explanation: "Обидва повертають ліворуч назустріч одне одному. Їхні траєкторії не перетинаються: вони роз'їжджаються лівими боками й рушають одночасно."),
+                                    CrossingVehicle(id: "B", from: .east, move: .straight, color: red),
+                                    CrossingVehicle(id: "C", from: .north, move: .straight, color: green)],
+                         order: [["C"], ["B"], ["A"]],
+                         explanation: "Праворуч від В нікого немає — він їде першим. Б пропускає В, який для нього праворуч, і їде другим (п. 16.12). А повертає ліворуч: пропускає Б, що праворуч (п. 16.12), і зустрічного В, що їде прямо (п. 16.13), тому їде останнім."),
         CrossingScenario(id: "s13", title: "Ланцюжок пріоритетів", control: .equal,
                          vehicles: [CrossingVehicle(id: "A", from: .south, move: .straight, color: blue),
                                     CrossingVehicle(id: "B", from: .north, move: .right, color: red),
@@ -331,6 +332,9 @@ struct CrossingBoard: View {
             ZStack {
                 Canvas { ctx, size in
                     drawRoads(ctx, side: side, road: road)
+                    for vehicle in scenario.vehicles where vehicle.kind == .tram {
+                        drawRails(ctx, along: vehicle.from, side: side, road: road)
+                    }
                     for vehicle in scenario.vehicles where !gone.contains(vehicle.id) {
                         drawPath(ctx, for: vehicle, side: side, road: road)
                     }
@@ -370,6 +374,18 @@ struct CrossingBoard: View {
         dashes.move(to: CGPoint(x: 0, y: c)); dashes.addLine(to: CGPoint(x: c - road / 2, y: c))
         dashes.move(to: CGPoint(x: c + road / 2, y: c)); dashes.addLine(to: CGPoint(x: side, y: c))
         ctx.stroke(dashes, with: .color(.white.opacity(0.85)), style: StrokeStyle(lineWidth: 2, dash: [10, 8]))
+    }
+
+    /// Tram tracks across the whole crossing on the tram's road.
+    private func drawRails(_ ctx: GraphicsContext, along approach: Approach, side: CGFloat, road: CGFloat) {
+        var rails = Path()
+        for laneX in [road / 4, -road / 4] {
+            for offset in [-road * 0.07, road * 0.07] {
+                rails.move(to: point(approach, x: laneX + offset, y: side, side: side))
+                rails.addLine(to: point(approach, x: laneX + offset, y: -side, side: side))
+            }
+        }
+        ctx.stroke(rails, with: .color(Color(hex: 0xB8BCC6)), lineWidth: 2)
     }
 
     /// Where a vehicle will go: a line from its front through the crossing, with an arrowhead.
