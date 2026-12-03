@@ -69,6 +69,9 @@ final class AppState {
         category = LicenseCategory(rawValue: d.string(forKey: "category") ?? "") ?? .b
         let date = d.double(forKey: "examDate")
         examDate = date > 0 ? Date(timeIntervalSince1970: date) : nil
+        if ScreenshotMode.isOn {
+            examDate = Calendar.current.date(byAdding: .day, value: 12, to: .now)
+        }
     }
 
     func showPaywall(_ source: PaywallSource, exam: ExamRecord? = nil) {

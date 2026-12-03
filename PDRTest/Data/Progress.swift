@@ -337,13 +337,15 @@ final class ProgressStore {
     /// Demo progress for App Store screenshots.
     func seedDemo(pool: [Question]) {
         var rng = SeededGenerator(seed: 7)
-        for (index, q) in pool.enumerated() where index % 5 != 4 {
-            let correct = Double.random(in: 0...1, using: &rng) < 0.84
+        // A learner who is almost ready: nearly all questions seen, most of
+        // them answered right several times in a row (pass chance about 85%).
+        for (index, q) in pool.enumerated() where index % 33 != 32 {
+            let correct = Double.random(in: 0...1, using: &rng) < 0.96
             var s = QuestionStat()
-            s.right = correct ? 2 : 1
+            s.right = correct ? 3 : 1
             s.wrong = correct ? 0 : 1
-            s.streak = correct ? 2 : 0
-            s.box = correct ? 2 : 0
+            s.streak = correct ? 3 : 0
+            s.box = correct ? 3 : 0
             s.lastAnswerCorrect = correct
             s.lastSeen = .now.addingTimeInterval(-Double(index) * 300)
             s.due = .now.addingTimeInterval(correct ? 86_400 * 2 : -60)
