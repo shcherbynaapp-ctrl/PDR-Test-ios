@@ -180,10 +180,16 @@ def compose_template(ui, title, script, tpl):
     out = img.copy()
     x0, y0, x1, y1 = box
     bw, bh = x1 - x0, y1 - y0
-    k = max(bw / ui.width, bh / ui.height)
+    if y1 >= SIZE[1] - 2:
+        # The phone runs off the bottom edge: fill the screen width and show the
+        # app from its top; the part below the edge is cut, as on the phone.
+        k = bw / ui.width
+    else:
+        k = max(bw / ui.width, bh / ui.height)
     sw, sh = round(ui.width * k), round(ui.height * k)
     screen = ui.convert("RGB").resize((sw, sh), Image.LANCZOS)
-    cx, cy = (sw - bw) // 2, (sh - bh) // 2
+    cx = (sw - bw) // 2
+    cy = 0 if y1 >= SIZE[1] - 2 else (sh - bh) // 2
     layer = Image.new("RGB", SIZE)
     layer.paste(screen.crop((cx, cy, cx + bw, cy + bh)), (x0, y0))
     out.paste(layer, (0, 0), mask)
