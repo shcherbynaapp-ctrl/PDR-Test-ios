@@ -238,7 +238,7 @@ struct SessionView: View {
 
                 if lockedInTheme > 0 {
                     LockedCard(title: "Ще \(lockedInTheme) \(Plural.questions(lockedInTheme)) цієї теми",
-                               text: "Відкрийте всі питання бази ГСЦ з Premium.") {
+                               text: "Відкрийте всі питання бази ГСЦ з Преміум.") {
                         showPaywall = PaywallRequest(source: .lockedTheme)
                     }
                 }

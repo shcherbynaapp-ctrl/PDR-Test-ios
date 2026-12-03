@@ -33,8 +33,8 @@ struct ExamIntroView: View {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "info.circle.fill").foregroundStyle(Palette.brand)
                         Text(ExamAllowance.started < Access.freeExams
-                             ? "У безкоштовній версії доступна одна спроба іспиту. З Premium — без обмежень."
-                             : "Безкоштовну спробу використано. Безліміт іспитів — у Premium.")
+                             ? "У безкоштовній версії доступна одна спроба іспиту. З Преміум — без обмежень."
+                             : "Безкоштовну спробу використано. Безліміт іспитів — у Преміум.")
                             .font(.subheadline)
                             .fixedSize(horizontal: false, vertical: true)
                     }

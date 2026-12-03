@@ -70,7 +70,7 @@ struct PaywallView: View {
         case .secondExam: return "Безлімітні іспити"
         case .lockedTheme: return "Відкрийте всі питання"
         case .explanation: return "Розумійте, а не зубріть"
-        default: return "ПДР Тест Premium"
+        default: return "ПДР Тест Преміум"
         }
     }
 
@@ -125,7 +125,7 @@ struct PaywallView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text("У безкоштовній версії доступний один іспит. З Premium — безліміт спроб і всі питання тем, де були помилки.")
+            Text("У безкоштовній версії доступний один іспит. З Преміум — безліміт спроб і всі питання тем, де були помилки.")
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
         }

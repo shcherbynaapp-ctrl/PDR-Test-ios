@@ -50,7 +50,7 @@ struct PremiumBadge: View {
         .padding(.horizontal, small ? 5 : 7)
         .padding(.vertical, 3)
         .background(Palette.premiumGradient, in: Capsule())
-        .accessibilityLabel("Premium")
+        .accessibilityLabel("Преміум")
     }
 }
 

@@ -28,7 +28,7 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     if !store.isPremium {
                         Button { app.showPaywall(.home) } label: { PremiumBadge() }
-                            .accessibilityLabel("Отримати Premium")
+                            .accessibilityLabel("Отримати Преміум")
                     }
                 }
             }
@@ -110,7 +110,7 @@ struct HomeView: View {
                     if !store.isPremium {
                         HStack(spacing: 6) {
                             PremiumBadge(small: true)
-                            Text("Прогноз у Premium").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                            Text("Прогноз у Преміум").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                         }
                     }
                 }

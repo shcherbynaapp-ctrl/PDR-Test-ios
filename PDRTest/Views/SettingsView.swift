@@ -20,6 +20,8 @@ struct SettingsView: View {
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
 
+                if Store.testerToolsEnabled { testerSection }
+
                 Section("Навчання") {
                     Button { showCategory = true } label: {
                         row("Категорія", value: app.category.label, symbol: app.category.symbol)
@@ -97,6 +99,20 @@ struct SettingsView: View {
         }
     }
 
+    /// Only in Debug and tester TestFlight builds, never in the App Store build.
+    private var testerSection: some View {
+        @Bindable var store = store
+        return Section {
+            Toggle(isOn: $store.testerPremium) {
+                Label("Преміум без покупки", systemImage: "wrench.and.screwdriver.fill")
+            }
+        } header: {
+            Text("Тестування")
+        } footer: {
+            Text("Є лише в тестовій збірці, щоб перевірити Преміум. У версії з App Store цього перемикача немає.")
+        }
+    }
+
     private var premiumCard: some View {
         Group {
             if store.isPremium {
@@ -105,7 +121,7 @@ struct SettingsView: View {
                         .frame(width: 52, height: 52)
                         .background(Palette.premiumGradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Premium активний").font(.headline)
+                        Text("Преміум активний").font(.headline)
                         Text("Усі питання, безліміт іспитів і пояснення відкриті.")
                             .font(.subheadline).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -119,7 +135,7 @@ struct SettingsView: View {
                             .frame(width: 52, height: 52)
                             .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Отримати Premium").font(.headline).foregroundStyle(.white)
+                            Text("Отримати Преміум").font(.headline).foregroundStyle(.white)
                             Text("Усі 2332 питання, безліміт іспитів, пояснення і прогноз")
                                 .font(.subheadline).foregroundStyle(.white.opacity(0.9))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -137,9 +153,9 @@ struct SettingsView: View {
 
     private var lockedStats: some View {
         VStack(spacing: 18) {
-            EmptyStateView(symbol: "chart.bar.fill", title: "Статистика в Premium",
+            EmptyStateView(symbol: "chart.bar.fill", title: "Статистика в Преміум",
                            text: "Прогрес за кожною темою, історія іспитів і шанс скласти іспит.")
-            Button("Відкрити Premium") { app.showPaywall(.lockedFeature) }
+            Button("Відкрити Преміум") { app.showPaywall(.lockedFeature) }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.horizontal)
         }

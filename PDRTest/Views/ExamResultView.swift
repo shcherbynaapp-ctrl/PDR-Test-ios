@@ -42,7 +42,7 @@ struct ExamResultView: View {
                     if !missed.isEmpty { mistakesList }
                     if !store.isPremium {
                         LockedCard(title: "Безліміт іспитів і всі питання",
-                                   text: "Тренуйтеся до впевненого результату з Premium.") {
+                                   text: "Тренуйтеся до впевненого результату з Преміум.") {
                             paywall = PaywallRequest(source: .afterFirstExam, exam: record)
                         }
                     }

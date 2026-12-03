@@ -29,7 +29,7 @@ struct MistakesView: View {
                 if locked > 0 {
                     Section {
                         LockedCard(title: "Ще \(locked) \(Plural.mistakes(locked)) у закритих питаннях",
-                                   text: "Помилки з іспиту в питаннях, що відкриваються в Premium.") {
+                                   text: "Помилки з іспиту в питаннях, що відкриваються в Преміум.") {
                             app.showPaywall(.mistakes)
                         }
                         .listRowInsets(EdgeInsets())
