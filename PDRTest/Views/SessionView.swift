@@ -17,6 +17,8 @@ struct SessionView: View {
     @State private var finished = false
     @State private var showPaywall: PaywallRequest?
     @State private var showReview = false
+    @State private var shownAt = Date()
+    @AppStorage(PrefKeys.instantAnswers) private var instant = true
 
     private var questions: [Question] {
         request.questionIds.compactMap { DataStore.shared.questionsById[$0] }
@@ -39,7 +41,7 @@ struct SessionView: View {
                     Button { close() } label: { Image(systemName: "xmark") }
                         .accessibilityLabel("Закрити")
                 }
-                if !finished && !questions.isEmpty {
+                if !finished && !questions.isEmpty && instant {
                     ToolbarItem(placement: .topBarTrailing) {
                         HStack(spacing: 10) {
                             Label("\(right)", systemImage: "checkmark.circle.fill").foregroundStyle(Palette.green)
@@ -87,9 +89,9 @@ struct SessionView: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        QuestionContent(question: question, selected: selected, reveal: true) { answer($0, for: question) }
+                        QuestionContent(question: question, selected: selected, reveal: instant) { answer($0, for: question) }
                             .id("top")
-                        if selected != nil {
+                        if selected != nil && instant {
                             explanation(for: question)
                                 .id("explanation")
                                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -98,9 +100,12 @@ struct SessionView: View {
                     .padding()
                     .padding(.bottom, 90)
                 }
-                .onChange(of: index) { _, _ in proxy.scrollTo("top", anchor: .top) }
+                .onChange(of: index) { _, _ in
+                    proxy.scrollTo("top", anchor: .top)
+                    shownAt = Date()
+                }
                 .onChange(of: selected) { _, value in
-                    if value != nil {
+                    if value != nil && instant {
                         withAnimation(.easeInOut(duration: 0.4).delay(0.25)) { proxy.scrollTo("explanation", anchor: .bottom) }
                     }
                 }
@@ -144,14 +149,22 @@ struct SessionView: View {
         guard selected == nil else { return }
         let correct = option == question.correctIndex
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { selected = option }
-        progress.record(question, correct: correct)
+        progress.record(question, correct: correct, seconds: Date().timeIntervalSince(shownAt))
         if correct {
             right += 1
-            Haptics.success()
         } else {
             wrong += 1
             wrongIds.append(question.id)
-            Haptics.error()
+        }
+        if instant {
+            correct ? Haptics.success() : Haptics.error()
+        } else {
+            // Exam-like mode: no hint which answer is right, move on by itself.
+            Haptics.tap()
+            let answered = index
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
+                if index == answered && selected != nil && !finished { next() }
+            }
         }
     }
 
@@ -171,6 +184,7 @@ struct SessionView: View {
                 progress.marathonPosition = 0
                 progress.saveMarathon()
             }
+            if request.kind == .daily { progress.recordDaily(score: right) }
             withAnimation(.spring) { finished = true }
             AppAnalytics.log("session_finish", ["kind": kindName, "right": right, "wrong": wrong])
             let total = right + wrong
@@ -195,6 +209,7 @@ struct SessionView: View {
         case .review: return "review"
         case .marathon: return "marathon"
         case .hard: return "hard"
+        case .daily: return "daily"
         case .custom: return "custom"
         }
     }
@@ -236,9 +251,11 @@ struct SessionView: View {
                     .card()
                 }
 
+                if !wrongIds.isEmpty { reviewList }
+
                 if lockedInTheme > 0 {
                     LockedCard(title: "Ще \(lockedInTheme) \(Plural.questions(lockedInTheme)) цієї теми",
-                               text: "Відкрийте всі питання бази ГСЦ з Premium.") {
+                               text: "Відкрийте всі питання бази ГСЦ з Преміум.") {
                         showPaywall = PaywallRequest(source: .lockedTheme)
                     }
                 }
@@ -254,6 +271,25 @@ struct SessionView: View {
             }
             .padding()
         }
+    }
+
+    /// Wrong answers with the right ones (most useful in the exam-like mode).
+    private var reviewList: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Розбір помилок").font(.headline)
+            ForEach(wrongIds, id: \.self) { id in
+                if let q = DataStore.shared.questionsById[id] {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(q.text).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                        Label(q.options[q.correctIndex], systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Palette.green)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+        }
+        .card()
     }
 
     private func restart(with ids: [String]) {

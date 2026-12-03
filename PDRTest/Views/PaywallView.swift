@@ -16,6 +16,8 @@ struct PaywallView: View {
         ("book.closed.fill", "Пояснення з пунктом ПДР", "Чому відповідь правильна — прямо з Правил"),
         ("brain.head.profile", "Розумне повторення", "Помилки повертаються саме тоді, коли починаєте забувати"),
         ("gauge.with.dots.needle.67percent", "Прогноз складання", "Шанс скласти іспит і слабкі теми"),
+        ("arrow.triangle.merge", "Тренажери", "Знаки на швидкість і перехрестя: хто їде першим"),
+        ("calendar.badge.clock", "Персональний план", "Що повторити сьогодні, нагадування і прогноз на дату іспиту"),
         ("flame.fill", "Марафон і топ-100 складних", "Усі питання поспіль і найхитріші з них"),
     ]
 
@@ -70,7 +72,7 @@ struct PaywallView: View {
         case .secondExam: return "Безлімітні іспити"
         case .lockedTheme: return "Відкрийте всі питання"
         case .explanation: return "Розумійте, а не зубріть"
-        default: return "ПДР Тест Premium"
+        default: return "ПДР Тест Преміум"
         }
     }
 
@@ -125,7 +127,7 @@ struct PaywallView: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text("У безкоштовній версії доступний один іспит. З Premium — безліміт спроб і всі питання тем, де були помилки.")
+            Text("У безкоштовній версії доступний один іспит. З Преміум — безліміт спроб і всі питання тем, де були помилки.")
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
         }

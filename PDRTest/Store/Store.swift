@@ -19,6 +19,8 @@ final class Store {
     private(set) var products: [Product] = []
     private(set) var loadState: LoadState = .loading
     private(set) var isPremium: Bool
+    /// An active subscription, as StoreKit reports it.
+    private var purchased: Bool
     private(set) var activeProductId: String?
     private(set) var trialEligible: [String: Bool] = [:]
     var purchasing = false
@@ -27,8 +29,29 @@ final class Store {
     private var updates: Task<Void, Never>?
     private static let cacheKey = "premiumCached"
 
+    /// Tester tools exist only in Debug builds and in TestFlight builds made
+    /// with the TESTER flag (TestFlight workflow, "tester_premium" input).
+    /// The App Store build is compiled without them.
+    #if DEBUG || TESTER
+    static let testerToolsEnabled = true
+    #else
+    static let testerToolsEnabled = false
+    #endif
+    private static let testerKey = "testerPremium"
+
+    /// Turns Premium on without a purchase, for testing. Always false in App Store builds.
+    var testerPremium: Bool {
+        didSet {
+            UserDefaults.standard.set(testerPremium, forKey: Self.testerKey)
+            updatePremium()
+        }
+    }
+
     init() {
-        isPremium = ScreenshotMode.premium || UserDefaults.standard.bool(forKey: Self.cacheKey)
+        purchased = UserDefaults.standard.bool(forKey: Self.cacheKey)
+        testerPremium = Self.testerToolsEnabled && UserDefaults.standard.bool(forKey: Self.testerKey)
+        isPremium = false
+        updatePremium()
         guard !ScreenshotMode.isOn else { return }
         updates = Task { [weak self] in
             for await result in Transaction.updates {
@@ -73,9 +96,14 @@ final class Store {
             active = transaction.productID
         }
         activeProductId = active
-        isPremium = active != nil
-        UserDefaults.standard.set(isPremium, forKey: Self.cacheKey)
+        purchased = active != nil
+        UserDefaults.standard.set(purchased, forKey: Self.cacheKey)
+        updatePremium()
         AppAnalytics.setUserProperty(isPremium ? "premium" : "free", for: "plan")
+    }
+
+    private func updatePremium() {
+        isPremium = ScreenshotMode.premium || purchased || (Self.testerToolsEnabled && testerPremium)
     }
 
     /// Returns true when the subscription is active after the purchase.
@@ -95,7 +123,7 @@ final class Store {
             case .success(.unverified):
                 message = "Не вдалося перевірити покупку. Спробуйте ще раз."
             case .pending:
-                message = "Покупка очікує підтвердження. Premium відкриється, щойно її схвалять."
+                message = "Покупка очікує підтвердження. Преміум відкриється, щойно її схвалять."
             case .userCancelled:
                 AppAnalytics.log("purchase_cancel", ["product": product.id, "source": source])
             @unknown default:
@@ -118,7 +146,7 @@ final class Store {
             return
         }
         await refreshEntitlements()
-        message = isPremium ? "Premium відновлено." : "Активних підписок на цьому Apple ID не знайдено."
+        message = isPremium ? "Преміум відновлено." : "Активних підписок на цьому Apple ID не знайдено."
         AppAnalytics.log("restore", ["found": isPremium ? 1 : 0])
     }
 

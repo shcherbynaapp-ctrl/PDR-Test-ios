@@ -51,13 +51,14 @@ enum ExamBuilder {
 /// exact probability of at most 2 mistakes among the 20 questions.
 @MainActor
 enum Readiness {
-    static func passChance(progress: ProgressStore, category: LicenseCategory) -> Double {
+    /// `masteryBoost` raises every bucket's mean mastery (forecasts).
+    static func passChance(progress: ProgressStore, category: LicenseCategory, masteryBoost: Double = 0) -> Double {
         let all = DataStore.shared.questions(for: category)
         var probabilities: [Double] = []
         for bucket in ExamBuilder.buckets(for: category) {
             let pool = all.filter { bucket.majors($0.major) }
             guard !pool.isEmpty else { continue }
-            let mean = pool.reduce(0.0) { $0 + (progress.stat($1.id)?.mastery ?? 0.5) } / Double(pool.count)
+            let mean = min(0.97, masteryBoost + pool.reduce(0.0) { $0 + (progress.stat($1.id)?.mastery ?? 0.5) } / Double(pool.count))
             probabilities += Array(repeating: mean, count: bucket.count)
         }
         // dist[k] = probability of k mistakes so far (k ≤ 3, 3 means “3 or more”).

@@ -4,6 +4,7 @@ struct ExamIntroView: View {
     @Environment(AppState.self) private var app
     @Environment(Store.self) private var store
     @Environment(ProgressStore.self) private var progress
+    @AppStorage(PrefKeys.centreStyle) private var centreStyle = false
 
     var body: some View {
         ScrollView {
@@ -29,12 +30,14 @@ struct ExamIntroView: View {
                 }
                 .card()
 
+                centreStyleCard
+
                 if !store.isPremium {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "info.circle.fill").foregroundStyle(Palette.brand)
                         Text(ExamAllowance.started < Access.freeExams
-                             ? "У безкоштовній версії доступна одна спроба іспиту. З Premium — без обмежень."
-                             : "Безкоштовну спробу використано. Безліміт іспитів — у Premium.")
+                             ? "У безкоштовній версії доступна одна спроба іспиту. З Преміум — без обмежень."
+                             : "Безкоштовну спробу використано. Безліміт іспитів — у Преміум.")
                             .font(.subheadline)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -52,6 +55,29 @@ struct ExamIntroView: View {
         }
         .background(Palette.background)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var centreStyleCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if store.isPremium {
+                Toggle(isOn: $centreStyle) {
+                    Label("Режим сервісного центру", systemImage: "desktopcomputer")
+                }
+            } else {
+                Button { app.showPaywall(.lockedFeature) } label: {
+                    HStack {
+                        Label("Режим сервісного центру", systemImage: "desktopcomputer").foregroundStyle(.primary)
+                        Spacer()
+                        PremiumBadge()
+                    }
+                }
+            }
+            Text("Екран як на іспиті: усі 20 номерів, вибір відповіді з підтвердженням і без підказки, чи правильно. Результат — наприкінці.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .card()
     }
 
     private func rule(_ symbol: String, _ text: String) -> some View {

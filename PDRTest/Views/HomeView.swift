@@ -14,9 +14,13 @@ struct HomeView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     topBar
+                    planCard
+                    dailyCard
                     readinessCard
                     examCard
                     tiles
+                    sectionTitle("Корисне")
+                    extraTiles
                     disclaimer
                 }
                 .padding(.horizontal)
@@ -25,10 +29,16 @@ struct HomeView: View {
             .background(Palette.background)
             .navigationTitle("ПДР Тест")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink(value: HomeRoute.search) {
+                        Image(systemName: "magnifyingglass")
+                    }
+                    .accessibilityLabel("Пошук")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     if !store.isPremium {
                         Button { app.showPaywall(.home) } label: { PremiumBadge() }
-                            .accessibilityLabel("Отримати Premium")
+                            .accessibilityLabel("Отримати Преміум")
                     }
                 }
             }
@@ -38,13 +48,138 @@ struct HomeView: View {
                 case .review: ReviewHubView()
                 case .stats: StatsView()
                 case .examIntro: ExamIntroView()
+                case .search: SearchView()
+                case .plan: PlanView()
+                case .achievements: AchievementsView()
+                case .fines: FinesView()
+                case .examDay: ExamDayView()
+                case .practical: PracticalExamView()
+                case .signsTrainer: SignsTrainerView()
+                case .crossings: IntersectionsView()
                 }
             }
             .sheet(isPresented: $showCategory) { CategoryPickerSheet() }
         }
     }
 
-    enum HomeRoute: Hashable { case mistakes, review, stats, examIntro }
+    enum HomeRoute: Hashable {
+        case mistakes, review, stats, examIntro, search, plan, achievements, fines, examDay, practical, signsTrainer, crossings
+    }
+
+    private func sectionTitle(_ text: String) -> some View {
+        Text(text)
+            .font(.title3.weight(.bold))
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 4)
+    }
+
+    // MARK: Plan and daily challenge
+
+    private var planCard: some View {
+        let goal = StudyPlan.dailyGoal(progress: progress, pool: openPool, daysLeft: app.daysToExam)
+        let done = progress.answeredToday()
+        return NavigationLink(value: HomeRoute.plan) {
+            HStack(spacing: 14) {
+                ZStack {
+                    ProgressRing(value: Double(done) / Double(max(1, goal)), lineWidth: 7,
+                                 color: done >= goal ? Palette.green : Palette.brand)
+                    if let days = app.daysToExam, days >= 0 {
+                        VStack(spacing: -2) {
+                            Text("\(days)").font(.headline.weight(.heavy).monospacedDigit())
+                            Text("дн.").font(.caption2).foregroundStyle(.secondary)
+                        }
+                    } else {
+                        Image(systemName: "calendar").font(.title3).foregroundStyle(Palette.brand)
+                    }
+                }
+                .frame(width: 58, height: 58)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(planTitle).font(.headline).foregroundStyle(.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(done >= goal ? "Норму на сьогодні виконано" : "Сьогодні: \(min(done, goal)) з \(goal) \(Plural.questions(goal))")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
+            .card()
+        }
+        .buttonStyle(PressableStyle())
+    }
+
+    private var planTitle: String {
+        guard let days = app.daysToExam, days >= 0 else { return "Вкажіть дату іспиту" }
+        if days == 0 { return "Іспит сьогодні — успіху!" }
+        return "До іспиту \(days) \(Plural.days(days))"
+    }
+
+    private var dailyCard: some View {
+        let done = progress.dailyScoreToday
+        let streak = progress.dailyStreak
+        return Button { startDaily() } label: {
+            HStack(spacing: 14) {
+                Image(systemName: done == nil ? "flame.fill" : "checkmark.seal.fill")
+                    .font(.title2)
+                    .foregroundStyle(.white)
+                    .frame(width: 52, height: 52)
+                    .background(done == nil ? AnyShapeStyle(Palette.premiumGradient) : AnyShapeStyle(Palette.green),
+                                in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .symbolEffect(.bounce, value: done == nil)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(done == nil ? "Виклик дня: 10 питань" : "Виклик дня: \(done ?? 0) з \(ProgressStore.dailySize)")
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(streak > 0 ? "Серія: \(streak) \(Plural.days(streak)) поспіль" : "Щодня нові питання. Почніть серію!")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                Text(done == nil ? "Почати" : "Ще раз")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Palette.brand)
+            }
+            .card()
+        }
+        .buttonStyle(PressableStyle())
+    }
+
+    private func startDaily() {
+        app.session = SessionRequest(kind: .daily, title: "Виклик дня",
+                                     questionIds: progress.dailyQuestionIds(pool: openPool))
+    }
+
+    // MARK: Useful
+
+    private var extraTiles: some View {
+        let level = Achievements.level(progress)
+        return LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            NavigationLink(value: HomeRoute.achievements) {
+                FeatureTile(title: "Досягнення", subtitle: "Рівень \(level.index + 1): \(level.title)",
+                            symbol: "trophy.fill", color: Palette.yellow)
+            }
+            .buttonStyle(PressableStyle())
+            NavigationLink(value: HomeRoute.examDay) {
+                FeatureTile(title: "День іспиту", subtitle: "Документи й запис у ТСЦ",
+                            symbol: "checklist", color: Palette.brand)
+            }
+            .buttonStyle(PressableStyle())
+            NavigationLink(value: HomeRoute.fines) {
+                FeatureTile(title: "Штрафи", subtitle: "Порушення й суми за КУпАП",
+                            symbol: "banknote.fill", color: Palette.red)
+            }
+            .buttonStyle(PressableStyle())
+            premiumTile(title: "Практичний іспит", subtitle: "Вправи, маршрут, помилки",
+                        symbol: "steeringwheel", color: Palette.green) {
+                AnyView(NavigationLink(value: HomeRoute.practical) {
+                    tileLabel("Практичний іспит", "Вправи, маршрут, помилки", "steeringwheel", Palette.green)
+                }
+                .buttonStyle(PressableStyle()))
+            }
+        }
+    }
 
     private var topBar: some View {
         HStack(spacing: 10) {
@@ -110,7 +245,7 @@ struct HomeView: View {
                     if !store.isPremium {
                         HStack(spacing: 6) {
                             PremiumBadge(small: true)
-                            Text("Прогноз у Premium").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                            Text("Прогноз у Преміум").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -210,6 +345,22 @@ struct HomeView: View {
                         symbol: "bolt.fill", color: .purple) {
                 AnyView(Button { startHard() } label: {
                     tileLabel("Топ-\(hardCount) складних", "Найхитріші питання", "bolt.fill", .purple)
+                }
+                .buttonStyle(PressableStyle()))
+            }
+
+            premiumTile(title: "Тренажер знаків", subtitle: "Упізнай знак за 3 секунди", symbol: "bolt.circle.fill",
+                        color: Palette.orange) {
+                AnyView(NavigationLink(value: HomeRoute.signsTrainer) {
+                    tileLabel("Тренажер знаків", "Упізнай знак за 3 секунди", "bolt.circle.fill", Palette.orange)
+                }
+                .buttonStyle(PressableStyle()))
+            }
+
+            premiumTile(title: "Перехрестя", subtitle: "Хто їде першим?", symbol: "arrow.triangle.merge",
+                        color: .indigo) {
+                AnyView(NavigationLink(value: HomeRoute.crossings) {
+                    tileLabel("Перехрестя", "Хто їде першим?", "arrow.triangle.merge", .indigo)
                 }
                 .buttonStyle(PressableStyle()))
             }

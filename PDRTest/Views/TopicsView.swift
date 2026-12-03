@@ -161,7 +161,7 @@ struct TopicDetailView: View {
 
     private var lockedBanner: some View {
         LockedCard(title: "Відкрито \(open.count) з \(all.count) \(Plural.questions(all.count))",
-                   text: "Решта питань теми — у Premium.") {
+                   text: "Решта питань теми — у Преміум.") {
             app.showPaywall(.lockedTheme)
         }
     }

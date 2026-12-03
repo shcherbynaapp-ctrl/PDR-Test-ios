@@ -2,7 +2,10 @@ import SwiftUI
 
 /// All road signs with pictures and descriptions from section 33, free.
 struct SignsView: View {
+    @Environment(AppState.self) private var app
+    @Environment(Store.self) private var store
     @State private var search = ""
+    @State private var showTrainer = false
     @State private var selected: RoadSign?
     private let groups = DataStore.shared.signs.groups
 
@@ -36,6 +39,16 @@ struct SignsView: View {
             .background(Palette.background)
             .navigationTitle("Дорожні знаки")
             .searchable(text: $search, prompt: "Номер або назва знака")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        if store.isPremium { showTrainer = true } else { app.showPaywall(.lockedFeature) }
+                    } label: {
+                        Label("Тренажер", systemImage: "bolt.circle")
+                    }
+                }
+            }
+            .navigationDestination(isPresented: $showTrainer) { SignsTrainerView() }
             .sheet(item: $selected) { SignDetailView(sign: $0) }
         }
     }

@@ -15,6 +15,12 @@ struct ExamView: View {
     @State private var result: ExamRecord?
     @State private var confirmExit = false
     @State private var advancing = false
+    @State private var pending: Int?
+    @State private var shownAt = Date()
+    @AppStorage(PrefKeys.centreStyle) private var centreStylePref = false
+
+    /// Service-centre style screen: no hint whether an answer was right, answer with a confirm button.
+    private var centreStyle: Bool { centreStylePref && store.isPremium }
 
     private var mistakes: Int {
         zip(questions, answers).filter { q, a in a != nil && a != q.correctIndex }.count
@@ -72,9 +78,17 @@ struct ExamView: View {
     private var examBody: some View {
         VStack(spacing: 0) {
             header
-            numberStrip
+            if centreStyle { numberGrid } else { numberStrip }
             ScrollView {
-                QuestionContent(question: questions[current], selected: answers[current], reveal: true) { pick($0) }
+                QuestionContent(question: questions[current], selected: answers[current] ?? (centreStyle ? pending : nil),
+                                reveal: !centreStyle, allowsChange: centreStyle && answers[current] == nil) { option in
+                    if centreStyle {
+                        Haptics.tap()
+                        withAnimation(.easeOut(duration: 0.15)) { pending = option }
+                    } else {
+                        pick(option)
+                    }
+                }
                     .padding()
                     .padding(.bottom, 90)
                     .id(questions[current].id)
@@ -82,6 +96,10 @@ struct ExamView: View {
                                             removal: .move(edge: .leading).combined(with: .opacity)))
             }
             .overlay(alignment: .bottom) { bottomBar }
+        }
+        .onChange(of: current) { _, _ in
+            pending = nil
+            shownAt = Date()
         }
         .confirmationDialog("Завершити іспит?", isPresented: $confirmExit, titleVisibility: .visible) {
             Button("Завершити і подивитися результат", role: .destructive) { finish(.abandoned) }
@@ -103,12 +121,18 @@ struct ExamView: View {
                 .foregroundStyle(remaining < 120 ? Palette.red : .primary)
                 .contentTransition(.numericText())
             Spacer()
-            HStack(spacing: 4) {
-                Image(systemName: "xmark.circle.fill")
-                Text("\(mistakes) з \(ExamRules.maxMistakes)")
+            if centreStyle {
+                Text("Питання \(current + 1) з \(questions.count)")
+                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.secondary)
+            } else {
+                HStack(spacing: 4) {
+                    Image(systemName: "xmark.circle.fill")
+                    Text("\(mistakes) з \(ExamRules.maxMistakes)")
+                }
+                .font(.subheadline.weight(.semibold).monospacedDigit())
+                .foregroundStyle(mistakes == 0 ? Color.secondary : Palette.red)
             }
-            .font(.subheadline.weight(.semibold).monospacedDigit())
-            .foregroundStyle(mistakes == 0 ? Color.secondary : Palette.red)
         }
         .padding(.horizontal)
         .padding(.top, 6)
@@ -146,6 +170,29 @@ struct ExamView: View {
         }
     }
 
+    /// All 20 numbers at once, answered ones greyed out without showing right or wrong.
+    private var numberGrid: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 10), spacing: 6) {
+            ForEach(questions.indices, id: \.self) { i in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) { current = i }
+                } label: {
+                    Text("\(i + 1)")
+                        .font(.caption.weight(.bold).monospacedDigit())
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                        .foregroundStyle(i == current ? Color.white : answers[i] == nil ? Color.primary : Color.secondary)
+                        .background(i == current ? Palette.brand : answers[i] == nil ? Palette.card : Palette.elevated,
+                                    in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .strokeBorder(Color.secondary.opacity(0.3), lineWidth: 1))
+                }
+                .accessibilityLabel("Питання \(i + 1)")
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 10)
+    }
+
     private func cellColor(_ i: Int) -> Color {
         guard let a = answers[i] else { return Palette.card }
         return a == questions[i].correctIndex ? Palette.green : Palette.red
@@ -155,7 +202,15 @@ struct ExamView: View {
 
     private var bottomBar: some View {
         HStack(spacing: 12) {
-            if answers[current] == nil {
+            if centreStyle && answers[current] == nil {
+                Button("Пропустити") { goToNextOpen() }
+                    .buttonStyle(SecondaryButtonStyle())
+                Button("Відповісти") {
+                    if let pending { pick(pending) }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(pending == nil)
+            } else if answers[current] == nil {
                 Button("Пропустити") { goToNextOpen() }
                     .buttonStyle(SecondaryButtonStyle())
             } else if answers.contains(where: { $0 == nil }) {
@@ -177,8 +232,8 @@ struct ExamView: View {
         let q = questions[current]
         let correct = option == q.correctIndex
         withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { answers[current] = option }
-        progress.record(q, correct: correct)
-        correct ? Haptics.success() : Haptics.error()
+        progress.record(q, correct: correct, seconds: Date().timeIntervalSince(shownAt))
+        if centreStyle { Haptics.tap() } else { correct ? Haptics.success() : Haptics.error() }
         if mistakes > ExamRules.maxMistakes {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) { finish(.tooManyMistakes) }
             return
@@ -189,7 +244,7 @@ struct ExamView: View {
         }
         advancing = true
         let answered = current
-        DispatchQueue.main.asyncAfter(deadline: .now() + (correct ? 0.7 : 1.4)) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + (centreStyle ? 0.3 : correct ? 0.7 : 1.4)) {
             guard advancing, current == answered else { return }
             advancing = false
             goToNextOpen()

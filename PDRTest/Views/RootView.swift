@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppState.self) private var app
     @Environment(Store.self) private var store
+    @Environment(ProgressStore.self) private var progress
 
     var body: some View {
         @Bindable var app = app
@@ -19,6 +20,15 @@ struct RootView: View {
         .fullScreenCover(item: $app.session) { SessionView(request: $0) }
         .fullScreenCover(isPresented: $app.examRunning) { ExamView() }
         .onAppear(perform: openScreenshotScene)
+        .onOpenURL { url in
+            // pdrtest://daily from the widgets.
+            guard app.onboarded, url.scheme == "pdrtest", url.host == "daily",
+                  app.session == nil, !app.examRunning else { return }
+            app.paywall = nil
+            let pool = DataStore.shared.questions(for: app.category).filter { Access.isOpen($0, premium: store.isPremium) }
+            app.selectedTab = .home
+            app.session = SessionRequest(kind: .daily, title: "Виклик дня", questionIds: progress.dailyQuestionIds(pool: pool))
+        }
     }
 
     private var tabs: some View {

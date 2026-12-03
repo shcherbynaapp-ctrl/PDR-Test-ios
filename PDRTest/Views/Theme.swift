@@ -49,15 +49,17 @@ extension View {
 /// Big filled button.
 struct PrimaryButtonStyle: ButtonStyle {
     var color: Color = Palette.brand
+    @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .multilineTextAlignment(.center)
-            .foregroundStyle(.white)
+            .foregroundStyle(.white.opacity(isEnabled ? 1 : 0.7))
             .padding(.vertical, 16)
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, minHeight: 54)
-            .background(color, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(isEnabled ? color : Color.gray.opacity(0.45),
+                        in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .opacity(configuration.isPressed ? 0.85 : 1)
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)

@@ -12,6 +12,7 @@ struct ExamResultView: View {
     @State private var paywall: PaywallRequest?
     @State private var review: Question?
     @State private var showReviewPrompt = false
+    @State private var shareImage: UIImage?
 
     private var questions: [Question] { record.questionIds.compactMap { DataStore.shared.questionsById[$0] } }
 
@@ -42,9 +43,16 @@ struct ExamResultView: View {
                     if !missed.isEmpty { mistakesList }
                     if !store.isPremium {
                         LockedCard(title: "Безліміт іспитів і всі питання",
-                                   text: "Тренуйтеся до впевненого результату з Premium.") {
+                                   text: "Тренуйтеся до впевненого результату з Преміум.") {
                             paywall = PaywallRequest(source: .afterFirstExam, exam: record)
                         }
+                    }
+                    if let shareImage {
+                        ShareLink(item: Image(uiImage: shareImage),
+                                  preview: SharePreview("Мій результат пробного іспиту", image: Image(uiImage: shareImage))) {
+                            Label("Поділитися результатом", systemImage: "square.and.arrow.up")
+                        }
+                        .buttonStyle(SecondaryButtonStyle())
                     }
                     Button("Готово", action: onClose).buttonStyle(PrimaryButtonStyle())
                 }
@@ -56,6 +64,15 @@ struct ExamResultView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(action: onClose) { Image(systemName: "xmark") }.accessibilityLabel("Закрити")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    if let shareImage {
+                        ShareLink(item: Image(uiImage: shareImage),
+                                  preview: SharePreview("Мій результат пробного іспиту", image: Image(uiImage: shareImage))) {
+                            Image(systemName: "square.and.arrow.up")
+                        }
+                        .accessibilityLabel("Поділитися результатом")
+                    }
                 }
             }
         }
@@ -75,6 +92,7 @@ struct ExamResultView: View {
         }
         .sheet(isPresented: $showReviewPrompt) { ReviewPromptView() }
         .onAppear {
+            shareImage = ResultShareCard.image(for: record)
             withAnimation(.spring(response: 0.6, dampingFraction: 0.7).delay(0.15)) { appeared = true }
             if !store.isPremium && !ScreenshotMode.isOn {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {

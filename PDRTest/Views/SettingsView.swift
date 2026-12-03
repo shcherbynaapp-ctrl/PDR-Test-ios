@@ -8,6 +8,10 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @AppStorage("haptics") private var haptics = true
+    @AppStorage(PrefKeys.appearance) private var appearance = AppearanceMode.system.rawValue
+    @AppStorage(PrefKeys.textSize) private var textSize = TextSizeMode.system.rawValue
+    @AppStorage(PrefKeys.instantAnswers) private var instantAnswers = true
+    @AppStorage(CloudSync.enabledKey) private var icloudSync = true
     @State private var confirmReset = false
     @State private var manageSubscriptions = false
     @State private var showCategory = false
@@ -19,6 +23,16 @@ struct SettingsView: View {
                 Section { premiumCard }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+
+                if Store.testerToolsEnabled { testerSection }
+
+                Section {
+                    NavigationLink { AchievementsView() } label: {
+                        LevelCard(level: Achievements.level(progress))
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
 
                 Section("Навчання") {
                     Button { showCategory = true } label: {
@@ -32,12 +46,50 @@ struct SettingsView: View {
                     if app.examDate != nil {
                         Button("Прибрати дату іспиту", role: .destructive) { app.examDate = nil }
                     }
+                    NavigationLink { PlanView() } label: {
+                        Label("План і нагадування", systemImage: "bell.badge")
+                    }
+                    Picker(selection: $instantAnswers) {
+                        Text("Одразу").tag(true)
+                        Text("Наприкінці").tag(false)
+                    } label: {
+                        Label("Правильна відповідь", systemImage: "checkmark.circle")
+                    }
                     Toggle(isOn: $haptics) { Label("Вібрація", systemImage: "iphone.radiowaves.left.and.right") }
+                    if store.isPremium {
+                        Toggle(isOn: $icloudSync) { Label("Синхронізація через iCloud", systemImage: "icloud") }
+                            .onChange(of: icloudSync) { _, on in CloudSync.shared.setActive(on && store.isPremium) }
+                    } else {
+                        Button { app.showPaywall(.lockedFeature) } label: {
+                            HStack {
+                                Label("Синхронізація через iCloud", systemImage: "icloud").foregroundStyle(.primary)
+                                Spacer()
+                                PremiumBadge(small: true)
+                            }
+                        }
+                    }
                     NavigationLink {
                         if store.isPremium { StatsView() } else { lockedStats }
                     } label: {
                         Label("Статистика", systemImage: "chart.bar.fill")
                     }
+                }
+
+                Section {
+                    Picker(selection: $appearance) {
+                        ForEach(AppearanceMode.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Label("Тема", systemImage: "circle.lefthalf.filled")
+                    }
+                    Picker(selection: $textSize) {
+                        ForEach(TextSizeMode.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Label("Розмір тексту", systemImage: "textformat.size")
+                    }
+                } header: {
+                    Text("Вигляд")
+                } footer: {
+                    Text("«Наприкінці» — як на іспиті: правильні відповіді видно лише після завершення тренування.")
                 }
 
                 Section("Підписка") {
@@ -97,6 +149,20 @@ struct SettingsView: View {
         }
     }
 
+    /// Only in Debug and tester TestFlight builds, never in the App Store build.
+    private var testerSection: some View {
+        @Bindable var store = store
+        return Section {
+            Toggle(isOn: $store.testerPremium) {
+                Label("Преміум без покупки", systemImage: "wrench.and.screwdriver.fill")
+            }
+        } header: {
+            Text("Тестування")
+        } footer: {
+            Text("Є лише в тестовій збірці, щоб перевірити Преміум. У версії з App Store цього перемикача немає.")
+        }
+    }
+
     private var premiumCard: some View {
         Group {
             if store.isPremium {
@@ -105,7 +171,7 @@ struct SettingsView: View {
                         .frame(width: 52, height: 52)
                         .background(Palette.premiumGradient, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Premium активний").font(.headline)
+                        Text("Преміум активний").font(.headline)
                         Text("Усі питання, безліміт іспитів і пояснення відкриті.")
                             .font(.subheadline).foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -119,7 +185,7 @@ struct SettingsView: View {
                             .frame(width: 52, height: 52)
                             .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Отримати Premium").font(.headline).foregroundStyle(.white)
+                            Text("Отримати Преміум").font(.headline).foregroundStyle(.white)
                             Text("Усі 2332 питання, безліміт іспитів, пояснення і прогноз")
                                 .font(.subheadline).foregroundStyle(.white.opacity(0.9))
                                 .fixedSize(horizontal: false, vertical: true)
@@ -137,9 +203,9 @@ struct SettingsView: View {
 
     private var lockedStats: some View {
         VStack(spacing: 18) {
-            EmptyStateView(symbol: "chart.bar.fill", title: "Статистика в Premium",
+            EmptyStateView(symbol: "chart.bar.fill", title: "Статистика в Преміум",
                            text: "Прогрес за кожною темою, історія іспитів і шанс скласти іспит.")
-            Button("Відкрити Premium") { app.showPaywall(.lockedFeature) }
+            Button("Відкрити Преміум") { app.showPaywall(.lockedFeature) }
                 .buttonStyle(PrimaryButtonStyle())
                 .padding(.horizontal)
         }
