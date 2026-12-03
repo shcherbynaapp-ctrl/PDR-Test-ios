@@ -1,5 +1,5 @@
 {
-  "name": "ПДР Тест: Іспит та білети",
+  "name": "ПДР Тест: Іспит, білети, знаки",
   "supportUrl": "https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/support/",
   "marketingUrl": "https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/",
   "privacyPolicyUrl": "https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
@@ -25,67 +25,72 @@
       "codes": [
         "uk"
       ],
-      "subtitle": "Питання ГСЦ МВС 2026 і знаки",
-      "keywords": "правила,дорожнього,руху,водійські,права,посвідчення,автошкола,теорія,екзамен,водій,категорія,тести",
-      "promotionalText": "Готуйтеся до теоретичного іспиту за актуальною базою питань ГСЦ МВС: 2332 питання з ілюстраціями, іспит як у сервісному центрі, ПДР і знаки без інтернету.",
-      "description": "Підготуйтеся до теоретичного іспиту на водійське посвідчення в Україні. Усі питання з актуальної бази ГСЦ МВС (наказ № 225 від 29.10.2025) з ілюстраціями та правильними відповідями.\n\n• Пробний іспит як у сервісному центрі: 20 питань, 20 хвилин, не більше 2 помилок\n• Навчання за темами: від загальних положень до домедичної допомоги\n• Категорії A, B, C, D, BE–DE і T\n• Робота над помилками й розумне повторення\n• Повний текст ПДР і всі дорожні знаки з описами, без інтернету\n• Пояснення з пунктом ПДР до кожної відповіді (Преміум)\n• Шанс скласти іспит, статистика за темами, марафон і топ-100 складних питань (Преміум)\n\nБезкоштовно: перші теми повністю, 10 питань з кожної іншої теми, ПДР, знаки й одна спроба іспиту. Преміум (підписка на тиждень, місяць або рік, для річної — безкоштовний пробний період) відкриває всі питання, безліміт іспитів, пояснення, марафон, повторення і статистику.\n\nЗастосунок незалежний і не пов'язаний з МВС України чи ГСЦ МВС. Питання взято з відкритих офіційних матеріалів (hsc.gov.ua).\n\nУмови використання: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nКонфіденційність: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Тести ГСЦ МВС і правила руху",
+      "keywords": "дорожнього,водійські,права,посвідчення,автошкола,теорія,екзамен,водій,категорія,питання,україни",
+      "promotionalText": "Нове: перехрестя «хто їде першим», виклик дня, віджети на екран блокування і план до дати іспиту. 2332 питання ГСЦ МВС, ПДР і знаки без інтернету.",
+      "description": "Підготуйтеся до теоретичного іспиту на водійське посвідчення в Україні. Усі питання з актуальної бази ГСЦ МВС (наказ № 225 від 29.10.2025) з ілюстраціями та правильними відповідями. Працює без інтернету.\n\nІСПИТ ЯК У СЕРВІСНОМУ ЦЕНТРІ\n• 20 питань, 20 хвилин, не більше 2 помилок\n• Режим екрана як у ТСЦ: без підказок, відповідь кнопкою «Відповісти»\n• Розбір помилок після іспиту\n\nНАВЧАННЯ\n• Теми бази ГСЦ: від загальних положень до домедичної допомоги\n• Категорії A, B, C, D, BE–DE і T\n• Виклик дня: 10 питань щодня і серія днів поспіль\n• Робота над помилками, помилки тижня й сумнівні питання\n• Розумне повторення за інтервалами\n• Пошук за питаннями, пунктами ПДР і знаками\n\nТРЕНАЖЕРИ\n• Перехрестя: розставте машини в порядку проїзду, з поясненням і пунктом ПДР\n• Тренажер знаків на швидкість\n• Марафон усієї бази і топ складних питань\n\nПЛАН І ПРОГРЕС\n• Дата іспиту, щоденна норма й нагадування\n• Шанс скласти іспит, теплова карта тем і прогноз\n• Рівні й досягнення\n• Віджети на головний екран і екран блокування\n• Синхронізація через iCloud і звіт у PDF\n\nКОРИСНЕ\n• Повний текст ПДР і всі дорожні знаки з описами\n• Штрафи за КУпАП\n• Що взяти на іспит і чеклист практичного іспиту\n• Темна тема і великий шрифт\n\nБезкоштовно: перші дві теми повністю, 10 питань з кожної іншої теми, ПДР, знаки, виклик дня, штрафи й одна спроба іспиту. Преміум (підписка на тиждень, місяць або рік, для річної — безкоштовний пробний період) відкриває всі питання вашої категорії, безліміт іспитів, пояснення з пунктом ПДР, тренажери, статистику і прогноз.\n\nЗастосунок незалежний і не пов'язаний з МВС України чи ГСЦ МВС. Питання взято з відкритих офіційних матеріалів (hsc.gov.ua).\n\nУмови використання: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nКонфіденційність: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
     },
     {
       "language": "Russian",
       "codes": [
         "ru"
       ],
-      "subtitle": "Билеты ПДД Украины 2026",
-      "keywords": "дорожного,движения,водительское,удостоверение,теория,экзамен,водитель,категория,тесты,сервисный,гсц",
-      "promotionalText": "Готовьтесь к теоретическому экзамену по актуальной базе вопросов ГСЦ МВД: 2332 вопроса с иллюстрациями, экзамен как в сервисном центре, ПДД и знаки без интернета.",
-      "description": "Подготовьтесь к теоретическому экзамену на водительское удостоверение в Украине. Все вопросы актуальной базы ГСЦ МВД (приказ № 225 от 29.10.2025) с иллюстрациями и правильными ответами. Интерфейс и вопросы на украинском языке, как на экзамене.\n\n• Пробный экзамен как в сервисном центре: 20 вопросов, 20 минут, не больше 2 ошибок\n• Обучение по темам: от общих положений до первой помощи\n• Категории A, B, C, D, BE–DE и T\n• Работа над ошибками и умное повторение\n• Полный текст ПДД и все дорожные знаки с описаниями, без интернета\n• Пояснение с пунктом ПДД к каждому ответу (Премиум)\n• Шанс сдать экзамен, статистика по темам, марафон и топ-100 сложных вопросов (Премиум)\n\nБесплатно: первые темы полностью, 10 вопросов из каждой другой темы, ПДД, знаки и одна попытка экзамена. Премиум (подписка на неделю, месяц или год, для годовой — бесплатный пробный период) открывает все вопросы, безлимит экзаменов, пояснения, марафон, повторение и статистику.\n\nПриложение независимое и не связано с МВД Украины или ГСЦ МВД. Вопросы взяты из открытых официальных материалов (hsc.gov.ua).\n\nУсловия использования: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nКонфиденциальность: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Тесты ГСЦ МВД Украины, знаки",
+      "keywords": "дорожного,движения,водительские,удостоверение,теория,водитель,категория,вопросы,правила,автодром",
+      "promotionalText": "Новое: перекрёстки «кто едет первым», вызов дня, виджеты на экран блокировки и план к дате экзамена. 2332 вопроса ГСЦ МВД, ПДД и знаки без интернета.",
+      "description": "Подготовьтесь к теоретическому экзамену на водительское удостоверение в Украине. Все вопросы актуальной базы ГСЦ МВД (приказ № 225 от 29.10.2025) с иллюстрациями и правильными ответами. Интерфейс и вопросы на украинском языке, как на экзамене. Работает без интернета.\n\nЭКЗАМЕН КАК В СЕРВИСНОМ ЦЕНТРЕ\n• 20 вопросов, 20 минут, не больше 2 ошибок\n• Режим экрана как в ТСЦ: без подсказок, ответ кнопкой «Відповісти»\n• Разбор ошибок после экзамена\n\nОБУЧЕНИЕ\n• Темы базы ГСЦ: от общих положений до первой помощи\n• Категории A, B, C, D, BE–DE и T\n• Вызов дня: 10 вопросов каждый день и серия дней подряд\n• Работа над ошибками, ошибки недели и сомнительные вопросы\n• Умное повторение по интервалам\n• Поиск по вопросам, пунктам ПДД и знакам\n\nТРЕНАЖЁРЫ\n• Перекрёстки: расставьте машины в порядке проезда, с пояснением и пунктом ПДД\n• Тренажёр знаков на скорость\n• Марафон всей базы и топ сложных вопросов\n\nПЛАН И ПРОГРЕСС\n• Дата экзамена, дневная норма и напоминания\n• Шанс сдать экзамен, тепловая карта тем и прогноз\n• Уровни и достижения\n• Виджеты на главный экран и экран блокировки\n• Синхронизация через iCloud и отчёт в PDF\n\nПОЛЕЗНОЕ\n• Полный текст ПДД и все дорожные знаки с описаниями\n• Штрафы по КУоАП\n• Что взять на экзамен и чек-лист практического экзамена\n• Тёмная тема и крупный шрифт\n\nБесплатно: первые две темы полностью, 10 вопросов из каждой другой темы, ПДД, знаки, вызов дня, штрафы и одна попытка экзамена. Премиум (подписка на неделю, месяц или год, для годовой — бесплатный пробный период) открывает все вопросы вашей категории, безлимит экзаменов, пояснения с пунктом ПДД, тренажёры, статистику и прогноз.\n\nПриложение независимое и не связано с МВД Украины или ГСЦ МВД. Вопросы взяты из открытых официальных материалов (hsc.gov.ua).\n\nУсловия использования: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nКонфиденциальность: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
+      "name": "ПДД Тест: Экзамен и билеты"
     },
     {
       "language": "English (U.S.)",
       "codes": [
         "en-US"
       ],
-      "subtitle": "Ukraine Driving Theory 2026",
-      "keywords": "pdr,dmv,permit,licence,road,signs,traffic,rules,ukrainian,quiz,practice,questions,car,learner,exam",
-      "promotionalText": "Prepare for the Ukrainian driving theory test: 2332 current official questions with pictures, a mock exam like at the service centre, rules and road signs offline.",
-      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam.\n\n• Mock exam like at the service centre: 20 questions, 20 minutes, no more than 2 mistakes\n• Study by topic: from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Mistakes review and smart spaced repetition\n• Full text of the Ukrainian Rules of the Road and all road signs, offline\n• Explanation with the relevant clause of the Rules for every answer (Premium)\n• Chance-to-pass forecast, statistics by topic, marathon and top-100 hard questions (Premium)\n\nFree: the first topics in full, 10 questions from every other topic, the Rules, road signs and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions, unlimited exams, explanations, marathon, repetition and statistics.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Theory Test, Road Signs, Rules",
+      "keywords": "dmv,permit,licence,traffic,ukrainian,quiz,practice,questions,car,learner,kyiv,hsc,tickets,highway",
+      "promotionalText": "New: intersections trainer, daily challenge, Lock Screen widgets and a plan to your exam date. 2332 official questions, rules and road signs offline.",
+      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam. Works offline.\n\nEXAM LIKE AT THE SERVICE CENTRE\n• 20 questions, 20 minutes, no more than 2 mistakes\n• Service-centre screen mode: no hints, confirm each answer\n• Mistake review after the exam\n\nSTUDY\n• All topics of the official base, from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Daily challenge: 10 questions a day and a streak\n• Mistakes review, mistakes of the week and doubtful questions\n• Smart spaced repetition\n• Search across questions, rules and road signs\n\nTRAINERS\n• Intersections: put the cars in the right order, with an explanation and the rule\n• Road sign speed trainer\n• Marathon through the whole base and the hardest questions\n\nPLAN AND PROGRESS\n• Exam date, daily goal and reminders\n• Chance to pass, topic heatmap and forecast\n• Levels and achievements\n• Home Screen and Lock Screen widgets\n• iCloud sync and PDF report\n\nUSEFUL\n• Full text of the Ukrainian Rules of the Road and all road signs\n• Traffic fines\n• What to bring to the exam and a practical exam checklist\n• Dark theme and large text\n\nFree: the first two topics in full, 10 questions from every other topic, the Rules, road signs, the daily challenge, fines and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions of your category, unlimited exams, explanations with the rule, trainers, statistics and the forecast.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
+      "name": "PDR Test: Ukraine Driving Exam"
     },
     {
       "language": "English (U.K.)",
       "codes": [
         "en-GB"
       ],
-      "subtitle": "Ukrainian Driving Theory Test",
-      "keywords": "highway,code,mock,revision,instructor,provisional,hazard,motoring,lessons,kyiv,hsc,mvs,categories",
-      "promotionalText": "Prepare for the Ukrainian driving theory test: 2332 current official questions with pictures, a mock exam like at the service centre, rules and road signs offline.",
-      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam.\n\n• Mock exam like at the service centre: 20 questions, 20 minutes, no more than 2 mistakes\n• Study by topic: from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Mistakes review and smart spaced repetition\n• Full text of the Ukrainian Rules of the Road and all road signs, offline\n• Explanation with the relevant clause of the Rules for every answer (Premium)\n• Chance-to-pass forecast, statistics by topic, marathon and top-100 hard questions (Premium)\n\nFree: the first topics in full, 10 questions from every other topic, the Rules, road signs and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions, unlimited exams, explanations, marathon, repetition and statistics.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Theory Test, Road Signs, Rules",
+      "keywords": "code,mock,revision,instructor,provisional,hazard,motoring,lessons,mvs,categories,dvla,learners",
+      "promotionalText": "New: intersections trainer, daily challenge, Lock Screen widgets and a plan to your exam date. 2332 official questions, rules and road signs offline.",
+      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam. Works offline.\n\nEXAM LIKE AT THE SERVICE CENTRE\n• 20 questions, 20 minutes, no more than 2 mistakes\n• Service-centre screen mode: no hints, confirm each answer\n• Mistake review after the exam\n\nSTUDY\n• All topics of the official base, from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Daily challenge: 10 questions a day and a streak\n• Mistakes review, mistakes of the week and doubtful questions\n• Smart spaced repetition\n• Search across questions, rules and road signs\n\nTRAINERS\n• Intersections: put the cars in the right order, with an explanation and the rule\n• Road sign speed trainer\n• Marathon through the whole base and the hardest questions\n\nPLAN AND PROGRESS\n• Exam date, daily goal and reminders\n• Chance to pass, topic heatmap and forecast\n• Levels and achievements\n• Home Screen and Lock Screen widgets\n• iCloud sync and PDF report\n\nUSEFUL\n• Full text of the Ukrainian Rules of the Road and all road signs\n• Traffic fines\n• What to bring to the exam and a practical exam checklist\n• Dark theme and large text\n\nFree: the first two topics in full, 10 questions from every other topic, the Rules, road signs, the daily challenge, fines and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions of your category, unlimited exams, explanations with the rule, trainers, statistics and the forecast.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
+      "name": "PDR Test: Ukraine Driving Exam"
     },
     {
       "language": "English (Australia)",
       "codes": [
         "en-AU"
       ],
-      "subtitle": "Ukraine Driving Theory 2026",
-      "keywords": "pdr,learner,permit,licence,road,signs,traffic,rules,ukrainian,quiz,practice,questions,car,exam",
-      "promotionalText": "Prepare for the Ukrainian driving theory test: 2332 current official questions with pictures, a mock exam like at the service centre, rules and road signs offline.",
-      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam.\n\n• Mock exam like at the service centre: 20 questions, 20 minutes, no more than 2 mistakes\n• Study by topic: from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Mistakes review and smart spaced repetition\n• Full text of the Ukrainian Rules of the Road and all road signs, offline\n• Explanation with the relevant clause of the Rules for every answer (Premium)\n• Chance-to-pass forecast, statistics by topic, marathon and top-100 hard questions (Premium)\n\nFree: the first topics in full, 10 questions from every other topic, the Rules, road signs and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions, unlimited exams, explanations, marathon, repetition and statistics.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Theory Test, Road Signs, Rules",
+      "keywords": "learner,permit,licence,traffic,ukrainian,quiz,practice,questions,car,kyiv,hsc,tickets,highway",
+      "promotionalText": "New: intersections trainer, daily challenge, Lock Screen widgets and a plan to your exam date. 2332 official questions, rules and road signs offline.",
+      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam. Works offline.\n\nEXAM LIKE AT THE SERVICE CENTRE\n• 20 questions, 20 minutes, no more than 2 mistakes\n• Service-centre screen mode: no hints, confirm each answer\n• Mistake review after the exam\n\nSTUDY\n• All topics of the official base, from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Daily challenge: 10 questions a day and a streak\n• Mistakes review, mistakes of the week and doubtful questions\n• Smart spaced repetition\n• Search across questions, rules and road signs\n\nTRAINERS\n• Intersections: put the cars in the right order, with an explanation and the rule\n• Road sign speed trainer\n• Marathon through the whole base and the hardest questions\n\nPLAN AND PROGRESS\n• Exam date, daily goal and reminders\n• Chance to pass, topic heatmap and forecast\n• Levels and achievements\n• Home Screen and Lock Screen widgets\n• iCloud sync and PDF report\n\nUSEFUL\n• Full text of the Ukrainian Rules of the Road and all road signs\n• Traffic fines\n• What to bring to the exam and a practical exam checklist\n• Dark theme and large text\n\nFree: the first two topics in full, 10 questions from every other topic, the Rules, road signs, the daily challenge, fines and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions of your category, unlimited exams, explanations with the rule, trainers, statistics and the forecast.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
+      "name": "PDR Test: Ukraine Driving Exam"
     },
     {
       "language": "English (Canada)",
       "codes": [
         "en-CA"
       ],
-      "subtitle": "Ukraine Driving Theory 2026",
-      "keywords": "pdr,learner,permit,license,road,signs,traffic,rules,ukrainian,quiz,practice,questions,car,exam",
-      "promotionalText": "Prepare for the Ukrainian driving theory test: 2332 current official questions with pictures, a mock exam like at the service centre, rules and road signs offline.",
-      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam.\n\n• Mock exam like at the service centre: 20 questions, 20 minutes, no more than 2 mistakes\n• Study by topic: from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Mistakes review and smart spaced repetition\n• Full text of the Ukrainian Rules of the Road and all road signs, offline\n• Explanation with the relevant clause of the Rules for every answer (Premium)\n• Chance-to-pass forecast, statistics by topic, marathon and top-100 hard questions (Premium)\n\nFree: the first topics in full, 10 questions from every other topic, the Rules, road signs and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions, unlimited exams, explanations, marathon, repetition and statistics.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
+      "subtitle": "Theory Test, Road Signs, Rules",
+      "keywords": "learner,permit,license,traffic,ukrainian,quiz,practice,questions,car,kyiv,hsc,tickets,highway",
+      "promotionalText": "New: intersections trainer, daily challenge, Lock Screen widgets and a plan to your exam date. 2332 official questions, rules and road signs offline.",
+      "description": "Prepare for the driving licence theory test in Ukraine. All questions from the current official exam base of the Main Service Center of the Ministry of Internal Affairs (order No. 225 of 29.10.2025), with pictures and correct answers. The questions and the app are in Ukrainian, as at the exam. Works offline.\n\nEXAM LIKE AT THE SERVICE CENTRE\n• 20 questions, 20 minutes, no more than 2 mistakes\n• Service-centre screen mode: no hints, confirm each answer\n• Mistake review after the exam\n\nSTUDY\n• All topics of the official base, from general rules to first aid\n• Categories A, B, C, D, BE–DE and T\n• Daily challenge: 10 questions a day and a streak\n• Mistakes review, mistakes of the week and doubtful questions\n• Smart spaced repetition\n• Search across questions, rules and road signs\n\nTRAINERS\n• Intersections: put the cars in the right order, with an explanation and the rule\n• Road sign speed trainer\n• Marathon through the whole base and the hardest questions\n\nPLAN AND PROGRESS\n• Exam date, daily goal and reminders\n• Chance to pass, topic heatmap and forecast\n• Levels and achievements\n• Home Screen and Lock Screen widgets\n• iCloud sync and PDF report\n\nUSEFUL\n• Full text of the Ukrainian Rules of the Road and all road signs\n• Traffic fines\n• What to bring to the exam and a practical exam checklist\n• Dark theme and large text\n\nFree: the first two topics in full, 10 questions from every other topic, the Rules, road signs, the daily challenge, fines and one mock exam. Premium (weekly, monthly or yearly subscription; the yearly plan starts with a free trial) opens all questions of your category, unlimited exams, explanations with the rule, trainers, statistics and the forecast.\n\nThe app is independent and is not affiliated with the Ministry of Internal Affairs of Ukraine or its Main Service Center. Questions come from publicly available official materials (hsc.gov.ua).\n\nTerms of Use: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy Policy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/",
+      "name": "PDR Test: Ukraine Driving Exam"
     },
     {
       "language": "Spanish (Mexico)",
       "codes": [
         "es-MX"
       ],
-      "subtitle": "Teórico de manejo Ucrania 2026",
+      "subtitle": "Teórico de manejo Ucrania",
       "keywords": "examen,licencia,conducir,señales,tránsito,reglas,preguntas,prueba,ucraniano,auto,permiso,simulacro",
       "promotionalText": "Prepárate para el examen teórico de manejo de Ucrania con la base oficial actual: 2332 preguntas con imágenes, simulacro de examen, reglas y señales sin internet.",
       "description": "Prepárate para el examen teórico de la licencia de conducir en Ucrania con todas las preguntas de la base oficial actual del Centro de Servicios del Ministerio del Interior, con imágenes y respuestas correctas. Las preguntas y la app están en ucraniano, como en el examen.\n\n• Simulacro como en el centro de servicios: 20 preguntas, 20 minutos, máximo 2 errores\n• Estudio por temas y categorías A, B, C, D, BE–DE y T\n• Repaso de errores y repetición espaciada\n• Texto completo de las reglas de tránsito y todas las señales, sin internet\n• Explicaciones con el punto de las reglas, pronóstico de aprobar y estadísticas (Premium)\n\nGratis: los primeros temas completos, 10 preguntas de cada otro tema, las reglas, las señales y un simulacro. Premium (suscripción semanal, mensual o anual; la anual empieza con prueba gratis) desbloquea todo.\n\nApp independiente, sin relación con el Ministerio del Interior de Ucrania. Preguntas de materiales oficiales públicos (hsc.gov.ua).\n\nTérminos de uso: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacidad: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -95,7 +100,7 @@
       "codes": [
         "es-ES"
       ],
-      "subtitle": "Test teórico de Ucrania 2026",
+      "subtitle": "Test teórico de Ucrania",
       "keywords": "carnet,conducir,autoescuela,señales,tráfico,normas,preguntas,examen,ucraniano,coche,permiso,práctica",
       "promotionalText": "Prepárate para el examen teórico de conducir de Ucrania con la base oficial actual: 2332 preguntas con imágenes, simulacro de examen, normas y señales sin internet.",
       "description": "Prepárate para el examen teórico del carnet de conducir en Ucrania con todas las preguntas de la base oficial actual del Centro de Servicios del Ministerio del Interior, con imágenes y respuestas correctas. Las preguntas y la app están en ucraniano, como en el examen.\n\n• Simulacro como en el centro de examen: 20 preguntas, 20 minutos, máximo 2 fallos\n• Estudio por temas y categorías A, B, C, D, BE–DE y T\n• Repaso de fallos y repetición espaciada\n• Texto completo de las normas de tráfico y todas las señales, sin internet\n• Explicaciones con el punto de las normas, pronóstico de aprobado y estadísticas (Premium)\n\nGratis: los primeros temas completos, 10 preguntas de cada otro tema, las normas, las señales y un simulacro. Premium (suscripción semanal, mensual o anual; la anual empieza con prueba gratis) lo desbloquea todo.\n\nApp independiente, sin relación con el Ministerio del Interior de Ucrania. Preguntas de materiales oficiales públicos (hsc.gov.ua).\n\nCondiciones de uso: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacidad: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -135,7 +140,7 @@
       "codes": [
         "it"
       ],
-      "subtitle": "Teoria patente Ucraina 2026",
+      "subtitle": "Teoria patente Ucraina",
       "keywords": "esame,quiz,guida,segnali,stradali,codice,domande,scuola,auto,simulazione,ucraino",
       "promotionalText": "Preparati all'esame di teoria della patente in Ucraina con la base ufficiale attuale: 2332 domande illustrate, simulazione d'esame, codice e segnali offline.",
       "description": "Preparati all'esame di teoria della patente in Ucraina con tutte le domande della base ufficiale attuale del Centro servizi del Ministero dell'Interno, con immagini e risposte corrette. Le domande e l'app sono in ucraino, come all'esame.\n\n• Simulazione come al centro esami: 20 domande, 20 minuti, massimo 2 errori\n• Studio per argomenti e categorie A, B, C, D, BE–DE e T\n• Ripasso degli errori e ripetizione dilazionata\n• Testo completo del codice della strada e tutti i segnali, offline\n• Spiegazioni con l'articolo del codice, probabilità di superare e statistiche (Premium)\n\nGratis: i primi argomenti completi, 10 domande da ogni altro argomento, il codice, i segnali e una simulazione. Premium (abbonamento settimanale, mensile o annuale; l'annuale inizia con una prova gratuita) sblocca tutto.\n\nApp indipendente, non affiliata al Ministero dell'Interno dell'Ucraina. Domande tratte da materiali ufficiali pubblici (hsc.gov.ua).\n\nTermini d'uso: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -155,7 +160,7 @@
       "codes": [
         "pt-BR"
       ],
-      "subtitle": "Prova teórica da Ucrânia 2026",
+      "subtitle": "Prova teórica da Ucrânia",
       "keywords": "detran,simulado,habilitação,cnh,placas,trânsito,legislação,perguntas,autoescola,carro,ucraniano",
       "promotionalText": "Prepare-se para a prova teórica de direção na Ucrânia com a base oficial atual: 2332 perguntas com imagens, simulado da prova, leis e placas offline.",
       "description": "Prepare-se para a prova teórica da carteira de motorista na Ucrânia com todas as perguntas da base oficial atual do Centro de Serviços do Ministério do Interior, com imagens e respostas certas. As perguntas e o app estão em ucraniano, como na prova.\n\n• Simulado como no centro de serviços: 20 perguntas, 20 minutos, no máximo 2 erros\n• Estudo por temas e categorias A, B, C, D, BE–DE e T\n• Revisão de erros e repetição espaçada\n• Texto completo das regras de trânsito e todas as placas, offline\n• Explicações com o item das regras, chance de aprovação e estatísticas (Premium)\n\nGrátis: os primeiros temas completos, 10 perguntas de cada outro tema, as regras, as placas e um simulado. Premium (assinatura semanal, mensal ou anual; a anual começa com teste grátis) libera tudo.\n\nApp independente, sem vínculo com o Ministério do Interior da Ucrânia. Perguntas de materiais oficiais públicos (hsc.gov.ua).\n\nTermos de uso: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacidade: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -165,7 +170,7 @@
       "codes": [
         "tr"
       ],
-      "subtitle": "Ukrayna ehliyet teorisi 2026",
+      "subtitle": "Ukrayna ehliyet teorisi",
       "keywords": "sınav,sürücü,trafik,işaretleri,kurallar,sorular,test,kurs,araba,deneme,ukraynaca",
       "promotionalText": "Ukrayna ehliyet teori sınavına güncel resmi soru bankasıyla hazırlanın: görselli 2332 soru, deneme sınavı, kurallar ve işaretler çevrimdışı.",
       "description": "Ukrayna'da sürücü belgesi teori sınavına İçişleri Bakanlığı Hizmet Merkezi'nin güncel resmi soru bankasındaki tüm sorularla, görseller ve doğru cevaplarla hazırlanın. Sorular ve uygulama, sınavdaki gibi Ukraynacadır.\n\n• Hizmet merkezindeki gibi deneme sınavı: 20 soru, 20 dakika, en fazla 2 hata\n• Konulara ve A, B, C, D, BE–DE, T sınıflarına göre çalışma\n• Hata tekrarı ve aralıklı tekrar\n• Trafik kurallarının tam metni ve tüm işaretler, çevrimdışı\n• Kural maddesiyle açıklamalar, geçme şansı ve istatistikler (Premium)\n\nÜcretsiz: ilk konular tamamen, diğer her konudan 10 soru, kurallar, işaretler ve bir deneme sınavı. Premium (haftalık, aylık veya yıllık abonelik; yıllık ücretsiz denemeyle başlar) her şeyi açar.\n\nBağımsız bir uygulamadır, Ukrayna İçişleri Bakanlığı ile bağlantısı yoktur. Sorular kamuya açık resmi belgelerden alınmıştır (hsc.gov.ua).\n\nKullanım Koşulları: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nGizlilik: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -185,7 +190,7 @@
       "codes": [
         "ko"
       ],
-      "subtitle": "우크라이나 운전면허 필기 2026",
+      "subtitle": "우크라이나 운전면허 필기",
       "keywords": "시험,문제,교통,표지판,규칙,모의고사,학원,자동차,연습,우크라이나어",
       "promotionalText": "우크라이나 운전면허 필기시험 대비: 최신 공식 문제 2332개와 그림, 실전 모의고사, 교통 규칙과 표지판을 오프라인으로.",
       "description": "우크라이나 운전면허 필기시험을 내무부 서비스센터의 최신 공식 문제 전체와 그림, 정답으로 준비하세요. 문제와 앱은 시험과 같이 우크라이나어입니다.\n\n• 실제와 같은 모의고사: 20문제, 20분, 오답 2개까지\n• 주제별 학습, A·B·C·D·BE–DE·T 종별 지원\n• 오답 복습과 간격 반복\n• 교통 규칙 전문과 모든 도로 표지판을 오프라인으로\n• 규칙 조항 해설, 합격 예측, 통계 (Premium)\n\n무료: 처음 주제 전체, 다른 주제마다 10문제, 교통 규칙, 표지판, 모의고사 1회. Premium(주간·월간·연간 구독, 연간은 무료 체험 포함)으로 모두 이용하세요.\n\n독립 앱으로 우크라이나 내무부와 관련이 없습니다. 문제는 공개된 공식 자료(hsc.gov.ua)에서 가져왔습니다.\n\n이용 약관: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\n개인정보 처리방침: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -195,7 +200,7 @@
       "codes": [
         "zh-Hans"
       ],
-      "subtitle": "乌克兰驾照理论考试 2026",
+      "subtitle": "乌克兰驾照理论考试",
       "keywords": "驾考,科目一,题库,交通,标志,规则,模拟,驾校,汽车,练习,乌克兰语",
       "promotionalText": "备考乌克兰驾照理论考试：最新官方题库2332题附图片，真实模拟考试，交通规则与标志离线可用。",
       "description": "使用内务部服务中心最新官方题库的全部题目备考乌克兰驾照理论考试，附图片与正确答案。题目和应用与考试一样为乌克兰语。\n\n• 与考场相同的模拟考试：20题、20分钟、最多错2题\n• 按主题学习，支持A、B、C、D、BE–DE、T类\n• 错题复习与间隔重复\n• 交通规则全文与全部道路标志，离线可用\n• 附规则条款的解析、通过率预测与统计（Premium）\n\n免费：前几个主题全部题目、其他每个主题10题、交通规则、标志及一次模拟考试。Premium（按周、按月或按年自动续订，年订阅含免费试用）解锁全部内容。\n\n本应用为独立应用，与乌克兰内务部无关。题目来自公开的官方资料（hsc.gov.ua）。\n\n使用条款: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\n隐私政策: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -205,7 +210,7 @@
       "codes": [
         "zh-Hant"
       ],
-      "subtitle": "烏克蘭駕照筆試 2026",
+      "subtitle": "烏克蘭駕照筆試",
       "keywords": "筆試,題庫,交通,標誌,規則,模擬考,駕訓班,汽車,練習,考照,烏克蘭語",
       "promotionalText": "準備烏克蘭駕照筆試：最新官方題庫2332題附圖片，真實模擬考，交通規則與標誌離線可用。",
       "description": "使用內政部服務中心最新官方題庫的全部題目準備烏克蘭駕照筆試，附圖片與正確答案。題目與 App 和考試一樣為烏克蘭語。\n\n• 與考場相同的模擬考：20題、20分鐘、最多錯2題\n• 依主題學習，支援A、B、C、D、BE–DE、T類\n• 錯題複習與間隔重複\n• 交通規則全文與所有道路標誌，離線可用\n• 附規則條文的解析、通過率預測與統計（Premium）\n\n免費：前幾個主題全部題目、其他每個主題10題、交通規則、標誌及一次模擬考。Premium（每週、每月或每年自動續訂，年訂閱含免費試用）解鎖全部內容。\n\n本 App 為獨立應用程式，與烏克蘭內政部無關。題目取自公開的官方資料（hsc.gov.ua）。\n\n使用條款: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\n隱私權政策: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -215,7 +220,7 @@
       "codes": [
         "nl-NL"
       ],
-      "subtitle": "Theorie-examen Oekraïne 2026",
+      "subtitle": "Theorie-examen Oekraïne",
       "keywords": "rijbewijs,verkeersborden,verkeersregels,vragen,proefexamen,rijschool,auto,oefenen,oekraïens",
       "promotionalText": "Bereid je voor op het theorie-examen in Oekraïne met de actuele officiële vragenbank: 2332 vragen met afbeeldingen, proefexamen, regels en borden offline.",
       "description": "Bereid je voor op het theorie-examen voor het rijbewijs in Oekraïne met alle vragen uit de actuele officiële examenbank van het Servicecentrum van het ministerie van Binnenlandse Zaken, met afbeeldingen en juiste antwoorden. De vragen en de app zijn in het Oekraïens, zoals op het examen.\n\n• Proefexamen zoals in het servicecentrum: 20 vragen, 20 minuten, maximaal 2 fouten\n• Oefenen per onderwerp en categorie A, B, C, D, BE–DE en T\n• Fouten herhalen en gespreide herhaling\n• Volledige verkeersregels en alle verkeersborden, offline\n• Uitleg met het regelartikel, slagingskans en statistieken (Premium)\n\nGratis: de eerste onderwerpen volledig, 10 vragen uit elk ander onderwerp, de regels, de borden en één proefexamen. Premium (week-, maand- of jaarabonnement; jaar begint met gratis proefperiode) ontgrendelt alles.\n\nOnafhankelijke app, niet verbonden aan het ministerie van Binnenlandse Zaken van Oekraïne. Vragen uit openbare officiële bronnen (hsc.gov.ua).\n\nGebruiksvoorwaarden: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivacy: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -235,7 +240,7 @@
       "codes": [
         "sv"
       ],
-      "subtitle": "Körkortsteori Ukraina 2026",
+      "subtitle": "Körkortsteori Ukraina",
       "keywords": "körkort,teoriprov,vägmärken,trafikregler,frågor,övningsprov,trafikskola,bil,plugga,ukrainska",
       "promotionalText": "Förbered dig för teoriprovet i Ukraina med den aktuella officiella frågebanken: 2332 frågor med bilder, övningsprov, regler och märken offline.",
       "description": "Förbered dig för körkortets teoriprov i Ukraina med alla frågor från den aktuella officiella frågebanken från inrikesministeriets servicecenter, med bilder och rätta svar. Frågorna och appen är på ukrainska, som på provet.\n\n• Övningsprov som på servicecentret: 20 frågor, 20 minuter, högst 2 fel\n• Plugga per ämne och behörighet A, B, C, D, BE–DE och T\n• Repetition av fel och spridd repetition\n• Hela trafikreglerna och alla vägmärken, offline\n• Förklaringar med regelpunkt, chans att klara provet och statistik (Premium)\n\nGratis: de första ämnena helt, 10 frågor från varje annat ämne, reglerna, märkena och ett övningsprov. Premium (vecko-, månads- eller årsabonnemang; året börjar med gratis provperiod) låser upp allt.\n\nFristående app utan koppling till Ukrainas inrikesministerium. Frågorna kommer från offentliga officiella källor (hsc.gov.ua).\n\nAnvändarvillkor: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nIntegritet: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -245,7 +250,7 @@
       "codes": [
         "da"
       ],
-      "subtitle": "Køreteori Ukraine 2026",
+      "subtitle": "Køreteori Ukraine",
       "keywords": "kørekort,teoriprøve,færdselstavler,færdselsregler,spørgsmål,prøve,køreskole,bil,øvelse,ukrainsk",
       "promotionalText": "Forbered dig til teoriprøven i Ukraine med den aktuelle officielle spørgsmålsbank: 2332 spørgsmål med billeder, prøveeksamen, regler og tavler offline.",
       "description": "Forbered dig til kørekortets teoriprøve i Ukraine med alle spørgsmål fra den aktuelle officielle bank fra indenrigsministeriets servicecenter, med billeder og rigtige svar. Spørgsmål og app er på ukrainsk, som til prøven.\n\n• Prøveeksamen som på servicecentret: 20 spørgsmål, 20 minutter, højst 2 fejl\n• Læring efter emne og kategori A, B, C, D, BE–DE og T\n• Gennemgang af fejl og spredt repetition\n• Hele færdselsreglerne og alle færdselstavler, offline\n• Forklaringer med regelpunkt, chance for at bestå og statistik (Premium)\n\nGratis: de første emner helt, 10 spørgsmål fra hvert andet emne, reglerne, tavlerne og én prøveeksamen. Premium (uge-, måneds- eller årsabonnement; året starter med gratis prøveperiode) låser alt op.\n\nUafhængig app uden tilknytning til Ukraines indenrigsministerium. Spørgsmål fra offentlige officielle kilder (hsc.gov.ua).\n\nVilkår: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivatliv: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -255,7 +260,7 @@
       "codes": [
         "no"
       ],
-      "subtitle": "Teoriprøve Ukraina 2026",
+      "subtitle": "Teoriprøve Ukraina",
       "keywords": "førerkort,teori,trafikkskilt,trafikkregler,spørsmål,prøve,kjøreskole,bil,øving,ukrainsk",
       "promotionalText": "Forbered deg til teoriprøven i Ukraina med den aktuelle offisielle spørsmålsbanken: 2332 spørsmål med bilder, prøveeksamen, regler og skilt offline.",
       "description": "Forbered deg til teoriprøven for førerkort i Ukraina med alle spørsmål fra den aktuelle offisielle banken fra innenriksdepartementets servicesenter, med bilder og riktige svar. Spørsmål og app er på ukrainsk, som på prøven.\n\n• Prøveeksamen som på servicesenteret: 20 spørsmål, 20 minutter, maks 2 feil\n• Øving etter tema og klasse A, B, C, D, BE–DE og T\n• Repetisjon av feil og spredt repetisjon\n• Hele trafikkreglene og alle trafikkskilt, offline\n• Forklaringer med regelpunkt, sjanse for å bestå og statistikk (Premium)\n\nGratis: de første temaene helt, 10 spørsmål fra hvert annet tema, reglene, skiltene og én prøveeksamen. Premium (uke-, måneds- eller årsabonnement; året starter med gratis prøveperiode) låser opp alt.\n\nUavhengig app uten tilknytning til Ukrainas innenriksdepartement. Spørsmål fra offentlige offisielle kilder (hsc.gov.ua).\n\nVilkår: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPersonvern: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -265,7 +270,7 @@
       "codes": [
         "fi"
       ],
-      "subtitle": "Ukrainan ajokokeen teoria 2026",
+      "subtitle": "Ukrainan ajokokeen teoria",
       "keywords": "ajokortti,teoriakoe,liikennemerkit,liikennesäännöt,kysymykset,harjoituskoe,autokoulu,auto,ukraina",
       "promotionalText": "Valmistaudu Ukrainan teoriakokeeseen ajantasaisella virallisella kysymyspankilla: 2332 kuvitettua kysymystä, harjoituskoe, säännöt ja merkit offline.",
       "description": "Valmistaudu Ukrainan ajokortin teoriakokeeseen sisäministeriön palvelukeskuksen ajantasaisen virallisen kysymyspankin kaikilla kysymyksillä, kuvineen ja oikeine vastauksineen. Kysymykset ja sovellus ovat ukrainaksi kuten kokeessa.\n\n• Harjoituskoe kuten palvelukeskuksessa: 20 kysymystä, 20 minuuttia, enintään 2 virhettä\n• Opiskelu aiheittain ja luokat A, B, C, D, BE–DE ja T\n• Virheiden kertaus ja ajoitettu kertaus\n• Liikennesääntöjen koko teksti ja kaikki liikennemerkit offline\n• Selitykset sääntökohdalla, läpäisyennuste ja tilastot (Premium)\n\nIlmaiseksi: ensimmäiset aiheet kokonaan, 10 kysymystä muista aiheista, säännöt, merkit ja yksi harjoituskoe. Premium (viikko-, kuukausi- tai vuositilaus; vuosi alkaa ilmaisella kokeilulla) avaa kaiken.\n\nItsenäinen sovellus, ei yhteydessä Ukrainan sisäministeriöön. Kysymykset julkisista virallisista lähteistä (hsc.gov.ua).\n\nKäyttöehdot: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nTietosuoja: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -275,7 +280,7 @@
       "codes": [
         "cs"
       ],
-      "subtitle": "Testy autoškoly Ukrajina 2026",
+      "subtitle": "Testy autoškoly Ukrajina",
       "keywords": "řidičák,zkouška,teorie,dopravní,značky,předpisy,otázky,cvičný,auto,ukrajinština,kategorie",
       "promotionalText": "Připravte se na teoretickou zkoušku na Ukrajině s aktuální oficiální databází: 2332 otázek s obrázky, cvičná zkouška, předpisy a značky offline.",
       "description": "Připravte se na teoretickou zkoušku na řidičský průkaz na Ukrajině se všemi otázkami aktuální oficiální databáze Servisního centra ministerstva vnitra, s obrázky a správnými odpověďmi. Otázky i aplikace jsou v ukrajinštině jako u zkoušky.\n\n• Cvičná zkouška jako v servisním centru: 20 otázek, 20 minut, nejvýše 2 chyby\n• Učení podle témat a skupin A, B, C, D, BE–DE a T\n• Opakování chyb a rozložené opakování\n• Celý text pravidel silničního provozu a všechny značky offline\n• Vysvětlení s bodem pravidel, šance na úspěch a statistiky (Premium)\n\nZdarma: první témata celá, 10 otázek z každého dalšího tématu, pravidla, značky a jedna cvičná zkouška. Premium (týdenní, měsíční nebo roční předplatné; roční začíná zkušební dobou zdarma) odemkne vše.\n\nNezávislá aplikace bez vazby na ministerstvo vnitra Ukrajiny. Otázky z veřejných oficiálních materiálů (hsc.gov.ua).\n\nPodmínky použití: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nSoukromí: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -285,7 +290,7 @@
       "codes": [
         "sk"
       ],
-      "subtitle": "Testy autoškoly Ukrajina 2026",
+      "subtitle": "Testy autoškoly Ukrajina",
       "keywords": "vodičák,skúška,teória,dopravné,značky,predpisy,otázky,cvičná,auto,ukrajinčina,skupina",
       "promotionalText": "Pripravte sa na teoretickú skúšku na Ukrajine s aktuálnou oficiálnou databázou: 2332 otázok s obrázkami, cvičná skúška, predpisy a značky offline.",
       "description": "Pripravte sa na teoretickú skúšku na vodičský preukaz na Ukrajine so všetkými otázkami aktuálnej oficiálnej databázy Servisného centra ministerstva vnútra, s obrázkami a správnymi odpoveďami. Otázky aj aplikácia sú v ukrajinčine ako na skúške.\n\n• Cvičná skúška ako v servisnom centre: 20 otázok, 20 minút, najviac 2 chyby\n• Učenie podľa tém a skupín A, B, C, D, BE–DE a T\n• Opakovanie chýb a rozložené opakovanie\n• Celý text pravidiel cestnej premávky a všetky značky offline\n• Vysvetlenia s bodom pravidiel, šanca na úspech a štatistiky (Premium)\n\nZadarmo: prvé témy celé, 10 otázok z každej ďalšej témy, pravidlá, značky a jedna cvičná skúška. Premium (týždenné, mesačné alebo ročné predplatné; ročné začína skúšobnou dobou zdarma) odomkne všetko.\n\nNezávislá aplikácia bez väzby na ministerstvo vnútra Ukrajiny. Otázky z verejných oficiálnych materiálov (hsc.gov.ua).\n\nPodmienky používania: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nSúkromie: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -295,7 +300,7 @@
       "codes": [
         "ro"
       ],
-      "subtitle": "Teorie auto Ucraina 2026",
+      "subtitle": "Teorie auto Ucraina",
       "keywords": "examen,permis,chestionare,indicatoare,rutiere,reguli,întrebări,simulare,școală,mașină,ucraineană",
       "promotionalText": "Pregătește-te pentru examenul teoretic din Ucraina cu baza oficială actuală: 2332 de întrebări cu imagini, simulare de examen, reguli și indicatoare offline.",
       "description": "Pregătește-te pentru examenul teoretic pentru permisul de conducere în Ucraina cu toate întrebările din baza oficială actuală a Centrului de servicii al Ministerului de Interne, cu imagini și răspunsuri corecte. Întrebările și aplicația sunt în ucraineană, ca la examen.\n\n• Simulare ca la centrul de examinare: 20 de întrebări, 20 de minute, maximum 2 greșeli\n• Studiu pe teme și categorii A, B, C, D, BE–DE și T\n• Recapitularea greșelilor și repetare spațiată\n• Textul complet al regulilor de circulație și toate indicatoarele, offline\n• Explicații cu articolul din reguli, șansa de promovare și statistici (Premium)\n\nGratuit: primele teme complet, 10 întrebări din fiecare altă temă, regulile, indicatoarele și o simulare. Premium (abonament săptămânal, lunar sau anual; cel anual începe cu perioadă de probă gratuită) deblochează tot.\n\nAplicație independentă, fără legătură cu Ministerul de Interne al Ucrainei. Întrebări din materiale oficiale publice (hsc.gov.ua).\n\nTermeni de utilizare: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nConfidențialitate: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -305,7 +310,7 @@
       "codes": [
         "hu"
       ],
-      "subtitle": "Ukrán KRESZ teszt 2026",
+      "subtitle": "Ukrán KRESZ teszt",
       "keywords": "jogosítvány,vizsga,elmélet,táblák,közlekedés,szabályok,kérdések,próbavizsga,autósiskola,autó",
       "promotionalText": "Készülj az ukrajnai elméleti vizsgára az aktuális hivatalos kérdésbankkal: 2332 képes kérdés, próbavizsga, szabályok és táblák offline.",
       "description": "Készülj a jogosítvány elméleti vizsgájára Ukrajnában a Belügyminisztérium szolgáltató központja aktuális hivatalos kérdésbankjának összes kérdésével, képekkel és helyes válaszokkal. A kérdések és az app ukrán nyelvűek, mint a vizsgán.\n\n• Próbavizsga, mint a vizsgaközpontban: 20 kérdés, 20 perc, legfeljebb 2 hiba\n• Tanulás témák és A, B, C, D, BE–DE, T kategóriák szerint\n• Hibák gyakorlása és időzített ismétlés\n• A közlekedési szabályok teljes szövege és minden tábla offline\n• Magyarázat a szabálypont megjelölésével, sikerességi esély és statisztika (Premium)\n\nIngyenes: az első témák teljesen, minden más témából 10 kérdés, a szabályok, a táblák és egy próbavizsga. A Premium (heti, havi vagy éves előfizetés; az éves ingyenes próbaidővel indul) mindent felold.\n\nFüggetlen alkalmazás, nem kapcsolódik Ukrajna Belügyminisztériumához. A kérdések nyilvános hivatalos anyagokból származnak (hsc.gov.ua).\n\nFelhasználási feltételek: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nAdatvédelem: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -336,7 +341,7 @@
       "codes": [
         "ca"
       ],
-      "subtitle": "Test teòric d'Ucraïna 2026",
+      "subtitle": "Test teòric d'Ucraïna",
       "keywords": "carnet,conduir,autoescola,senyals,trànsit,normes,preguntes,examen,cotxe,pràctica,ucraïnès",
       "promotionalText": "Prepara't per a l'examen teòric de conduir a Ucraïna amb la base oficial actual: 2332 preguntes amb imatges, simulacre d'examen, normes i senyals sense connexió.",
       "description": "Prepara't per a l'examen teòric del carnet de conduir a Ucraïna amb totes les preguntes de la base oficial actual del Centre de Serveis del Ministeri de l'Interior, amb imatges i respostes correctes. Les preguntes i l'app són en ucraïnès, com a l'examen.\n\n• Simulacre com al centre d'examen: 20 preguntes, 20 minuts, màxim 2 errors\n• Estudi per temes i categories A, B, C, D, BE–DE i T\n• Repàs d'errors i repetició espaiada\n• Text complet de les normes de trànsit i tots els senyals, sense connexió\n• Explicacions amb el punt de les normes, probabilitat d'aprovar i estadístiques (Premium)\n\nGratis: els primers temes sencers, 10 preguntes de cada altre tema, les normes, els senyals i un simulacre. Premium (subscripció setmanal, mensual o anual; l'anual comença amb prova gratuïta) ho desbloqueja tot.\n\nApp independent, sense relació amb el Ministeri de l'Interior d'Ucraïna. Preguntes de materials oficials públics (hsc.gov.ua).\n\nCondicions d'ús: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivadesa: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -366,7 +371,7 @@
       "codes": [
         "th"
       ],
-      "subtitle": "ข้อสอบใบขับขี่ยูเครน 2026",
+      "subtitle": "ข้อสอบใบขับขี่ยูเครน",
       "keywords": "ใบขับขี่,สอบ,ทฤษฎี,ป้ายจราจร,กฎจราจร,ข้อสอบ,จำลอง,โรงเรียนสอนขับรถ,รถยนต์,ภาษายูเครน",
       "promotionalText": "เตรียมสอบทฤษฎีใบขับขี่ในยูเครนด้วยคลังข้อสอบทางการล่าสุด 2332 ข้อพร้อมภาพ สอบจำลองเหมือนจริง กฎและป้ายจราจรใช้แบบออฟไลน์",
       "description": "เตรียมสอบทฤษฎีใบขับขี่ในยูเครนด้วยข้อสอบทั้งหมดจากคลังทางการล่าสุดของศูนย์บริการกระทรวงมหาดไทย พร้อมภาพและคำตอบที่ถูกต้อง ข้อสอบและแอปเป็นภาษายูเครนเหมือนในห้องสอบ\n\n• สอบจำลองเหมือนที่ศูนย์: 20 ข้อ 20 นาที ผิดได้ไม่เกิน 2 ข้อ\n• เรียนตามหัวข้อ รองรับประเภท A, B, C, D, BE–DE และ T\n• ทบทวนข้อที่ผิดและทบทวนแบบเว้นระยะ\n• กฎจราจรฉบับเต็มและป้ายจราจรทั้งหมด ใช้ออฟไลน์\n• คำอธิบายพร้อมข้อกฎหมาย โอกาสสอบผ่าน และสถิติ (Premium)\n\nฟรี: หัวข้อแรกครบทุกข้อ 10 ข้อจากหัวข้ออื่น กฎ ป้าย และสอบจำลอง 1 ครั้ง Premium (สมัครรายสัปดาห์ รายเดือน หรือรายปี รายปีเริ่มด้วยทดลองใช้ฟรี) ปลดล็อกทั้งหมด\n\nแอปอิสระ ไม่เกี่ยวข้องกับกระทรวงมหาดไทยยูเครน ข้อสอบมาจากเอกสารทางการที่เปิดเผยต่อสาธารณะ (hsc.gov.ua)\n\nข้อกำหนดการใช้งาน: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nความเป็นส่วนตัว: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -376,7 +381,7 @@
       "codes": [
         "id"
       ],
-      "subtitle": "Ujian teori SIM Ukraina 2026",
+      "subtitle": "Ujian teori SIM Ukraina",
       "keywords": "rambu,lalulintas,aturan,soal,simulasi,kursus,mobil,latihan",
       "promotionalText": "Persiapkan ujian teori SIM di Ukraina dengan bank soal resmi terbaru: 2332 soal bergambar, simulasi ujian, aturan dan rambu offline.",
       "description": "Persiapkan ujian teori SIM di Ukraina dengan semua soal dari bank soal resmi terbaru Pusat Layanan Kementerian Dalam Negeri, lengkap dengan gambar dan jawaban benar. Soal dan aplikasi berbahasa Ukraina, sama seperti saat ujian.\n\n• Simulasi seperti di pusat layanan: 20 soal, 20 menit, maksimal 2 salah\n• Belajar per topik dan kategori A, B, C, D, BE–DE dan T\n• Latihan soal yang salah dan pengulangan berjarak\n• Teks lengkap peraturan lalu lintas dan semua rambu, offline\n• Penjelasan dengan pasal aturan, peluang lulus dan statistik (Premium)\n\nGratis: topik pertama lengkap, 10 soal dari setiap topik lain, aturan, rambu dan satu simulasi. Premium (langganan mingguan, bulanan atau tahunan; tahunan dimulai dengan uji coba gratis) membuka semuanya.\n\nAplikasi independen, tidak berafiliasi dengan Kementerian Dalam Negeri Ukraina. Soal dari materi resmi yang terbuka untuk umum (hsc.gov.ua).\n\nKetentuan Penggunaan: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nPrivasi: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -396,7 +401,7 @@
       "codes": [
         "hi"
       ],
-      "subtitle": "यूक्रेन ड्राइविंग थ्योरी 2026",
+      "subtitle": "यूक्रेन ड्राइविंग थ्योरी",
       "keywords": "लाइसेंस,परीक्षा,ट्रैफिक,संकेत,नियम,प्रश्न,मॉक,टेस्ट,कार,अभ्यास,यूक्रेनी",
       "promotionalText": "यूक्रेन की ड्राइविंग थ्योरी परीक्षा की तैयारी करें: नवीनतम आधिकारिक 2332 प्रश्न चित्रों के साथ, मॉक परीक्षा, नियम और संकेत ऑफ़लाइन।",
       "description": "यूक्रेन में ड्राइविंग लाइसेंस की थ्योरी परीक्षा की तैयारी गृह मंत्रालय सेवा केंद्र के नवीनतम आधिकारिक प्रश्न बैंक के सभी प्रश्नों, चित्रों और सही उत्तरों के साथ करें। प्रश्न और ऐप परीक्षा की तरह यूक्रेनी भाषा में हैं।\n\n• सेवा केंद्र जैसी मॉक परीक्षा: 20 प्रश्न, 20 मिनट, अधिकतम 2 गलतियाँ\n• विषय के अनुसार पढ़ाई, श्रेणियाँ A, B, C, D, BE–DE और T\n• गलतियों का अभ्यास और अंतराल पर दोहराव\n• यातायात नियमों का पूरा पाठ और सभी सड़क संकेत, ऑफ़लाइन\n• नियम के बिंदु सहित व्याख्या, पास होने की संभावना और आँकड़े (Premium)\n\nमुफ़्त: पहले विषय पूरे, हर अन्य विषय से 10 प्रश्न, नियम, संकेत और एक मॉक परीक्षा। Premium (साप्ताहिक, मासिक या वार्षिक सदस्यता; वार्षिक मुफ़्त ट्रायल से शुरू) सब कुछ खोलता है।\n\nयह स्वतंत्र ऐप है और यूक्रेन के गृह मंत्रालय से संबद्ध नहीं है। प्रश्न सार्वजनिक आधिकारिक सामग्री (hsc.gov.ua) से लिए गए हैं।\n\nउपयोग की शर्तें: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nगोपनीयता: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -429,7 +434,7 @@
         "bn",
         "bn-IN"
       ],
-      "subtitle": "ইউক্রেন ড্রাইভিং থিওরি 2026",
+      "subtitle": "ইউক্রেন ড্রাইভিং থিওরি",
       "keywords": "লাইসেন্স,পরীক্ষা,ট্রাফিক,সংকেত,নিয়ম,প্রশ্ন,মক,টেস্ট,গাড়ি,অনুশীলন",
       "promotionalText": "ইউক্রেনের ড্রাইভিং থিওরি পরীক্ষার প্রস্তুতি নিন: সর্বশেষ সরকারি 2332টি প্রশ্ন ছবিসহ, মক পরীক্ষা, নিয়ম ও সংকেত অফলাইনে।",
       "description": "স্বরাষ্ট্র মন্ত্রণালয়ের সেবা কেন্দ্রের সর্বশেষ সরকারি প্রশ্নব্যাংকের সব প্রশ্ন, ছবি ও সঠিক উত্তরসহ ইউক্রেনে ড্রাইভিং লাইসেন্সের থিওরি পরীক্ষার প্রস্তুতি নিন। প্রশ্ন ও অ্যাপ পরীক্ষার মতোই ইউক্রেনীয় ভাষায়।\n\n• সেবা কেন্দ্রের মতো মক পরীক্ষা: 20টি প্রশ্ন, 20 মিনিট, সর্বোচ্চ 2টি ভুল\n• বিষয়ভিত্তিক পড়া, A, B, C, D, BE–DE ও T শ্রেণি\n• ভুলের অনুশীলন ও বিরতিসহ পুনরাবৃত্তি\n• ট্রাফিক নিয়মের পূর্ণ পাঠ ও সব সড়ক সংকেত, অফলাইনে\n• নিয়মের ধারাসহ ব্যাখ্যা, পাসের সম্ভাবনা ও পরিসংখ্যান (Premium)\n\nবিনামূল্যে: প্রথম বিষয়গুলো সম্পূর্ণ, অন্য প্রতিটি বিষয় থেকে 10টি প্রশ্ন, নিয়ম, সংকেত ও একটি মক পরীক্ষা। Premium (সাপ্তাহিক, মাসিক বা বার্ষিক সাবস্ক্রিপশন; বার্ষিকে বিনামূল্যে ট্রায়াল) সব খুলে দেয়।\n\nএটি স্বাধীন অ্যাপ, ইউক্রেনের স্বরাষ্ট্র মন্ত্রণালয়ের সঙ্গে সম্পর্কিত নয়। প্রশ্নগুলো প্রকাশ্য সরকারি উপকরণ (hsc.gov.ua) থেকে নেওয়া।\n\nব্যবহারের শর্তাবলি: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nগোপনীয়তা: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -440,7 +445,7 @@
         "gu-IN",
         "gu"
       ],
-      "subtitle": "યુક્રેન ડ્રાઇવિંગ થિયરી 2026",
+      "subtitle": "યુક્રેન ડ્રાઇવિંગ થિયરી",
       "keywords": "લાઇસન્સ,પરીક્ષા,ટ્રાફિક,સંકેત,નિયમો,પ્રશ્નો,મોક,ટેસ્ટ,કાર,પ્રેક્ટિસ",
       "promotionalText": "યુક્રેનની ડ્રાઇવિંગ થિયરી પરીક્ષાની તૈયારી કરો: નવીનતમ સત્તાવાર 2332 પ્રશ્નો ચિત્રો સાથે, મોક પરીક્ષા, નિયમો અને સંકેતો ઑફલાઇન.",
       "description": "ગૃહ મંત્રાલયના સેવા કેન્દ્રની નવીનતમ સત્તાવાર પ્રશ્ન બેંકના બધા પ્રશ્નો, ચિત્રો અને સાચા જવાબો સાથે યુક્રેનમાં ડ્રાઇવિંગ લાઇસન્સની થિયરી પરીક્ષાની તૈયારી કરો. પ્રશ્નો અને એપ પરીક્ષાની જેમ યુક્રેનિયન ભાષામાં છે.\n\n• સેવા કેન્દ્ર જેવી મોક પરીક્ષા: 20 પ્રશ્નો, 20 મિનિટ, વધુમાં વધુ 2 ભૂલો\n• વિષય પ્રમાણે અભ્યાસ, શ્રેણી A, B, C, D, BE–DE અને T\n• ભૂલોનો અભ્યાસ અને અંતરાલે પુનરાવર્તન\n• ટ્રાફિક નિયમોનો સંપૂર્ણ લખાણ અને બધા માર્ગ સંકેતો, ઑફલાઇન\n• નિયમની કલમ સાથે સમજૂતી, પાસ થવાની શક્યતા અને આંકડા (Premium)\n\nમફત: પ્રથમ વિષયો સંપૂર્ણ, દરેક અન્ય વિષયમાંથી 10 પ્રશ્નો, નિયમો, સંકેતો અને એક મોક પરીક્ષા. Premium (સાપ્તાહિક, માસિક અથવા વાર્ષિક સબ્સ્ક્રિપ્શન; વાર્ષિકમાં મફત ટ્રાયલ) બધું ખોલે છે.\n\nઆ સ્વતંત્ર એપ છે અને યુક્રેનના ગૃહ મંત્રાલય સાથે જોડાયેલી નથી. પ્રશ્નો જાહેર સત્તાવાર સામગ્રી (hsc.gov.ua)માંથી છે.\n\nઉપયોગની શરતો: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nગોપનીયતા: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -451,7 +456,7 @@
         "kn-IN",
         "kn"
       ],
-      "subtitle": "ಉಕ್ರೇನ್ ಡ್ರೈವಿಂಗ್ ಥಿಯರಿ 2026",
+      "subtitle": "ಉಕ್ರೇನ್ ಡ್ರೈವಿಂಗ್ ಥಿಯರಿ",
       "keywords": "ಲೈಸೆನ್ಸ್,ಪರೀಕ್ಷೆ,ಸಂಚಾರ,ಚಿಹ್ನೆಗಳು,ನಿಯಮಗಳು,ಪ್ರಶ್ನೆಗಳು,ಮಾಕ್,ಟೆಸ್ಟ್,ಕಾರು",
       "promotionalText": "ಉಕ್ರೇನ್ ಡ್ರೈವಿಂಗ್ ಥಿಯರಿ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗಿ: ಇತ್ತೀಚಿನ ಅಧಿಕೃತ 2332 ಚಿತ್ರಸಹಿತ ಪ್ರಶ್ನೆಗಳು, ಮಾಕ್ ಪರೀಕ್ಷೆ, ನಿಯಮಗಳು ಮತ್ತು ಚಿಹ್ನೆಗಳು ಆಫ್‌ಲೈನ್.",
       "description": "ಗೃಹ ಸಚಿವಾಲಯದ ಸೇವಾ ಕೇಂದ್ರದ ಇತ್ತೀಚಿನ ಅಧಿಕೃತ ಪ್ರಶ್ನೆ ಬ್ಯಾಂಕ್‌ನ ಎಲ್ಲ ಪ್ರಶ್ನೆಗಳು, ಚಿತ್ರಗಳು ಮತ್ತು ಸರಿಯಾದ ಉತ್ತರಗಳೊಂದಿಗೆ ಉಕ್ರೇನ್‌ನಲ್ಲಿ ಚಾಲನಾ ಪರವಾನಗಿ ಥಿಯರಿ ಪರೀಕ್ಷೆಗೆ ಸಿದ್ಧರಾಗಿ. ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಆ್ಯಪ್ ಪರೀಕ್ಷೆಯಂತೆ ಉಕ್ರೇನಿಯನ್ ಭಾಷೆಯಲ್ಲಿವೆ.\n\n• ಸೇವಾ ಕೇಂದ್ರದಂತೆ ಮಾಕ್ ಪರೀಕ್ಷೆ: 20 ಪ್ರಶ್ನೆಗಳು, 20 ನಿಮಿಷ, ಗರಿಷ್ಠ 2 ತಪ್ಪುಗಳು\n• ವಿಷಯವಾರು ಅಧ್ಯಯನ, ವರ್ಗಗಳು A, B, C, D, BE–DE ಮತ್ತು T\n• ತಪ್ಪುಗಳ ಅಭ್ಯಾಸ ಮತ್ತು ಅಂತರದ ಪುನರಾವರ್ತನೆ\n• ಸಂಚಾರ ನಿಯಮಗಳ ಪೂರ್ಣ ಪಠ್ಯ ಮತ್ತು ಎಲ್ಲ ರಸ್ತೆ ಚಿಹ್ನೆಗಳು, ಆಫ್‌ಲೈನ್\n• ನಿಯಮದ ಅಂಶದೊಂದಿಗೆ ವಿವರಣೆ, ಉತ್ತೀರ್ಣ ಸಾಧ್ಯತೆ ಮತ್ತು ಅಂಕಿಅಂಶ (Premium)\n\nಉಚಿತ: ಮೊದಲ ವಿಷಯಗಳು ಪೂರ್ಣವಾಗಿ, ಪ್ರತಿಯೊಂದು ಇತರ ವಿಷಯದಿಂದ 10 ಪ್ರಶ್ನೆಗಳು, ನಿಯಮಗಳು, ಚಿಹ್ನೆಗಳು ಮತ್ತು ಒಂದು ಮಾಕ್ ಪರೀಕ್ಷೆ. Premium (ವಾರ, ತಿಂಗಳು ಅಥವಾ ವರ್ಷದ ಚಂದಾದಾರಿಕೆ; ವಾರ್ಷಿಕಕ್ಕೆ ಉಚಿತ ಪ್ರಯೋಗ) ಎಲ್ಲವನ್ನೂ ತೆರೆಯುತ್ತದೆ.\n\nಇದು ಸ್ವತಂತ್ರ ಆ್ಯಪ್, ಉಕ್ರೇನ್ ಗೃಹ ಸಚಿವಾಲಯದೊಂದಿಗೆ ಸಂಬಂಧವಿಲ್ಲ. ಪ್ರಶ್ನೆಗಳು ಸಾರ್ವಜನಿಕ ಅಧಿಕೃತ ಸಾಮಗ್ರಿಯಿಂದ (hsc.gov.ua) ಬಂದಿವೆ.\n\nಬಳಕೆಯ ನಿಯಮಗಳು: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nಗೌಪ್ಯತೆ: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -473,7 +478,7 @@
         "mr-IN",
         "mr"
       ],
-      "subtitle": "युक्रेन ड्रायव्हिंग थिअरी 2026",
+      "subtitle": "युक्रेन ड्रायव्हिंग थिअरी",
       "keywords": "परवाना,परीक्षा,वाहतूक,चिन्हे,नियम,प्रश्न,सराव,चाचणी,कार,मॉक",
       "promotionalText": "युक्रेनच्या ड्रायव्हिंग थिअरी परीक्षेची तयारी करा: नवीनतम अधिकृत 2332 प्रश्न चित्रांसह, सराव परीक्षा, नियम आणि चिन्हे ऑफलाइन.",
       "description": "गृह मंत्रालयाच्या सेवा केंद्राच्या नवीनतम अधिकृत प्रश्नसंचातील सर्व प्रश्न, चित्रे आणि योग्य उत्तरांसह युक्रेनमधील ड्रायव्हिंग परवान्याच्या थिअरी परीक्षेची तयारी करा. प्रश्न आणि अ‍ॅप परीक्षेप्रमाणेच युक्रेनियन भाषेत आहेत.\n\n• सेवा केंद्रासारखी सराव परीक्षा: 20 प्रश्न, 20 मिनिटे, जास्तीत जास्त 2 चुका\n• विषयानुसार अभ्यास, श्रेणी A, B, C, D, BE–DE आणि T\n• चुकांचा सराव आणि अंतराने उजळणी\n• वाहतूक नियमांचा संपूर्ण मजकूर आणि सर्व रस्ता चिन्हे, ऑफलाइन\n• नियमाच्या कलमासह स्पष्टीकरण, उत्तीर्ण होण्याची शक्यता आणि आकडेवारी (Premium)\n\nमोफत: पहिले विषय पूर्ण, प्रत्येक इतर विषयातील 10 प्रश्न, नियम, चिन्हे आणि एक सराव परीक्षा. Premium (साप्ताहिक, मासिक किंवा वार्षिक सदस्यता; वार्षिकला मोफत ट्रायल) सर्व काही उघडते.\n\nहे स्वतंत्र अ‍ॅप आहे, युक्रेनच्या गृह मंत्रालयाशी संबंधित नाही. प्रश्न सार्वजनिक अधिकृत साहित्यातून (hsc.gov.ua) घेतले आहेत.\n\nवापराच्या अटी: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nगोपनीयता: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -484,7 +489,7 @@
         "or-IN",
         "or"
       ],
-      "subtitle": "ୟୁକ୍ରେନ ଡ୍ରାଇଭିଂ ଥିଓରି 2026",
+      "subtitle": "ୟୁକ୍ରେନ ଡ୍ରାଇଭିଂ ଥିଓରି",
       "keywords": "ଲାଇସେନ୍ସ,ପରୀକ୍ଷା,ଟ୍ରାଫିକ,ସଙ୍କେତ,ନିୟମ,ପ୍ରଶ୍ନ,ମକ,ଟେଷ୍ଟ,କାର",
       "promotionalText": "ୟୁକ୍ରେନର ଡ୍ରାଇଭିଂ ଥିଓରି ପରୀକ୍ଷା ପାଇଁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ: ସର୍ବଶେଷ ସରକାରୀ 2332 ପ୍ରଶ୍ନ ଚିତ୍ର ସହିତ, ମକ ପରୀକ୍ଷା, ନିୟମ ଓ ସଙ୍କେତ ଅଫଲାଇନ।",
       "description": "ଗୃହ ମନ୍ତ୍ରଣାଳୟର ସେବା କେନ୍ଦ୍ରର ସର୍ବଶେଷ ସରକାରୀ ପ୍ରଶ୍ନ ବ୍ୟାଙ୍କର ସମସ୍ତ ପ୍ରଶ୍ନ, ଚିତ୍ର ଓ ସଠିକ ଉତ୍ତର ସହିତ ୟୁକ୍ରେନରେ ଡ୍ରାଇଭିଂ ଲାଇସେନ୍ସ ଥିଓରି ପରୀକ୍ଷା ପାଇଁ ପ୍ରସ୍ତୁତ ହୁଅନ୍ତୁ। ପ୍ରଶ୍ନ ଓ ଆପ ପରୀକ୍ଷା ଭଳି ୟୁକ୍ରେନୀୟ ଭାଷାରେ ଅଛି।\n\n• ସେବା କେନ୍ଦ୍ର ଭଳି ମକ ପରୀକ୍ଷା: 20 ପ୍ରଶ୍ନ, 20 ମିନିଟ, ସର୍ବାଧିକ 2 ଭୁଲ\n• ବିଷୟ ଅନୁସାରେ ଅଧ୍ୟୟନ, ଶ୍ରେଣୀ A, B, C, D, BE–DE ଓ T\n• ଭୁଲର ଅଭ୍ୟାସ ଓ ବ୍ୟବଧାନରେ ପୁନରାବୃତ୍ତି\n• ଟ୍ରାଫିକ ନିୟମର ସମ୍ପୂର୍ଣ୍ଣ ପାଠ ଓ ସମସ୍ତ ରାସ୍ତା ସଙ୍କେତ, ଅଫଲାଇନ\n• ନିୟମ ଧାରା ସହ ବ୍ୟାଖ୍ୟା, ପାସ ସମ୍ଭାବନା ଓ ପରିସଂଖ୍ୟାନ (Premium)\n\nମାଗଣା: ପ୍ରଥମ ବିଷୟଗୁଡ଼ିକ ସମ୍ପୂର୍ଣ୍ଣ, ଅନ୍ୟ ପ୍ରତ୍ୟେକ ବିଷୟରୁ 10 ପ୍ରଶ୍ନ, ନିୟମ, ସଙ୍କେତ ଓ ଗୋଟିଏ ମକ ପରୀକ୍ଷା। Premium (ସାପ୍ତାହିକ, ମାସିକ ବା ବାର୍ଷିକ ସଦସ୍ୟତା; ବାର୍ଷିକରେ ମାଗଣା ଟ୍ରାଏଲ) ସବୁ ଖୋଲେ।\n\nଏହା ସ୍ୱାଧୀନ ଆପ, ୟୁକ୍ରେନର ଗୃହ ମନ୍ତ୍ରଣାଳୟ ସହ ସମ୍ପର୍କିତ ନୁହେଁ। ପ୍ରଶ୍ନଗୁଡ଼ିକ ସର୍ବସାଧାରଣ ସରକାରୀ ସାମଗ୍ରୀ (hsc.gov.ua)ରୁ ନିଆଯାଇଛି।\n\nବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nଗୋପନୀୟତା: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -495,7 +500,7 @@
         "pa-IN",
         "pa"
       ],
-      "subtitle": "ਯੂਕਰੇਨ ਡਰਾਈਵਿੰਗ ਥਿਊਰੀ 2026",
+      "subtitle": "ਯੂਕਰੇਨ ਡਰਾਈਵਿੰਗ ਥਿਊਰੀ",
       "keywords": "ਲਾਇਸੈਂਸ,ਪ੍ਰੀਖਿਆ,ਟ੍ਰੈਫਿਕ,ਸੰਕੇਤ,ਨਿਯਮ,ਸਵਾਲ,ਮੌਕ,ਟੈਸਟ,ਕਾਰ",
       "promotionalText": "ਯੂਕਰੇਨ ਦੀ ਡਰਾਈਵਿੰਗ ਥਿਊਰੀ ਪ੍ਰੀਖਿਆ ਦੀ ਤਿਆਰੀ ਕਰੋ: ਨਵੀਨਤਮ ਅਧਿਕਾਰਤ 2332 ਸਵਾਲ ਤਸਵੀਰਾਂ ਨਾਲ, ਮੌਕ ਪ੍ਰੀਖਿਆ, ਨਿਯਮ ਅਤੇ ਸੰਕੇਤ ਆਫਲਾਈਨ।",
       "description": "ਗ੍ਰਹਿ ਮੰਤਰਾਲੇ ਦੇ ਸੇਵਾ ਕੇਂਦਰ ਦੇ ਨਵੀਨਤਮ ਅਧਿਕਾਰਤ ਸਵਾਲ ਬੈਂਕ ਦੇ ਸਾਰੇ ਸਵਾਲਾਂ, ਤਸਵੀਰਾਂ ਅਤੇ ਸਹੀ ਜਵਾਬਾਂ ਨਾਲ ਯੂਕਰੇਨ ਵਿੱਚ ਡਰਾਈਵਿੰਗ ਲਾਇਸੈਂਸ ਦੀ ਥਿਊਰੀ ਪ੍ਰੀਖਿਆ ਦੀ ਤਿਆਰੀ ਕਰੋ। ਸਵਾਲ ਅਤੇ ਐਪ ਪ੍ਰੀਖਿਆ ਵਾਂਗ ਯੂਕਰੇਨੀ ਭਾਸ਼ਾ ਵਿੱਚ ਹਨ।\n\n• ਸੇਵਾ ਕੇਂਦਰ ਵਰਗੀ ਮੌਕ ਪ੍ਰੀਖਿਆ: 20 ਸਵਾਲ, 20 ਮਿੰਟ, ਵੱਧ ਤੋਂ ਵੱਧ 2 ਗਲਤੀਆਂ\n• ਵਿਸ਼ੇ ਅਨੁਸਾਰ ਪੜ੍ਹਾਈ, ਸ਼੍ਰੇਣੀਆਂ A, B, C, D, BE–DE ਅਤੇ T\n• ਗਲਤੀਆਂ ਦਾ ਅਭਿਆਸ ਅਤੇ ਅੰਤਰਾਲ ਨਾਲ ਦੁਹਰਾਈ\n• ਟ੍ਰੈਫਿਕ ਨਿਯਮਾਂ ਦਾ ਪੂਰਾ ਪਾਠ ਅਤੇ ਸਾਰੇ ਸੜਕ ਸੰਕੇਤ, ਆਫਲਾਈਨ\n• ਨਿਯਮ ਦੀ ਧਾਰਾ ਨਾਲ ਵਿਆਖਿਆ, ਪਾਸ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਅਤੇ ਅੰਕੜੇ (Premium)\n\nਮੁਫ਼ਤ: ਪਹਿਲੇ ਵਿਸ਼ੇ ਪੂਰੇ, ਹਰ ਹੋਰ ਵਿਸ਼ੇ ਤੋਂ 10 ਸਵਾਲ, ਨਿਯਮ, ਸੰਕੇਤ ਅਤੇ ਇੱਕ ਮੌਕ ਪ੍ਰੀਖਿਆ। Premium (ਹਫ਼ਤਾਵਾਰੀ, ਮਹੀਨਾਵਾਰ ਜਾਂ ਸਾਲਾਨਾ ਗਾਹਕੀ; ਸਾਲਾਨਾ ਵਿੱਚ ਮੁਫ਼ਤ ਟ੍ਰਾਇਲ) ਸਭ ਕੁਝ ਖੋਲ੍ਹਦਾ ਹੈ।\n\nਇਹ ਸੁਤੰਤਰ ਐਪ ਹੈ, ਯੂਕਰੇਨ ਦੇ ਗ੍ਰਹਿ ਮੰਤਰਾਲੇ ਨਾਲ ਸੰਬੰਧਿਤ ਨਹੀਂ। ਸਵਾਲ ਜਨਤਕ ਅਧਿਕਾਰਤ ਸਮੱਗਰੀ (hsc.gov.ua) ਤੋਂ ਲਏ ਗਏ ਹਨ।\n\nਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nਪਰਦੇਦਾਰੀ: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -506,7 +511,7 @@
         "ta-IN",
         "ta"
       ],
-      "subtitle": "உக்ரைன் ஓட்டுநர் தியரி 2026",
+      "subtitle": "உக்ரைன் ஓட்டுநர் தியரி",
       "keywords": "உரிமம்,தேர்வு,போக்குவரத்து,குறியீடுகள்,விதிகள்,கேள்விகள்,மாதிரி,கார்",
       "promotionalText": "உக்ரைன் ஓட்டுநர் தியரி தேர்வுக்குத் தயாராகுங்கள்: சமீபத்திய அதிகாரப்பூர்வ 2332 கேள்விகள் படங்களுடன், மாதிரித் தேர்வு, விதிகள் மற்றும் குறியீடுகள் ஆஃப்லைனில்.",
       "description": "உள்துறை அமைச்சக சேவை மையத்தின் சமீபத்திய அதிகாரப்பூர்வ கேள்வி வங்கியின் அனைத்து கேள்விகள், படங்கள் மற்றும் சரியான பதில்களுடன் உக்ரைனில் ஓட்டுநர் உரிம தியரி தேர்வுக்குத் தயாராகுங்கள். கேள்விகளும் ஆப்பும் தேர்வைப் போலவே உக்ரைனிய மொழியில் உள்ளன.\n\n• சேவை மையம் போன்ற மாதிரித் தேர்வு: 20 கேள்விகள், 20 நிமிடம், அதிகபட்சம் 2 பிழைகள்\n• தலைப்பு வாரியாகப் படிப்பு, வகைகள் A, B, C, D, BE–DE மற்றும் T\n• பிழைப் பயிற்சி மற்றும் இடைவெளியுடன் மீள்பார்வை\n• போக்குவரத்து விதிகளின் முழு உரை மற்றும் அனைத்து சாலைக் குறியீடுகள், ஆஃப்லைனில்\n• விதிப் பிரிவுடன் விளக்கம், தேர்ச்சி வாய்ப்பு மற்றும் புள்ளிவிவரம் (Premium)\n\nஇலவசம்: முதல் தலைப்புகள் முழுமையாக, மற்ற ஒவ்வொரு தலைப்பிலிருந்தும் 10 கேள்விகள், விதிகள், குறியீடுகள் மற்றும் ஒரு மாதிரித் தேர்வு. Premium (வாராந்திர, மாதாந்திர அல்லது ஆண்டு சந்தா; ஆண்டுக்கு இலவச சோதனை) அனைத்தையும் திறக்கும்.\n\nஇது தனிப்பட்ட ஆப், உக்ரைன் உள்துறை அமைச்சகத்துடன் தொடர்பில்லை. கேள்விகள் பொது அதிகாரப்பூர்வ ஆவணங்களிலிருந்து (hsc.gov.ua) எடுக்கப்பட்டவை.\n\nபயன்பாட்டு விதிமுறைகள்: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nதனியுரிமை: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -517,7 +522,7 @@
         "te-IN",
         "te"
       ],
-      "subtitle": "ఉక్రెయిన్ డ్రైవింగ్ థియరీ 2026",
+      "subtitle": "ఉక్రెయిన్ డ్రైవింగ్ థియరీ",
       "keywords": "లైసెన్స్,పరీక్ష,ట్రాఫిక్,సంకేతాలు,నియమాలు,ప్రశ్నలు,మాక్,టెస్ట్,కారు",
       "promotionalText": "ఉక్రెయిన్ డ్రైవింగ్ థియరీ పరీక్షకు సిద్ధం కండి: తాజా అధికారిక 2332 ప్రశ్నలు చిత్రాలతో, మాక్ పరీక్ష, నియమాలు మరియు సంకేతాలు ఆఫ్‌లైన్‌లో.",
       "description": "హోం మంత్రిత్వ శాఖ సేవా కేంద్రం యొక్క తాజా అధికారిక ప్రశ్నల బ్యాంకులోని అన్ని ప్రశ్నలు, చిత్రాలు మరియు సరైన సమాధానాలతో ఉక్రెయిన్‌లో డ్రైవింగ్ లైసెన్స్ థియరీ పరీక్షకు సిద్ధం కండి. ప్రశ్నలు మరియు యాప్ పరీక్షలో లాగే ఉక్రేనియన్ భాషలో ఉన్నాయి.\n\n• సేవా కేంద్రంలా మాక్ పరీక్ష: 20 ప్రశ్నలు, 20 నిమిషాలు, గరిష్ఠంగా 2 తప్పులు\n• అంశాల వారీగా చదువు, వర్గాలు A, B, C, D, BE–DE మరియు T\n• తప్పుల సాధన మరియు విరామంతో పునరావృతం\n• ట్రాఫిక్ నియమాల పూర్తి పాఠం మరియు అన్ని రహదారి సంకేతాలు, ఆఫ్‌లైన్‌లో\n• నియమ నిబంధనతో వివరణ, ఉత్తీర్ణత అవకాశం మరియు గణాంకాలు (Premium)\n\nఉచితం: మొదటి అంశాలు పూర్తిగా, ప్రతి ఇతర అంశం నుండి 10 ప్రశ్నలు, నియమాలు, సంకేతాలు మరియు ఒక మాక్ పరీక్ష. Premium (వారం, నెల లేదా సంవత్సర చందా; వార్షికానికి ఉచిత ట్రయల్) అన్నింటినీ తెరుస్తుంది.\n\nఇది స్వతంత్ర యాప్, ఉక్రెయిన్ హోం మంత్రిత్వ శాఖతో సంబంధం లేదు. ప్రశ్నలు బహిరంగ అధికారిక సామగ్రి (hsc.gov.ua) నుండి తీసుకున్నవి.\n\nవినియోగ నిబంధనలు: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nగోప్యత: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"
@@ -529,7 +534,7 @@
         "ur",
         "ur-IN"
       ],
-      "subtitle": "یوکرین ڈرائیونگ تھیوری 2026",
+      "subtitle": "یوکرین ڈرائیونگ تھیوری",
       "keywords": "لائسنس,امتحان,ٹریفک,نشانات,قوانین,سوالات,ماک,ٹیسٹ,گاڑی,مشق",
       "promotionalText": "یوکرین کے ڈرائیونگ تھیوری امتحان کی تیاری کریں: تازہ ترین سرکاری 2332 سوالات تصاویر کے ساتھ، ماک امتحان، قوانین اور نشانات آف لائن۔",
       "description": "وزارتِ داخلہ کے سروس سینٹر کے تازہ ترین سرکاری سوالیہ بینک کے تمام سوالات، تصاویر اور درست جوابات کے ساتھ یوکرین میں ڈرائیونگ لائسنس کے تھیوری امتحان کی تیاری کریں۔ سوالات اور ایپ امتحان کی طرح یوکرینی زبان میں ہیں۔\n\n• سروس سینٹر جیسا ماک امتحان: 20 سوالات، 20 منٹ، زیادہ سے زیادہ 2 غلطیاں\n• موضوع کے لحاظ سے مطالعہ، زمرے A، B، C، D، BE–DE اور T\n• غلطیوں کی مشق اور وقفے سے دہرائی\n• ٹریفک قوانین کا مکمل متن اور تمام سڑک نشانات، آف لائن\n• قانون کی شق کے ساتھ وضاحت، کامیابی کا امکان اور اعداد و شمار (Premium)\n\nمفت: پہلے موضوعات مکمل، ہر دوسرے موضوع سے 10 سوالات، قوانین، نشانات اور ایک ماک امتحان۔ Premium (ہفتہ وار، ماہانہ یا سالانہ سبسکرپشن؛ سالانہ میں مفت ٹرائل) سب کچھ کھول دیتا ہے۔\n\nیہ آزاد ایپ ہے اور یوکرین کی وزارتِ داخلہ سے وابستہ نہیں۔ سوالات عوامی سرکاری مواد (hsc.gov.ua) سے لیے گئے ہیں۔\n\nاستعمال کی شرائط: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/terms/\nرازداری: https://shcherbynaapp-ctrl.github.io/PDR-Test-ios/privacy/"

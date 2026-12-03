@@ -139,7 +139,7 @@ def main():
                 continue
             try:
                 results[code].append("name/subtitle " + save("appInfoLocalizations", info_parent, loc["codes"], info_have, {
-                    "name": cfg["name"], "subtitle": loc["subtitle"], "privacyPolicyUrl": cfg["privacyPolicyUrl"]}))
+                    "name": loc.get("name", cfg["name"]), "subtitle": loc["subtitle"], "privacyPolicyUrl": cfg["privacyPolicyUrl"]}))
             except RuntimeError as e:
                 problems.append(f"{code} name/subtitle: {e}")
 

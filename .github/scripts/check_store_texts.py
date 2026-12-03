@@ -3,6 +3,7 @@
 
 - Apple's length limits: subtitle 30, keywords 100, promotional text 170,
   description 4000 characters.
+- Name: the default one, or a language's own "name" (30 characters).
 - Keywords: no repeats inside a language, none of the app name's words, none of
   the words already in that language's subtitle (Apple indexes those anyway).
 - Languages that one storefront indexes together (storeGroups) share no keywords.
@@ -24,15 +25,16 @@ def words(text):
 def main():
     cfg = json.load(open(os.path.join(ROOT, "appstore", "locales.json"), encoding="utf-8"))
     problems = []
-    name_words = words(cfg["name"]) - {"for"}
-    if len(cfg["name"]) > 30:
-        problems.append(f"name is {len(cfg['name'])} characters (max 30)")
     by_code, seen_codes = {}, set()
     for loc in cfg["locales"]:
         code = loc["codes"][0]
         if code in seen_codes:
             problems.append(f"{code}: listed twice")
         seen_codes.add(code)
+        name = loc.get("name", cfg["name"])
+        name_words = words(name) - {"for"}
+        if len(name) > 30:
+            problems.append(f"{code}: name is {len(name)} characters (max 30)")
         for field, limit in LIMITS.items():
             if len(loc[field]) > limit:
                 problems.append(f"{code}: {field} is {len(loc[field])} characters (max {limit})")
