@@ -64,7 +64,14 @@ struct HomeView: View {
                 }
             }
             .onAppear {
-                if ScreenshotMode.scene == "crossings", path.isEmpty { path = [.crossingGame(3)] }
+                guard path.isEmpty, app.session == nil else { return }
+                switch ScreenshotMode.scene {
+                case "crossings": path = [.crossingGame(3)]
+                case "stats": path = [.stats]
+                case "plan": path = [.plan]
+                case "daily": DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { startDaily() }
+                default: break
+                }
             }
             .sheet(isPresented: $showCategory) { CategoryPickerSheet() }
         }

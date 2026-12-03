@@ -5,6 +5,9 @@
   "question",
   "exam",
   "crossings",
+  "daily",
+  "stats",
+  "plan",
   "topics",
   "signs"
  ],
@@ -20,6 +23,9 @@
     "Питання бази ГСЦ|з поясненнями",
     "Іспит як|у сервісному центрі",
     "Перехрестя:|хто їде першим?",
+    "Виклик дня:|10 питань щодня",
+    "Прогноз:|чи складете ви іспит",
+    "План до іспиту|з нагадуваннями",
     "Навчання|за темами",
     "Усі дорожні знаки|і текст ПДР"
    ]
@@ -35,6 +41,9 @@
     "Вопросы базы ГСЦ|с пояснениями",
     "Экзамен как|в сервисном центре",
     "Перекрёстки:|кто едет первым?",
+    "Вызов дня:|10 вопросов в день",
+    "Прогноз:|сдадите ли вы экзамен",
+    "План к экзамену|с напоминаниями",
     "Учёба|по темам",
     "Все дорожные знаки|и текст ПДД"
    ]
@@ -50,6 +59,9 @@
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
     "Intersections:|who goes first?",
+    "Daily challenge:|10 questions a day",
+    "Forecast:|will you pass?",
+    "Study plan|with reminders",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -65,6 +77,9 @@
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
     "Intersections:|who goes first?",
+    "Daily challenge:|10 questions a day",
+    "Forecast:|will you pass?",
+    "Study plan|with reminders",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -80,6 +95,9 @@
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
     "Intersections:|who goes first?",
+    "Daily challenge:|10 questions a day",
+    "Forecast:|will you pass?",
+    "Study plan|with reminders",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -95,6 +113,9 @@
     "Official exam questions|with explanations",
     "Mock exam|like the real one",
     "Intersections:|who goes first?",
+    "Daily challenge:|10 questions a day",
+    "Forecast:|will you pass?",
+    "Study plan|with reminders",
     "Study|by topic",
     "All road signs|and traffic rules"
    ]
@@ -110,6 +131,9 @@
     "Preguntas oficiales|con explicaciones",
     "Simulacro|como el real",
     "Cruces:|¿quién pasa primero?",
+    "Reto diario:|10 preguntas al día",
+    "Pronóstico:|¿aprobarás?",
+    "Plan de estudio|con recordatorios",
     "Estudia|por temas",
     "Todas las señales|y las normas"
    ]
@@ -125,6 +149,9 @@
     "Preguntas oficiales|con explicaciones",
     "Simulacro|como el real",
     "Cruces:|¿quién pasa primero?",
+    "Reto diario:|10 preguntas al día",
+    "Pronóstico:|¿aprobarás?",
+    "Plan de estudio|con recordatorios",
     "Estudia|por temas",
     "Todas las señales|y las normas"
    ]
@@ -140,6 +167,9 @@
     "Questions officielles|avec explications",
     "Examen blanc|comme le vrai",
     "Carrefours :|qui passe en premier ?",
+    "Défi du jour :|10 questions par jour",
+    "Prévision :|allez-vous réussir ?",
+    "Plan de révision|avec rappels",
     "Révisez|par thème",
     "Tous les panneaux|et le code"
    ]
@@ -155,6 +185,9 @@
     "Questions officielles|avec explications",
     "Examen blanc|comme le vrai",
     "Intersections :|qui passe en premier ?",
+    "Défi du jour :|10 questions par jour",
+    "Prévision :|allez-vous réussir ?",
+    "Plan de révision|avec rappels",
     "Révisez|par thème",
     "Tous les panneaux|et le code"
    ]
@@ -170,6 +203,9 @@
     "Offizielle Fragen|mit Erklärungen",
     "Prüfung|wie echt",
     "Kreuzungen:|wer fährt zuerst?",
+    "Tagesaufgabe:|10 Fragen pro Tag",
+    "Prognose:|Bestehst du?",
+    "Lernplan|mit Erinnerungen",
     "Lernen|nach Themen",
     "Alle Verkehrszeichen|und Regeln"
    ]
@@ -185,6 +221,9 @@
     "Domande ufficiali|con spiegazioni",
     "Simulazione|come l'esame vero",
     "Incroci:|chi passa per primo?",
+    "Sfida del giorno:|10 domande al giorno",
+    "Previsione:|passerai l'esame?",
+    "Piano di studio|con promemoria",
     "Studia|per argomenti",
     "Tutti i segnali|e il codice"
    ]
@@ -200,6 +239,9 @@
     "Perguntas oficiais|com explicações",
     "Simulado|igual ao real",
     "Cruzamentos:|quem passa primeiro?",
+    "Desafio diário:|10 perguntas por dia",
+    "Previsão:|vai passar?",
+    "Plano de estudo|com lembretes",
     "Estude|por temas",
     "Todas as placas|e as regras"
    ]
@@ -215,6 +257,9 @@
     "Perguntas oficiais|com explicações",
     "Exame simulado|como o real",
     "Cruzamentos:|quem passa primeiro?",
+    "Desafio diário:|10 perguntas por dia",
+    "Previsão:|vai passar?",
+    "Plano de estudo|com lembretes",
     "Estude|por temas",
     "Todos os sinais|e o código"
    ]
@@ -230,6 +275,9 @@
     "Resmi sorular|açıklamalı",
     "Gerçeği gibi|deneme sınavı",
     "Kavşaklar:|önce kim geçer?",
+    "Günün görevi:|her gün 10 soru",
+    "Tahmin:|sınavı geçecek misin?",
+    "Çalışma planı|hatırlatıcılarla",
     "Konulara göre|çalış",
     "Tüm trafik işaretleri|ve kurallar"
    ]
@@ -245,6 +293,9 @@
     "Officiële vragen|met uitleg",
     "Proefexamen|zoals het echte",
     "Kruispunten:|wie gaat eerst?",
+    "Dagelijkse uitdaging:|10 vragen per dag",
+    "Voorspelling:|slaag je?",
+    "Studieplan|met herinneringen",
     "Leer|per onderwerp",
     "Alle verkeersborden|en regels"
    ]
@@ -260,6 +311,9 @@
     "Oficjalne pytania|z wyjaśnieniami",
     "Egzamin próbny|jak prawdziwy",
     "Skrzyżowania:|kto jedzie pierwszy?",
+    "Wyzwanie dnia:|10 pytań dziennie",
+    "Prognoza:|czy zdasz?",
+    "Plan nauki|z przypomnieniami",
     "Nauka|według tematów",
     "Wszystkie znaki|i przepisy"
    ]
@@ -275,6 +329,9 @@
     "Officiella frågor|med förklaringar",
     "Övningsprov|som det riktiga",
     "Korsningar:|vem kör först?",
+    "Dagens utmaning:|10 frågor om dagen",
+    "Prognos:|klarar du provet?",
+    "Studieplan|med påminnelser",
     "Plugga|per ämne",
     "Alla vägmärken|och regler"
    ]
@@ -290,6 +347,9 @@
     "Officielle spørgsmål|med forklaringer",
     "Prøveeksamen|som den rigtige",
     "Kryds:|hvem kører først?",
+    "Dagens udfordring:|10 spørgsmål om dagen",
+    "Prognose:|består du?",
+    "Læseplan|med påmindelser",
     "Lær|efter emne",
     "Alle færdselstavler|og regler"
    ]
@@ -305,6 +365,9 @@
     "Offisielle spørsmål|med forklaringer",
     "Prøveeksamen|som den ekte",
     "Kryss:|hvem kjører først?",
+    "Dagens utfordring:|10 spørsmål om dagen",
+    "Prognose:|består du?",
+    "Leseplan|med påminnelser",
     "Øv|etter tema",
     "Alle trafikkskilt|og regler"
    ]
@@ -320,6 +383,9 @@
     "Viralliset kysymykset|selityksin",
     "Harjoituskoe|kuin oikea",
     "Risteykset:|kuka ajaa ensin?",
+    "Päivän haaste:|10 kysymystä päivässä",
+    "Ennuste:|läpäisetkö kokeen?",
+    "Opiskelusuunnitelma|muistutuksin",
     "Opiskele|aiheittain",
     "Kaikki liikennemerkit|ja säännöt"
    ]
@@ -335,6 +401,9 @@
     "Oficiální otázky|s vysvětlením",
     "Cvičná zkouška|jako skutečná",
     "Křižovatky:|kdo jede první?",
+    "Výzva dne:|10 otázek denně",
+    "Předpověď:|složíte zkoušku?",
+    "Studijní plán|s připomínkami",
     "Učte se|podle témat",
     "Všechny značky|a pravidla"
    ]
@@ -350,6 +419,9 @@
     "Oficiálne otázky|s vysvetlením",
     "Cvičná skúška|ako skutočná",
     "Križovatky:|kto ide prvý?",
+    "Výzva dňa:|10 otázok denne",
+    "Predpoveď:|zložíte skúšku?",
+    "Študijný plán|s pripomienkami",
     "Učte sa|podľa tém",
     "Všetky značky|a pravidlá"
    ]
@@ -365,6 +437,9 @@
     "Întrebări oficiale|cu explicații",
     "Simulare|ca examenul real",
     "Intersecții:|cine trece primul?",
+    "Provocarea zilei:|10 întrebări pe zi",
+    "Prognoză:|vei trece examenul?",
+    "Plan de studiu|cu mementouri",
     "Învață|pe teme",
     "Toate indicatoarele|și regulile"
    ]
@@ -380,6 +455,9 @@
     "Hivatalos kérdések|magyarázattal",
     "Próbavizsga|mint az igazi",
     "Kereszteződések:|ki megy először?",
+    "Napi kihívás:|napi 10 kérdés",
+    "Előrejelzés:|sikerül a vizsga?",
+    "Tanulási terv|emlékeztetőkkel",
     "Tanulj|témánként",
     "Minden tábla|és szabály"
    ]
@@ -395,6 +473,9 @@
     "Službena pitanja|s objašnjenjima",
     "Probni ispit|kao pravi",
     "Raskrižja:|tko prolazi prvi?",
+    "Izazov dana:|10 pitanja dnevno",
+    "Prognoza:|hoćete li položiti?",
+    "Plan učenja|s podsjetnicima",
     "Učite|po temama",
     "Svi prometni znakovi|i pravila"
    ]
@@ -411,6 +492,9 @@
     "Uradna vprašanja|z razlagami",
     "Poskusni izpit|kot pravi",
     "Križišča:|kdo pelje prvi?",
+    "Izziv dneva:|10 vprašanj na dan",
+    "Napoved:|boste opravili?",
+    "Učni načrt|z opomniki",
     "Učite se|po temah",
     "Vsi prometni znaki|in pravila"
    ]
@@ -426,6 +510,9 @@
     "Preguntes oficials|amb explicacions",
     "Simulacre|com el real",
     "Cruïlles:|qui passa primer?",
+    "Repte del dia:|10 preguntes al dia",
+    "Previsió:|aprovaràs?",
+    "Pla d'estudi|amb recordatoris",
     "Estudia|per temes",
     "Tots els senyals|i les normes"
    ]
@@ -441,6 +528,9 @@
     "Επίσημες ερωτήσεις|με εξηγήσεις",
     "Δοκιμαστική εξέταση|όπως η αληθινή",
     "Διασταυρώσεις:|ποιος περνά πρώτος;",
+    "Πρόκληση ημέρας:|10 ερωτήσεις τη μέρα",
+    "Πρόβλεψη:|θα περάσετε;",
+    "Πλάνο μελέτης|με υπενθυμίσεις",
     "Μελέτη|ανά θέμα",
     "Όλα τα σήματα|και οι κανόνες"
    ]
@@ -456,6 +546,9 @@
     "Câu hỏi chính thức|có giải thích",
     "Thi thử|như thi thật",
     "Ngã tư:|ai đi trước?",
+    "Thử thách mỗi ngày:|10 câu mỗi ngày",
+    "Dự báo:|bạn có đỗ không?",
+    "Kế hoạch ôn thi|có nhắc nhở",
     "Học|theo chủ đề",
     "Mọi biển báo|và luật giao thông"
    ]
@@ -471,6 +564,9 @@
     "Soal resmi|dengan penjelasan",
     "Simulasi ujian|seperti aslinya",
     "Persimpangan:|siapa jalan dulu?",
+    "Tantangan harian:|10 soal sehari",
+    "Prakiraan:|apakah kamu lulus?",
+    "Rencana belajar|dengan pengingat",
     "Belajar|per topik",
     "Semua rambu|dan aturan"
    ]
@@ -486,6 +582,9 @@
     "Soalan rasmi|dengan penjelasan",
     "Ujian simulasi|seperti sebenar",
     "Persimpangan:|siapa jalan dahulu?",
+    "Cabaran harian:|10 soalan sehari",
+    "Ramalan:|adakah anda lulus?",
+    "Pelan belajar|dengan peringatan",
     "Belajar|ikut topik",
     "Semua papan tanda|dan peraturan"
    ]
@@ -501,6 +600,9 @@
     "公式問題を|解説付きで",
     "本番そっくりの|模擬試験",
     "交差点で|誰が先に進む？",
+    "今日のチャレンジ|毎日10問",
+    "合格予測で|実力をチェック",
+    "試験日までの|学習プラン",
     "テーマ別に|学習",
     "すべての標識と|交通規則"
    ]
@@ -516,6 +618,9 @@
     "공식 문제를|해설과 함께",
     "실전 같은|모의고사",
     "교차로에서|누가 먼저 갈까?",
+    "오늘의 도전|하루 10문제",
+    "합격 예측으로|실력 확인",
+    "시험일까지|학습 계획",
     "주제별|학습",
     "모든 표지판과|교통 규칙"
    ]
@@ -531,6 +636,9 @@
     "官方题目|附带解析",
     "真实模拟|考试",
     "路口|谁先通行？",
+    "每日挑战|每天10题",
+    "通过率预测",
+    "备考计划|定时提醒",
     "按主题|学习",
     "全部交通标志|和规则"
    ]
@@ -546,6 +654,9 @@
     "官方題目|附解析",
     "真實模擬|考試",
     "路口|誰先通行？",
+    "每日挑戰|每天10題",
+    "通過率預測",
+    "備考計畫|定時提醒",
     "依主題|學習",
     "所有交通標誌|與規則"
    ]
@@ -561,6 +672,9 @@
     "ข้อสอบทางการ|พร้อมคำอธิบาย",
     "สอบจำลอง|เหมือนจริง",
     "ทางแยก|ใครไปก่อน?",
+    "ภารกิจประจำวัน|วันละ 10 ข้อ",
+    "พยากรณ์|คุณจะสอบผ่านไหม?",
+    "แผนการเรียน|พร้อมการแจ้งเตือน",
     "เรียน|ตามหัวข้อ",
     "ป้ายจราจรทั้งหมด|และกฎจราจร"
    ]
@@ -576,6 +690,9 @@
     "आधिकारिक प्रश्न|व्याख्या के साथ",
     "असली जैसी|मॉक परीक्षा",
     "चौराहे पर|पहले कौन जाएगा?",
+    "दैनिक चुनौती|रोज़ 10 प्रश्न",
+    "पूर्वानुमान|क्या आप पास होंगे?",
+    "अध्ययन योजना|रिमाइंडर के साथ",
     "विषय के अनुसार|पढ़ाई",
     "सभी सड़क संकेत|और नियम"
    ]
@@ -592,6 +709,9 @@
     "अधिकृत प्रश्न|स्पष्टीकरणासह",
     "खऱ्यासारखी|सराव परीक्षा",
     "चौकात|आधी कोण जाईल?",
+    "दैनिक आव्हान|रोज 10 प्रश्न",
+    "अंदाज|तुम्ही पास व्हाल का?",
+    "अभ्यास योजना|स्मरणपत्रांसह",
     "विषयानुसार|अभ्यास",
     "सर्व रस्ता चिन्हे|आणि नियम"
    ]
@@ -608,6 +728,9 @@
     "أسئلة رسمية|مع الشرح",
     "امتحان تجريبي|كالحقيقي",
     "التقاطعات|من يمر أولًا؟",
+    "تحدي اليوم|10 أسئلة يوميًا",
+    "توقع النجاح|هل ستنجح؟",
+    "خطة الدراسة|مع تذكيرات",
     "ادرس|حسب الموضوع",
     "جميع إشارات المرور|والقوانين"
    ]
@@ -625,6 +748,9 @@
     "سرکاری سوالات|وضاحت کے ساتھ",
     "اصل جیسا|ماک امتحان",
     "چوراہے پر|پہلے کون جائے گا؟",
+    "روزانہ چیلنج|روز 10 سوال",
+    "پیش گوئی|کیا آپ پاس ہوں گے؟",
+    "مطالعہ منصوبہ|یاد دہانی کے ساتھ",
     "موضوع کے لحاظ سے|مطالعہ",
     "تمام سڑک نشانات|اور قوانین"
    ]
@@ -640,6 +766,9 @@
     "שאלות רשמיות|עם הסברים",
     "מבחן דמה|כמו האמיתי",
     "צמתים:|מי עובר ראשון?",
+    "אתגר יומי:|10 שאלות ביום",
+    "תחזית:|האם תעברו?",
+    "תוכנית לימוד|עם תזכורות",
     "למדו|לפי נושאים",
     "כל התמרורים|והחוקים"
    ]
@@ -657,6 +786,9 @@
     "সরকারি প্রশ্ন|ব্যাখ্যাসহ",
     "আসলের মতো|মক পরীক্ষা",
     "মোড়ে|কে আগে যাবে?",
+    "দৈনিক চ্যালেঞ্জ|প্রতিদিন ১০টি প্রশ্ন",
+    "পূর্বাভাস|আপনি কি পাস করবেন?",
+    "পড়ার পরিকল্পনা|রিমাইন্ডারসহ",
     "বিষয়ভিত্তিক|পড়া",
     "সব সড়ক সংকেত|ও নিয়ম"
    ]
@@ -673,6 +805,9 @@
     "સત્તાવાર પ્રશ્નો|સમજૂતી સાથે",
     "અસલી જેવી|મોક પરીક્ષા",
     "ચોકડી પર|પહેલાં કોણ જશે?",
+    "દૈનિક પડકાર|રોજ 10 પ્રશ્નો",
+    "આગાહી|શું તમે પાસ થશો?",
+    "અભ્યાસ યોજના|રિમાઇન્ડર સાથે",
     "વિષય પ્રમાણે|અભ્યાસ",
     "બધા માર્ગ સંકેતો|અને નિયમો"
    ]
@@ -689,6 +824,9 @@
     "ಅಧಿಕೃತ ಪ್ರಶ್ನೆಗಳು|ವಿವರಣೆಯೊಂದಿಗೆ",
     "ನಿಜದಂತೆಯೇ|ಮಾಕ್ ಪರೀಕ್ಷೆ",
     "ಜಂಕ್ಷನ್‌ನಲ್ಲಿ|ಯಾರು ಮೊದಲು?",
+    "ದೈನಂದಿನ ಸವಾಲು|ದಿನಕ್ಕೆ 10 ಪ್ರಶ್ನೆ",
+    "ಮುನ್ಸೂಚನೆ|ನೀವು ಪಾಸ್ ಆಗುವಿರಾ?",
+    "ಅಧ್ಯಯನ ಯೋಜನೆ|ಜ್ಞಾಪನೆಗಳೊಂದಿಗೆ",
     "ವಿಷಯವಾರು|ಅಧ್ಯಯನ",
     "ಎಲ್ಲ ರಸ್ತೆ ಚಿಹ್ನೆಗಳು|ಮತ್ತು ನಿಯಮಗಳು"
    ]
@@ -705,6 +843,9 @@
     "ഔദ്യോഗിക ചോദ്യങ്ങൾ|വിശദീകരണത്തോടെ",
     "യഥാർത്ഥം പോലെ|മോക്ക് പരീക്ഷ",
     "കവലയിൽ|ആദ്യം ആര്?",
+    "ദിവസത്തെ ചലഞ്ച്|ദിവസവും 10 ചോദ്യം",
+    "പ്രവചനം|നിങ്ങൾ പാസാകുമോ?",
+    "പഠന പദ്ധതി|ഓർമ്മപ്പെടുത്തലോടെ",
     "വിഷയാടിസ്ഥാനത്തിൽ|പഠനം",
     "എല്ലാ റോഡ് അടയാളങ്ങളും|നിയമങ്ങളും"
    ]
@@ -721,6 +862,9 @@
     "ସରକାରୀ ପ୍ରଶ୍ନ|ବ୍ୟାଖ୍ୟା ସହିତ",
     "ପ୍ରକୃତ ଭଳି|ମକ ପରୀକ୍ଷା",
     "ଛକରେ|କିଏ ଆଗ ଯିବ?",
+    "ଦୈନିକ ଚ୍ୟାଲେଞ୍ଜ|ଦିନକୁ 10 ପ୍ରଶ୍ନ",
+    "ପୂର୍ବାନୁମାନ|ଆପଣ ପାସ କରିବେ କି?",
+    "ଅଧ୍ୟୟନ ଯୋଜନା|ସ୍ମାରକ ସହିତ",
     "ବିଷୟ ଅନୁସାରେ|ଅଧ୍ୟୟନ",
     "ସମସ୍ତ ରାସ୍ତା ସଙ୍କେତ|ଓ ନିୟମ"
    ]
@@ -737,6 +881,9 @@
     "ਅਧਿਕਾਰਤ ਸਵਾਲ|ਵਿਆਖਿਆ ਨਾਲ",
     "ਅਸਲੀ ਵਰਗੀ|ਮੌਕ ਪ੍ਰੀਖਿਆ",
     "ਚੌਰਾਹੇ ਤੇ|ਪਹਿਲਾਂ ਕੌਣ ਜਾਵੇਗਾ?",
+    "ਰੋਜ਼ਾਨਾ ਚੁਣੌਤੀ|ਰੋਜ਼ 10 ਸਵਾਲ",
+    "ਅਨੁਮਾਨ|ਕੀ ਤੁਸੀਂ ਪਾਸ ਹੋਵੋਗੇ?",
+    "ਪੜ੍ਹਾਈ ਯੋਜਨਾ|ਯਾਦ-ਦਹਾਨੀਆਂ ਨਾਲ",
     "ਵਿਸ਼ੇ ਅਨੁਸਾਰ|ਪੜ੍ਹਾਈ",
     "ਸਾਰੇ ਸੜਕ ਸੰਕੇਤ|ਅਤੇ ਨਿਯਮ"
    ]
@@ -753,6 +900,9 @@
     "அதிகாரப்பூர்வ கேள்விகள்|விளக்கத்துடன்",
     "உண்மையைப் போல|மாதிரித் தேர்வு",
     "சந்திப்பில்|யார் முதலில்?",
+    "தினசரி சவால்|தினமும் 10 கேள்விகள்",
+    "முன்கணிப்பு|நீங்கள் தேர்ச்சி பெறுவீர்களா?",
+    "படிப்புத் திட்டம்|நினைவூட்டல்களுடன்",
     "தலைப்பு வாரியாக|படிப்பு",
     "அனைத்து சாலைக் குறியீடுகள்|மற்றும் விதிகள்"
    ]
@@ -769,6 +919,9 @@
     "అధికారిక ప్రశ్నలు|వివరణతో",
     "అసలు లాంటి|మాక్ పరీక్ష",
     "కూడలిలో|ముందు ఎవరు?",
+    "రోజువారీ సవాలు|రోజుకు 10 ప్రశ్నలు",
+    "అంచనా|మీరు పాస్ అవుతారా?",
+    "చదువు ప్రణాళిక|రిమైండర్లతో",
     "అంశాల వారీగా|చదువు",
     "అన్ని రహదారి సంకేతాలు|మరియు నియమాలు"
    ]
