@@ -276,11 +276,62 @@ final class ProgressStore {
 
     func saveNow() {
         guard persists else { return }
+        if let data = encoded() {
+            try? data.write(to: fileURL, options: .atomic)
+            onSaved?(data)
+        }
+    }
+
+    // MARK: Sync (iCloud)
+
+    /// Called after every save with the saved JSON (iCloud sync).
+    @ObservationIgnored var onSaved: ((Data) -> Void)?
+
+    func encoded() -> Data? {
         let snapshot = Snapshot(stats: stats, exams: exams, marathonOrder: marathonOrder,
                                 marathonPosition: marathonPosition, activeDays: activeDays, daily: daily)
-        if let data = try? JSONEncoder().encode(snapshot) {
-            try? data.write(to: fileURL, options: .atomic)
+        return try? JSONEncoder().encode(snapshot)
+    }
+
+    /// Merges progress from another device: the newer answer wins for each question.
+    /// Returns true when anything changed.
+    @discardableResult
+    func merge(_ data: Data) -> Bool {
+        guard let other = try? JSONDecoder().decode(Snapshot.self, from: data) else { return false }
+        var changed = false
+        for (id, theirs) in other.stats {
+            let mine = stats[id]
+            if mine == nil || (theirs.lastSeen ?? .distantPast) > (mine?.lastSeen ?? .distantPast) {
+                if mine != theirs {
+                    stats[id] = theirs
+                    changed = true
+                }
+            }
         }
+        let known = Set(exams.map(\.id))
+        let newExams = other.exams.filter { !known.contains($0.id) }
+        if !newExams.isEmpty {
+            exams = (exams + newExams).sorted { $0.date < $1.date }
+            changed = true
+        }
+        let days = Set(activeDays).union(other.activeDays ?? [])
+        if days.count != activeDays.count {
+            activeDays = days.sorted { Self.dayOrder($0) < Self.dayOrder($1) }
+            changed = true
+        }
+        for (day, score) in other.daily ?? [:] where score > (daily[day] ?? -1) {
+            daily[day] = score
+            changed = true
+        }
+        if changed { scheduleSave() }
+        return changed
+    }
+
+    /// "2026-3-7" → 20260307, to sort day keys.
+    private static func dayOrder(_ key: String) -> Int {
+        let parts = key.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3 else { return 0 }
+        return parts[0] * 10_000 + parts[1] * 100 + parts[2]
     }
 
     /// Demo progress for App Store screenshots.

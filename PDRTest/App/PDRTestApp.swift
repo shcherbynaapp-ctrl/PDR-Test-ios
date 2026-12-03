@@ -25,11 +25,30 @@ struct PDRTestApp: App {
                     if ScreenshotMode.isOn && ScreenshotMode.scene != "onboarding" {
                         progress.seedDemo(pool: DataStore.shared.questions(for: app.category))
                     }
+                    if !ScreenshotMode.isOn {
+                        CloudSync.shared.attach(progress)
+                        updateSync()
+                    }
                 }
+                .onChange(of: store.isPremium) { _, _ in updateSync() }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { progress.saveNow() }
-            if phase == .active { Task { await store.refreshEntitlements() } }
+            if phase == .background {
+                progress.saveNow()
+                updateWidgets()
+            }
+            if phase == .active {
+                Task { await store.refreshEntitlements() }
+                CloudSync.shared.pull()
+            }
         }
+    }
+
+    private func updateSync() {
+        CloudSync.shared.setActive(store.isPremium && CloudSync.shared.userEnabled)
+    }
+
+    private func updateWidgets() {
+        WidgetBridge.update(progress: progress, category: app.category, premium: store.isPremium, examDate: app.examDate)
     }
 }

@@ -89,8 +89,21 @@ jobs:
             find "$app/Frameworks" -maxdepth 1 \( -name "*.framework" -o -name "*.dylib" \) -print0 |
               while IFS= read -r -d '' item; do codesign --force --sign - --timestamp=none "$item"; done
           fi
-          codesign --force --sign - --timestamp=none "$app"
+          # The archive is built unsigned, so the capabilities (App Group for the widgets,
+          # iCloud key-value storage for sync) are written in here; export keeps them.
+          ent="$RUNNER_TEMP/ent"
+          mkdir -p "$ent"
+          sed -e "s/\$(TeamIdentifierPrefix)/${TEAM_ID}./" -e "s/\$(CFBundleIdentifier)/com.ua.pdrtest/" \
+            Config/PDRTest.entitlements > "$ent/app.plist"
+          cp Config/PDRTestWidgets.entitlements "$ent/widgets.plist"
+          plutil -lint "$ent/app.plist" "$ent/widgets.plist"
+          cat "$ent/app.plist"
+          for appex in "$app"/PlugIns/*.appex; do
+            [ -d "$appex" ] && codesign --force --sign - --timestamp=none --entitlements "$ent/widgets.plist" "$appex"
+          done
+          codesign --force --sign - --timestamp=none --entitlements "$ent/app.plist" "$app"
           codesign --verify --deep --strict "$app"
+          codesign -d --entitlements - "$app" || true
           for key in CFBundleName CFBundleDisplayName CFBundleIdentifier CFBundleShortVersionString CFBundleVersion; do
             echo "$key = $(/usr/libexec/PlistBuddy -c "Print :$key" "$app/Info.plist" 2>/dev/null)"
           done

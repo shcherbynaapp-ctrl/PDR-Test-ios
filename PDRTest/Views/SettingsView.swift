@@ -11,6 +11,7 @@ struct SettingsView: View {
     @AppStorage(PrefKeys.appearance) private var appearance = AppearanceMode.system.rawValue
     @AppStorage(PrefKeys.textSize) private var textSize = TextSizeMode.system.rawValue
     @AppStorage(PrefKeys.instantAnswers) private var instantAnswers = true
+    @AppStorage(CloudSync.enabledKey) private var icloudSync = true
     @State private var confirmReset = false
     @State private var manageSubscriptions = false
     @State private var showCategory = false
@@ -55,6 +56,18 @@ struct SettingsView: View {
                         Label("Правильна відповідь", systemImage: "checkmark.circle")
                     }
                     Toggle(isOn: $haptics) { Label("Вібрація", systemImage: "iphone.radiowaves.left.and.right") }
+                    if store.isPremium {
+                        Toggle(isOn: $icloudSync) { Label("Синхронізація через iCloud", systemImage: "icloud") }
+                            .onChange(of: icloudSync) { _, on in CloudSync.shared.setActive(on && store.isPremium) }
+                    } else {
+                        Button { app.showPaywall(.lockedFeature) } label: {
+                            HStack {
+                                Label("Синхронізація через iCloud", systemImage: "icloud").foregroundStyle(.primary)
+                                Spacer()
+                                PremiumBadge(small: true)
+                            }
+                        }
+                    }
                     NavigationLink {
                         if store.isPremium { StatsView() } else { lockedStats }
                     } label: {
