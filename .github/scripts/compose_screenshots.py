@@ -5,8 +5,11 @@ For every App Store language in appstore/screenshots/headlines.json it takes
 the raw simulator screens, draws a phone around each one on a blue gradient and
 writes the headline above it: first line white, second line yellow.
 
-The app screen keeps its proportions: it is scaled to fit the phone's screen
-area and never stretched or cut.
+If appstore/screenshots/template.jpg exists (1320x2868, a phone whose screen is
+pure green #00FF00), the app screen is put into that green area instead: scaled
+to cover it without stretching (at most a few pixels are cut at the edges) and
+masked by the green, so the template's rounded corners stay. The headline goes
+into the band above the phone. Without a template a phone is drawn.
 
 Usage: compose_screenshots.py RAW_DIR OUT_DIR [locale ...]
   RAW_DIR/<ui language>/<n>_<scene>.png   raw screens from the simulator
@@ -153,7 +156,51 @@ def phone(canvas, ui, top):
     canvas.paste(screen, (x0 + bezel, top + bezel), mask)
 
 
+TEMPLATE = os.path.join(ROOT, "appstore", "screenshots", "template.jpg")
+_template = None
+
+
+def template():
+    """The template image and the mask and box of its green screen, or None."""
+    global _template
+    if _template is None and os.path.exists(TEMPLATE):
+        img = Image.open(TEMPLATE).convert("RGB").resize(SIZE, Image.LANCZOS)
+        a = np.asarray(img).astype(int)
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        # How green a pixel is: 255 inside the screen, fading at its anti-aliased edge.
+        green = np.clip((g - np.maximum(r, b) - 60) * 2.5, 0, 255).astype("uint8")
+        mask = Image.fromarray(green, "L").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+        box = Image.fromarray((green > 128).astype("uint8") * 255, "L").getbbox()
+        _template = (img, mask, box)
+    return _template
+
+
+def compose_template(ui, title, script, tpl):
+    img, mask, box = tpl
+    out = img.copy()
+    x0, y0, x1, y1 = box
+    bw, bh = x1 - x0, y1 - y0
+    if y1 >= SIZE[1] - 2:
+        # The phone runs off the bottom edge: fill the screen width and show the
+        # app from its top; the part below the edge is cut, as on the phone.
+        k = bw / ui.width
+    else:
+        k = max(bw / ui.width, bh / ui.height)
+    sw, sh = round(ui.width * k), round(ui.height * k)
+    screen = ui.convert("RGB").resize((sw, sh), Image.LANCZOS)
+    cx = (sw - bw) // 2
+    cy = 0 if y1 >= SIZE[1] - 2 else (sh - bh) // 2
+    layer = Image.new("RGB", SIZE)
+    layer.paste(screen.crop((cx, cy, cx + bw, cy + bh)), (x0, y0))
+    out.paste(layer, (0, 0), mask)
+    headline(out, title, script, y0 - 60)
+    return out
+
+
 def compose(ui, title, script):
+    tpl = template()
+    if tpl:
+        return compose_template(ui, title, script, tpl)
     W, H = SIZE
     out = background()
     top = int(H * 0.225)

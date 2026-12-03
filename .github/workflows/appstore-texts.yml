@@ -1,11 +1,11 @@
 name: App Store texts
 
-# Uploads the store texts in appstore/locales.json (50 languages) to App Store
+# Uploads the store texts in appstore/locales.json (uk, ru, en-US) to App Store
 # Connect: Description, Keywords, Promotional Text, Support and Marketing URL
 # on the version, and Name, Subtitle, Privacy Policy URL on App Information.
 # First it checks the texts: Apple's length limits, keywords that repeat the
 # name or subtitle, and keywords shared by languages of the same storefront.
-# Missing languages are added, existing ones updated, nothing is deleted.
+# Missing languages are added, existing ones updated; with "prune" the others are deleted.
 #
 # Uses the TestFlight secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
 
@@ -13,9 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Only these languages (codes or names, comma-separated). Empty = all 50"
+        description: "Only these languages (codes or names, comma-separated). Empty = all"
         required: false
         default: ""
+      prune:
+        description: "Delete languages that are not in locales.json from App Store Connect"
+        type: boolean
+        default: false
       skip_app_info:
         description: "Leave Name and Subtitle as they are"
         type: boolean
@@ -43,6 +47,7 @@ jobs:
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       ONLY: ${{ inputs.only }}
       SKIP_APP_INFO: ${{ inputs.skip_app_info && '1' || '0' }}
+      PRUNE: ${{ inputs.prune && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet "pyjwt[crypto]"

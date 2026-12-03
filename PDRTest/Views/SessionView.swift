@@ -63,7 +63,7 @@ struct SessionView: View {
         }
         .onAppear {
             index = min(request.startIndex, max(0, questions.count - 1))
-            if ScreenshotMode.scene == "question", questions.indices.contains(index) {
+            if ScreenshotMode.scene == "question" || ScreenshotMode.scene == "daily", questions.indices.contains(index) {
                 let q = questions[index]
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { answer(q.correctIndex, for: q) }
             }

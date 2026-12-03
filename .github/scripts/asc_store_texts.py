@@ -4,12 +4,15 @@
 For each language it saves, on the version being prepared (1.0 until it is
 released): Description, Keywords, Promotional Text, Support URL and Marketing
 URL. On App Information it saves Name, Subtitle and Privacy Policy URL.
-A language that is missing is added; one that exists is updated. Nothing is
-deleted, and screenshots are not touched.
+A language that is missing is added; one that exists is updated. With
+PRUNE=1 the languages that are not in locales.json are deleted from the
+version and from App Information (never the app's primary language).
+Screenshots are not touched.
 
 Environment: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (secrets), BUNDLE_ID,
 ONLY (optional: comma-separated codes or language names),
-SKIP_APP_INFO=1 to leave Name and Subtitle as they are.
+SKIP_APP_INFO=1 to leave Name and Subtitle as they are,
+PRUNE=1 to delete the languages that are not in locales.json.
 """
 import json
 import os
@@ -115,6 +118,29 @@ def main():
     ver_parent = {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}
 
     results, problems = {}, []
+    if os.environ.get("PRUNE") == "1":
+        wanted = {c for l in cfg["locales"] for c in l["codes"]}
+        primary = apps[0]["attributes"].get("primaryLocale")
+        for code, lid in list(have.items()):
+            if code in wanted or code == primary:
+                continue
+            try:
+                api("DELETE", f"/appStoreVersionLocalizations/{lid}")
+                del have[code]
+                print(f"- {code}: removed from the version")
+            except RuntimeError as e:
+                problems.append(f"{code} remove: {e}")
+        infos = every(f"/apps/{app}/appInfos")
+        info = next((i for i in infos if i["attributes"].get("appStoreState", i["attributes"].get("state")) not in LIVE_INFO), infos[0])
+        for l in every(f"/appInfos/{info['id']}/appInfoLocalizations?limit=200"):
+            code = l["attributes"]["locale"]
+            if code in wanted or code == primary:
+                continue
+            try:
+                api("DELETE", f"/appInfoLocalizations/{l['id']}")
+                print(f"- {code}: removed from App Information")
+            except RuntimeError as e:
+                problems.append(f"{code} remove from App Information: {e}")
     for loc in chosen:
         code = loc["codes"][0]
         try:

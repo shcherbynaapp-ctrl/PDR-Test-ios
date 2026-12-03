@@ -40,7 +40,7 @@ enum WidgetBridge {
             questions.append(.init(day: day, text: q.text, options: q.options, correct: q.correctIndex,
                                    theme: DataStore.shared.sectionsById[q.sectionId]?.name ?? ""))
         }
-        let snapshot = WidgetSnapshot(updated: .now, streak: progress.dailyStreak,
+        let snapshot = WidgetSnapshot(updated: .now, streak: progress.streakDays,
                                       dailyDoneDay: progress.dailyDoneToday ? today : nil,
                                       examDate: examDate, questions: questions)
         guard let data = try? JSONEncoder().encode(snapshot) else { return }

@@ -1,11 +1,11 @@
 name: Screenshots
 
-# Makes the App Store screenshots (iPhone 6.9", 1320x2868) for all 50 App Store
+# Makes the App Store screenshots (iPhone 6.9", 1320x2868) for the 3 App Store
 # languages and, if "upload" is on, puts them into App Store Connect.
 #
 # 1. capture (macOS): runs the app in the iOS Simulator in screenshot mode
-#    (Debug only: demo progress and Premium are shown) and takes 5 screens
-#    (home, question, exam, topics, signs) of the app, which is in Ukrainian.
+#    (Debug only: demo progress and Premium are shown) and takes 9 screens
+#    (home, question, exam, crossings, daily, stats, plan, topics, signs) of the app, which is in Ukrainian.
 #    It also takes the paywall, for the subscription review screenshot.
 # 2. compose (Linux): draws a phone around each screen on a blue background
 #    without stretching and writes the headline in the store language
@@ -22,7 +22,7 @@ on:
         type: boolean
         default: true
       only:
-        description: "Only these App Store languages (codes, comma-separated, e.g. de-DE,ja). Empty = all 50"
+        description: "Only these App Store languages (codes, comma-separated, e.g. uk,ru). Empty = all 3"
         required: false
         default: ""
   pull_request:
@@ -32,7 +32,7 @@ permissions:
   contents: write
 
 jobs:
-  # On a pull request: compose all 50 languages from stand-in screens to check
+  # On a pull request: compose all languages from stand-in screens to check
   # fonts and layout, and push the previews. Nothing is uploaded.
   layout-check:
     if: github.event_name == 'pull_request'
