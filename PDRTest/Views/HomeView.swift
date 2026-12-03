@@ -26,7 +26,7 @@ struct HomeView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .background(Palette.background)
+            .background { HomeBackground() }
             .navigationTitle("ПДР Тест")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
