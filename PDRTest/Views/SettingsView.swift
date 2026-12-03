@@ -8,6 +8,9 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @AppStorage("haptics") private var haptics = true
+    @AppStorage(PrefKeys.appearance) private var appearance = AppearanceMode.system.rawValue
+    @AppStorage(PrefKeys.textSize) private var textSize = TextSizeMode.system.rawValue
+    @AppStorage(PrefKeys.instantAnswers) private var instantAnswers = true
     @State private var confirmReset = false
     @State private var manageSubscriptions = false
     @State private var showCategory = false
@@ -22,6 +25,14 @@ struct SettingsView: View {
 
                 if Store.testerToolsEnabled { testerSection }
 
+                Section {
+                    NavigationLink { AchievementsView() } label: {
+                        LevelCard(level: Achievements.level(progress))
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
+
                 Section("Навчання") {
                     Button { showCategory = true } label: {
                         row("Категорія", value: app.category.label, symbol: app.category.symbol)
@@ -34,12 +45,38 @@ struct SettingsView: View {
                     if app.examDate != nil {
                         Button("Прибрати дату іспиту", role: .destructive) { app.examDate = nil }
                     }
+                    NavigationLink { PlanView() } label: {
+                        Label("План і нагадування", systemImage: "bell.badge")
+                    }
+                    Picker(selection: $instantAnswers) {
+                        Text("Одразу").tag(true)
+                        Text("Наприкінці").tag(false)
+                    } label: {
+                        Label("Правильна відповідь", systemImage: "checkmark.circle")
+                    }
                     Toggle(isOn: $haptics) { Label("Вібрація", systemImage: "iphone.radiowaves.left.and.right") }
                     NavigationLink {
                         if store.isPremium { StatsView() } else { lockedStats }
                     } label: {
                         Label("Статистика", systemImage: "chart.bar.fill")
                     }
+                }
+
+                Section {
+                    Picker(selection: $appearance) {
+                        ForEach(AppearanceMode.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Label("Тема", systemImage: "circle.lefthalf.filled")
+                    }
+                    Picker(selection: $textSize) {
+                        ForEach(TextSizeMode.allCases) { Text($0.title).tag($0.rawValue) }
+                    } label: {
+                        Label("Розмір тексту", systemImage: "textformat.size")
+                    }
+                } header: {
+                    Text("Вигляд")
+                } footer: {
+                    Text("«Наприкінці» — як на іспиті: правильні відповіді видно лише після завершення тренування.")
                 }
 
                 Section("Підписка") {

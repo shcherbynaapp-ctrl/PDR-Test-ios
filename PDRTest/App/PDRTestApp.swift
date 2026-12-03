@@ -20,6 +20,7 @@ struct PDRTestApp: App {
                 .environment(store)
                 .environment(progress)
                 .tint(Palette.brand)
+                .appAppearance()
                 .onAppear {
                     if ScreenshotMode.isOn && ScreenshotMode.scene != "onboarding" {
                         progress.seedDemo(pool: DataStore.shared.questions(for: app.category))

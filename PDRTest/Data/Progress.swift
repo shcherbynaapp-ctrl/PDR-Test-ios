@@ -13,9 +13,13 @@ struct QuestionStat: Codable, Hashable {
     var due: Date?
     var lastAnswerCorrect = false
     var lastSeen: Date?
+    /// The last answer took long: the learner was not sure.
+    var lastSlow: Bool?
+    var lastWrongAt: Date?
 
     var isMistake: Bool { wrong > 0 && !lastAnswerCorrect }
     var isLearned: Bool { lastAnswerCorrect && streak >= 2 }
+    var isDoubtful: Bool { lastSlow == true }
 
     /// Estimated chance to answer it right at the exam.
     var mastery: Double {
@@ -71,6 +75,8 @@ final class ProgressStore {
     var marathonOrder: [String] = []
     var marathonPosition = 0
     private(set) var activeDays: [String] = []
+    /// Daily challenge results: day key → correct answers out of 10.
+    private(set) var daily: [String: Int] = [:]
 
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     private let fileURL: URL
@@ -82,7 +88,11 @@ final class ProgressStore {
         var marathonOrder: [String]
         var marathonPosition: Int
         var activeDays: [String]?
+        var daily: [String: Int]?
     }
+
+    /// An answer that took longer than this counts as a doubtful one.
+    static let slowAnswer: TimeInterval = 25
 
     /// Spaced repetition gaps for boxes 1…6.
     private static let gaps: [TimeInterval] = [1, 3, 7, 14, 30, 60].map { $0 * 86_400 }
@@ -99,11 +109,12 @@ final class ProgressStore {
         marathonOrder = snapshot.marathonOrder
         marathonPosition = snapshot.marathonPosition
         activeDays = snapshot.activeDays ?? []
+        daily = snapshot.daily ?? [:]
     }
 
     func stat(_ id: String) -> QuestionStat? { stats[id] }
 
-    func record(_ question: Question, correct: Bool, at date: Date = .now) {
+    func record(_ question: Question, correct: Bool, seconds: TimeInterval? = nil, at date: Date = .now) {
         var s = stats[question.id] ?? QuestionStat()
         if correct {
             s.right += 1
@@ -115,7 +126,9 @@ final class ProgressStore {
             s.streak = 0
             s.box = 0
             s.due = date.addingTimeInterval(10 * 60)
+            s.lastWrongAt = date
         }
+        if let seconds { s.lastSlow = seconds >= Self.slowAnswer }
         s.lastAnswerCorrect = correct
         s.lastSeen = date
         stats[question.id] = s
@@ -134,7 +147,54 @@ final class ProgressStore {
         marathonOrder = []
         marathonPosition = 0
         activeDays = []
+        daily = [:]
         scheduleSave()
+    }
+
+    // MARK: Daily challenge
+
+    static let dailySize = 10
+
+    /// Ten questions of the day: the same for the whole day, new every day.
+    func dailyQuestionIds(pool: [Question], date: Date = .now) -> [String] {
+        let day = Calendar.current.ordinality(of: .day, in: .era, for: date) ?? 0
+        var rng = SeededGenerator(seed: UInt64(day) &* 7919)
+        return Array(pool.map(\.id).sorted().shuffled(using: &rng).prefix(Self.dailySize))
+    }
+
+    var dailyDoneToday: Bool { daily[Self.key(.now)] != nil }
+    var dailyScoreToday: Int? { daily[Self.key(.now)] }
+
+    func recordDaily(score: Int) {
+        let key = Self.key(.now)
+        daily[key] = max(score, daily[key] ?? 0)
+        markActive(.now)
+        scheduleSave()
+    }
+
+    /// Days in a row with the daily challenge done.
+    var dailyStreak: Int { Self.streak(in: Set(daily.keys)) }
+
+    // MARK: Extra queries
+
+    func weekMistakes(in pool: [Question], now: Date = .now) -> [Question] {
+        let from = now.addingTimeInterval(-7 * 86_400)
+        return pool.filter { (stats[$0.id]?.lastWrongAt ?? .distantPast) >= from }
+            .sorted { (stats[$0.id]?.lastWrongAt ?? .distantPast) > (stats[$1.id]?.lastWrongAt ?? .distantPast) }
+    }
+
+    func doubtful(in pool: [Question]) -> [Question] {
+        pool.filter { stats[$0.id]?.isDoubtful == true }
+    }
+
+    var totalRight: Int { stats.values.reduce(0) { $0 + $1.right } }
+    var totalAnswers: Int { stats.values.reduce(0) { $0 + $1.right + $1.wrong } }
+
+    /// Questions answered for the first time or again in the last 7 days, per day.
+    func recentPace(now: Date = .now) -> Double {
+        let from = now.addingTimeInterval(-7 * 86_400)
+        let count = stats.values.filter { ($0.lastSeen ?? .distantPast) >= from }.count
+        return Double(count) / 7
     }
 
     func saveMarathon() { scheduleSave() }
@@ -169,10 +229,12 @@ final class ProgressStore {
         return total == 0 ? nil : Double(right) / Double(total)
     }
 
-    var streakDays: Int {
+    var streakDays: Int { Self.streak(in: Set(activeDays)) }
+
+    /// Days in a row up to today (or up to yesterday when today is not done yet).
+    static func streak(in set: Set<String>) -> Int {
         let cal = Calendar.current
         var day = cal.startOfDay(for: .now)
-        let set = Set(activeDays)
         if !set.contains(Self.key(day)) { day = cal.date(byAdding: .day, value: -1, to: day)! }
         var count = 0
         while set.contains(Self.key(day)) {
@@ -197,7 +259,7 @@ final class ProgressStore {
         }
     }
 
-    private static func key(_ date: Date) -> String {
+    static func key(_ date: Date) -> String {
         let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return "\(c.year!)-\(c.month!)-\(c.day!)"
     }
@@ -215,7 +277,7 @@ final class ProgressStore {
     func saveNow() {
         guard persists else { return }
         let snapshot = Snapshot(stats: stats, exams: exams, marathonOrder: marathonOrder,
-                                marathonPosition: marathonPosition, activeDays: activeDays)
+                                marathonPosition: marathonPosition, activeDays: activeDays, daily: daily)
         if let data = try? JSONEncoder().encode(snapshot) {
             try? data.write(to: fileURL, options: .atomic)
         }
@@ -238,6 +300,7 @@ final class ProgressStore {
         }
         let cal = Calendar.current
         activeDays = (0..<9).reversed().map { Self.key(cal.date(byAdding: .day, value: -$0, to: .now)!) }
+        for d in 1..<6 { daily[Self.key(cal.date(byAdding: .day, value: -d, to: .now)!)] = 8 + d % 3 }
     }
 }
 

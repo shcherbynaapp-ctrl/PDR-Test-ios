@@ -6,6 +6,8 @@ struct QuestionContent: View {
     let selected: Int?
     /// Show which answer is right after the learner picked one.
     let reveal: Bool
+    /// The choice can still be changed (exam screen with a confirm button).
+    var allowsChange = false
     let onSelect: (Int) -> Void
 
     var body: some View {
@@ -25,7 +27,7 @@ struct QuestionContent: View {
                     OptionRow(index: index, text: question.options[index], state: state(for: index)) {
                         onSelect(index)
                     }
-                    .disabled(selected != nil)
+                    .disabled(selected != nil && !allowsChange)
                 }
             }
         }

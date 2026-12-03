@@ -1,24 +1,68 @@
 import SwiftUI
 
 struct MistakesView: View {
+    enum Mode: String, CaseIterable, Identifiable {
+        case all, week, doubtful
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .all: return "Усі"
+            case .week: return "За тиждень"
+            case .doubtful: return "Сумнівні"
+            }
+        }
+    }
+
     @Environment(AppState.self) private var app
     @Environment(Store.self) private var store
     @Environment(ProgressStore.self) private var progress
+    @State private var mode: Mode = .all
 
     private var pool: [Question] { DataStore.shared.questions(for: app.category) }
-    private var all: [Question] { progress.mistakes(in: pool) }
+    private var all: [Question] {
+        switch mode {
+        case .all: return progress.mistakes(in: pool)
+        case .week: return progress.weekMistakes(in: pool)
+        case .doubtful: return progress.doubtful(in: pool)
+        }
+    }
     private var open: [Question] { all.filter { Access.isOpen($0, premium: store.isPremium) } }
+    private var title: String {
+        switch mode {
+        case .all: return "Мої помилки"
+        case .week: return "Помилки за тиждень"
+        case .doubtful: return "Сумнівні питання"
+        }
+    }
 
     var body: some View {
         List {
-            if all.isEmpty {
-                EmptyStateView(symbol: "hand.thumbsup.fill", title: "Помилок немає",
-                               text: "Питання, на які ви відповіли неправильно, з'являться тут. Правильна відповідь прибирає питання зі списку.")
+            Section {
+                Picker("Добірка", selection: $mode) {
+                    ForEach(Mode.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+            if mode != .all && !store.isPremium {
+                Section {
+                    LockedCard(title: mode == .week ? "Помилки за останні 7 днів" : "Питання, де ви сумнівалися",
+                               text: mode == .week ? "Свіжі помилки — те, що варто повторити насамперед."
+                                                   : "Питання, на які ви відповідали довше \(Int(ProgressStore.slowAnswer)) секунд, навіть якщо правильно.") {
+                        app.showPaywall(.mistakes)
+                    }
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
+            } else if all.isEmpty {
+                EmptyStateView(symbol: "hand.thumbsup.fill", title: mode == .doubtful ? "Сумнівних немає" : "Помилок немає",
+                               text: emptyText)
                     .listRowBackground(Color.clear)
             } else {
                 Section {
-                    Button("Пройти помилки (\(open.count))") {
-                        app.session = SessionRequest(kind: .mistakes, title: "Мої помилки", questionIds: open.map(\.id))
+                    Button("Пройти (\(open.count))") {
+                        app.session = SessionRequest(kind: .mistakes, title: title, questionIds: open.map(\.id))
                     }
                     .buttonStyle(PrimaryButtonStyle())
                     .listRowInsets(EdgeInsets())
@@ -39,7 +83,7 @@ struct MistakesView: View {
                 Section("Питання") {
                     ForEach(open) { q in
                         Button {
-                            app.session = SessionRequest(kind: .mistakes, title: "Мої помилки", questionIds: open.map(\.id),
+                            app.session = SessionRequest(kind: .mistakes, title: title, questionIds: open.map(\.id),
                                                          startIndex: open.firstIndex(of: q) ?? 0)
                         } label: {
                             VStack(alignment: .leading, spacing: 4) {
@@ -54,6 +98,14 @@ struct MistakesView: View {
             }
         }
         .navigationTitle("Мої помилки")
+    }
+
+    private var emptyText: String {
+        switch mode {
+        case .all: return "Питання, на які ви відповіли неправильно, з'являться тут. Правильна відповідь прибирає питання зі списку."
+        case .week: return "За останні 7 днів помилок не було. Так тримати!"
+        case .doubtful: return "Тут з'являться питання, на які ви відповідали довше \(Int(ProgressStore.slowAnswer)) секунд."
+        }
     }
 }
 

@@ -30,6 +30,7 @@ enum SessionKind: Hashable {
     case review
     case marathon
     case hard
+    case daily
     case custom(String)
 }
 
