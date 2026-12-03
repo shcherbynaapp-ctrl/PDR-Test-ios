@@ -15,6 +15,7 @@ App Privacy answers cannot be read through the API: check them by eye.
 
 Environment: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8, BUNDLE_ID.
 """
+import json
 import os
 import re
 import sys
@@ -86,7 +87,8 @@ def main():
         count = sum(len(safe(lambda s=s: every(f"/appScreenshotSets/{s['id']}/appScreenshots?limit=20"), [])) for s in iphone)
         if count == 0:
             without_shots.append(code)
-    check(len(locs) >= 50, f"языков в версии: {len(locs)}", "запустите App Store texts")
+    wanted = len(json.load(open("appstore/locales.json"))["locales"])
+    check(len(locs) == wanted, f"языков в версии: {len(locs)} из {wanted}", "запустите App Store texts (prune убирает лишние)")
     check(not without_texts, "описание, ключевые слова и Support URL во всех языках", ", ".join(without_texts))
     check(not without_info, "название и Privacy Policy URL во всех языках", ", ".join(without_info))
     check(not without_shots, "скриншоты iPhone во всех языках", ", ".join(without_shots) + " → запустите Screenshots")
