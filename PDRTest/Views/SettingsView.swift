@@ -186,7 +186,7 @@ struct SettingsView: View {
                             .background(.white.opacity(0.2), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Отримати Преміум").font(.headline).foregroundStyle(.white)
-                            Text("Усі 2332 питання, безліміт іспитів, пояснення і прогноз")
+                            Text("Усі питання вашої категорії, безліміт іспитів, пояснення і прогноз")
                                 .font(.subheadline).foregroundStyle(.white.opacity(0.9))
                                 .fixedSize(horizontal: false, vertical: true)
                         }
