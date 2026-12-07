@@ -4,12 +4,20 @@ name: Review prep
 # the App Review notes (appstore/review/notes.txt, sign-in not required) and,
 # for each subscription, missing localizations (appstore/review/subscriptions.json),
 # the review screenshot (appstore/review/paywall.png) and the countries.
-# Prices and App Privacy are only reported. It never submits for review.
+# Then it attaches the newest processed build of the version's number and runs
+# the Release audit. With "submit" on, and only if the audit finds nothing
+# missing, it sends the version to App Review.
+# Prices and App Privacy are only reported.
 #
 # Uses the TestFlight secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
 
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: "Send the version to App Review if the audit is all green"
+        type: boolean
+        default: false
 
 jobs:
   prep:
@@ -22,13 +30,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet "pyjwt[crypto]"
+      - name: Bundle ID
+        run: echo "BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')" >> "$GITHUB_ENV"
       - name: Fill App Store Connect
-        run: |
-          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
-          python3 .github/scripts/asc_review_prep.py
+        run: python3 .github/scripts/asc_review_prep.py
+      - name: Attach the newest build
+        run: python3 .github/scripts/asc_submit.py
       - name: Check (Release audit)
-        if: always()
+        env:
+          AUDIT_STRICT: ${{ inputs.submit && '1' || '0' }}
         run: |
           sleep 20
-          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
           python3 .github/scripts/asc_audit.py
+      - name: Send to App Review
+        if: ${{ inputs.submit }}
+        env:
+          SUBMIT: "1"
+        run: python3 .github/scripts/asc_submit.py
