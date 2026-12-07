@@ -49,6 +49,14 @@ def review_notes(version_id):
         api("PATCH", f"/appStoreReviewDetails/{detail['id']}",
             {"data": {"type": "appStoreReviewDetails", "id": detail["id"], "attributes": attrs}})
     else:
+        # A new version: take the contact from the latest version that has one.
+        app_id = api("GET", f"/appStoreVersions/{version_id}/app")["data"]["id"]
+        for v in every(f"/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=20"):
+            prev = get(f"/appStoreVersions/{v['id']}/appStoreReviewDetail").get("data")
+            if v["id"] != version_id and prev and prev["attributes"].get("contactEmail"):
+                attrs.update({k: prev["attributes"][k] for k in
+                              ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")})
+                break
         api("POST", "/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": attrs,
             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
     say(f"- ✓ Notes для ревьюера записаны ({len(notes)} символов), Sign-in required выключен")
