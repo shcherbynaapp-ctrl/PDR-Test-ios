@@ -6,6 +6,9 @@ name: App Store texts
 # First it checks the texts: Apple's length limits, keywords that repeat the
 # name or subtitle, and keywords shared by languages of the same storefront.
 # Missing languages are added, existing ones updated; with "prune" the others are deleted.
+# "What's New" (whatsNew) is uploaded from the second version on. If the last
+# version is already live, the next one is created, numbered as MARKETING_VERSION
+# in the Xcode project (e.g. 1.0.1).
 #
 # Uses the TestFlight secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
 

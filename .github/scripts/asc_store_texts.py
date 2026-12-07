@@ -16,6 +16,7 @@ PRUNE=1 to delete the languages that are not in locales.json.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -93,6 +94,13 @@ def save(kind, parent, codes, existing, attrs):
     raise error
 
 
+def project_version(root):
+    """MARKETING_VERSION of the app in the Xcode project, e.g. 1.0.1."""
+    pbx = open(os.path.join(root, "PDRTest.xcodeproj", "project.pbxproj"), encoding="utf-8").read()
+    found = re.findall(r"MARKETING_VERSION = ([0-9.]+);", pbx)
+    return found[0] if found else None
+
+
 def main():
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     cfg = json.load(open(os.path.join(root, "appstore", "locales.json"), encoding="utf-8"))
@@ -110,8 +118,16 @@ def main():
 
     versions = every(f"/apps/{app}/appStoreVersions?filter[platform]=IOS&limit=20")
     version = next((v for v in versions if v["attributes"]["appStoreState"] in EDITABLE), None)
+    wanted_version = project_version(root)
+    if not version and wanted_version and wanted_version not in {v["attributes"]["versionString"] for v in versions}:
+        # The previous version is live: open the next one, numbered as in the project.
+        version = api("POST", "/appStoreVersions", {"data": {"type": "appStoreVersions",
+            "attributes": {"platform": "IOS", "versionString": wanted_version, "releaseType": "MANUAL"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})["data"]
+        print(f"Created version {wanted_version} in App Store Connect")
     if not version:
-        sys.exit("::error::No version that can be edited. Create a new version in App Store Connect first.")
+        sys.exit("::error::No version that can be edited. Raise MARKETING_VERSION in the project, then run again.")
+    first = len(versions) <= 1 and version["attributes"]["versionString"] == (versions[0]["attributes"]["versionString"] if versions else None)
     print(f"Version {version['attributes']['versionString']} ({version['attributes']['appStoreState']})")
     have = {l["attributes"]["locale"]: l["id"] for l in
             every(f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations?limit=200")}
@@ -147,7 +163,9 @@ def main():
             results[code] = ["texts " + save("appStoreVersionLocalizations", ver_parent, loc["codes"], have, {
                 "description": loc["description"], "keywords": loc["keywords"],
                 "promotionalText": loc["promotionalText"],
-                "supportUrl": cfg["supportUrl"], "marketingUrl": cfg["marketingUrl"]})]
+                "supportUrl": cfg["supportUrl"], "marketingUrl": cfg["marketingUrl"],
+                # "What's New" is refused on an app's first version.
+                **({"whatsNew": loc["whatsNew"]} if loc.get("whatsNew") and not first else {})})]
         except RuntimeError as e:
             problems.append(f"{code} texts: {e}")
 
