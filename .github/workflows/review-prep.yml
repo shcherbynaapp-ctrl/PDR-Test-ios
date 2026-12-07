@@ -1,0 +1,34 @@
+name: Review prep
+
+# Fills in App Store Connect what App Review needs and the API can set:
+# the App Review notes (appstore/review/notes.txt, sign-in not required) and,
+# for each subscription, missing localizations (appstore/review/subscriptions.json),
+# the review screenshot (appstore/review/paywall.png) and the countries.
+# Prices and App Privacy are only reported. It never submits for review.
+#
+# Uses the TestFlight secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet "pyjwt[crypto]"
+      - name: Fill App Store Connect
+        run: |
+          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
+          python3 .github/scripts/asc_review_prep.py
+      - name: Check (Release audit)
+        if: always()
+        run: |
+          sleep 20
+          export BUNDLE_ID=$(grep -m1 -o 'PRODUCT_BUNDLE_IDENTIFIER = [^;]*' PDRTest.xcodeproj/project.pbxproj | sed 's/.*= //; s/"//g')
+          python3 .github/scripts/asc_audit.py
