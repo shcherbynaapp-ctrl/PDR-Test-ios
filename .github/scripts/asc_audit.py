@@ -158,6 +158,8 @@ def main():
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(text + "\n")
+    if missing and os.environ.get("AUDIT_STRICT") == "1":
+        sys.exit(f"::error::{missing} items missing, not submitting")
 
 
 if __name__ == "__main__":
