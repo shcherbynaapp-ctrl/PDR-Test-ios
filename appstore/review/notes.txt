@@ -1,0 +1,5 @@
+The app is in Ukrainian. It is an independent study app for the Ukrainian driving theory exam. No account or login is required: everything works right after launch.
+
+Free: a part of the questions for the selected category, the daily set of 10 questions and one mock exam. Premium (auto-renewable subscription: weekly, monthly, yearly with a 3-day free trial) unlocks all questions of the category, unlimited exams, explanations, statistics and iCloud sync. The paywall opens from Profile → "Отримати Преміум" or from any locked item. Purchases can be restored in Profile → "Відновити покупки".
+
+Content source: questions, answers and illustrations come from the official public study materials of the Main Service Center of the Ministry of Internal Affairs of Ukraine (hsc.gov.ua), which are published for public use in driver training. The app is not affiliated with or endorsed by any government body; this is stated in Profile → "Про застосунок", and a link to the official source is in Profile → "Підтримка". Road sign images are from Wikimedia Commons (public domain).

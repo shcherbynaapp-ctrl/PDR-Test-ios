@@ -1,0 +1,18 @@
+{
+  "_comment": "Subscription names and descriptions for App Store Connect (name up to 30 characters, description up to 45). Existing localizations are kept; only missing languages are added.",
+  "com.ua.pdrtest.premium.week": {
+    "uk": {"name": "Преміум на тиждень", "description": "Усі питання, безліміт іспитів і пояснення"},
+    "ru": {"name": "Премиум на неделю", "description": "Все вопросы, безлимит экзаменов и пояснения"},
+    "en-US": {"name": "Premium Weekly", "description": "All questions, unlimited exams, explanations"}
+  },
+  "com.ua.pdrtest.premium.month": {
+    "uk": {"name": "Преміум на місяць", "description": "Усі питання, безліміт іспитів і пояснення"},
+    "ru": {"name": "Премиум на месяц", "description": "Все вопросы, безлимит экзаменов и пояснения"},
+    "en-US": {"name": "Premium Monthly", "description": "All questions, unlimited exams, explanations"}
+  },
+  "com.ua.pdrtest.premium.year": {
+    "uk": {"name": "Преміум на рік", "description": "Усі питання, безліміт іспитів і пояснення"},
+    "ru": {"name": "Премиум на год", "description": "Все вопросы, безлимит экзаменов и пояснения"},
+    "en-US": {"name": "Premium Yearly", "description": "All questions, unlimited exams, explanations"}
+  }
+}
