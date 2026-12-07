@@ -6,7 +6,6 @@ struct SettingsView: View {
     @Environment(Store.self) private var store
     @Environment(ProgressStore.self) private var progress
     @Environment(\.openURL) private var openURL
-    @Environment(\.requestReview) private var requestReview
     @AppStorage("haptics") private var haptics = true
     @AppStorage(PrefKeys.appearance) private var appearance = AppearanceMode.system.rawValue
     @AppStorage(PrefKeys.textSize) private var textSize = TextSizeMode.system.rawValue
@@ -105,7 +104,7 @@ struct SettingsView: View {
                 }
 
                 Section("Підтримка") {
-                    Button { requestReview(); ReviewPolicy.finished() } label: {
+                    Button { openURL(Links.writeReview); ReviewPolicy.finished() } label: {
                         Label("Оцінити застосунок", systemImage: "star.fill")
                     }
                     Button { openURL(Links.support) } label: { Label("Допомога і зворотний зв'язок", systemImage: "questionmark.circle") }

@@ -34,10 +34,12 @@ struct PDRTestApp: App {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
+                ReviewPolicy.enteredBackground()
                 progress.saveNow()
                 updateWidgets()
             }
             if phase == .active {
+                ReviewPolicy.becameActive()
                 Task { await store.refreshEntitlements() }
                 CloudSync.shared.pull()
             }
